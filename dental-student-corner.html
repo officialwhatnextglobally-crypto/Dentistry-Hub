@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Dental learning resources, terminology, flashcards and quizzes.">
+<title>Dental Student Corner | Dentistry Hub</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f3f7fb;
+  color:#243447;
+}
+header{
+  background:#123b56;
+  color:white;
+  text-align:center;
+  padding:28px 15px;
+}
+header h1{margin:0 0 8px}
+nav{margin-top:15px}
+nav a{
+  color:white;
+  margin:0 9px;
+  text-decoration:none;
+}
+.container{
+  max-width:950px;
+  margin:30px auto;
+  padding:15px;
+}
+.card{
+  background:white;
+  padding:22px;
+  border-radius:13px;
+  margin-bottom:22px;
+  box-shadow:0 4px 15px rgba(0,0,0,.06);
+}
+h2{color:#123b56}
+h3{color:#087e8b}
+button{
+  background:#087e8b;
+  color:white;
+  border:0;
+  padding:12px 18px;
+  border-radius:8px;
+  cursor:pointer;
+  font-size:15px;
+  margin:7px 5px 7px 0;
+}
+button:hover{background:#06636d}
+.term{
+  padding:12px 0;
+  border-bottom:1px solid #e1e8ee;
+  line-height:1.5;
+}
+.term:last-child{border:0}
+.flashcard{
+  background:#e8f6f7;
+  border-radius:12px;
+  padding:25px;
+  text-align:center;
+  min-height:130px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+#flashQuestion{font-size:20px;font-weight:bold}
+#flashAnswer{margin-top:15px;line-height:1.6}
+.hidden{display:none}
+select{
+  padding:11px;
+  border:1px solid #cbd5df;
+  border-radius:8px;
+  width:100%;
+  max-width:300px;
+  font-size:15px;
+}
+.option{
+  display:block;
+  width:100%;
+  text-align:left;
+  background:#edf3f7;
+  color:#243447;
+  margin:10px 0;
+}
+.option:hover{background:#dcebf2}
+#quizFeedback{
+  font-weight:bold;
+  margin-top:15px;
+}
+.note{
+  background:#e8f6f7;
+  padding:14px;
+  border-radius:8px;
+  line-height:1.6;
+}
+footer{
+  text-align:center;
+  padding:22px;
+  color:#657586;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Dental Student Corner</h1>
+  <p>Learn • Revise • Test Your Knowledge</p>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="tooth-numbering.html">Tooth Numbering</a>
+    <a href="orthodontics.html">Orthodontics</a>
+    <a href="tooth-eruption.html">Tooth Eruption</a>
+  </nav>
+</header>
+
+<main class="container">
+
+<section class="card">
+  <h2>Welcome to Dental Student Corner!</h2>
+  <p>
+    Explore basic dental concepts, learn important terminology,
+    revise with flashcards and test your knowledge with a short quiz.
+  </p>
+  <p class="note">
+    This section is designed for educational learning and revision.
+    It does not replace professional dental education or clinical training.
+  </p>
+</section>
+
+<section class="card">
+  <h2>1. Dental Terminology</h2>
+  <p>Learn some commonly used dental terms.</p>
+
+  <div class="term">
+    <strong>Enamel:</strong> The hard outer protective covering of a tooth.
+  </div>
+  <div class="term">
+    <strong>Dentin:</strong> The layer beneath enamel that forms most of the tooth.
+  </div>
+  <div class="term">
+    <strong>Pulp:</strong> The inner soft tissue containing nerves and blood vessels.
+  </div>
+  <div class="term">
+    <strong>Gingiva:</strong> The gums surrounding the teeth.
+  </div>
+  <div class="term">
+    <strong>Occlusion:</strong> The contact relationship between upper and lower teeth.
+  </div>
+  <div class="term">
+    <strong>Calculus:</strong> Hardened dental plaque deposited on tooth surfaces.
+  </div>
+  <div class="term">
+    <strong>Dental Caries:</strong> Tooth decay caused by a process involving bacteria and acids.
+  </div>
+  <div class="term">
+    <strong>Malocclusion:</strong> An abnormal relationship between the upper and lower teeth.
+  </div>
+</section>
+
+<section class="card">
+  <h2>2. Basic Tooth Anatomy</h2>
+  <p>Learn the three main internal layers of a tooth.</p>
+
+  <div class="term">
+    <strong>Enamel:</strong> The outermost hard layer of the crown.
+  </div>
+  <div class="term">
+    <strong>Dentin:</strong> The layer beneath enamel and cementum.
+  </div>
+  <div class="term">
+    <strong>Pulp:</strong> The central soft tissue containing nerves and blood vessels.
+  </div>
+  <div class="term">
+    <strong>Cementum:</strong> A mineralized tissue covering the tooth root.
+  </div>
+
+  <p class="note">
+    Remember: The crown is the visible part of a tooth, while the root
+    is the part normally anchored within the jaw.
+  </p>
+</section>
+
+<section class="card">
+  <h2>3. Revision Flashcards</h2>
+  <p>Read the question, reveal the answer and move to the next card.</p>
+
+  <div class="flashcard">
+    <div id="flashQuestion">What is the hardest substance in the human body?</div>
+    <div id="flashAnswer" class="hidden">
+      Enamel — the hard outer covering of the tooth crown.
+    </div>
+  </div>
+
+  <button onclick="showAnswer()">Reveal Answer</button>
+  <button onclick="nextCard()">Next Card →</button>
+  <p id="cardCount">Card 1 of 6</p>
+</section>
+
+<section class="card">
+  <h2>4. Dental Knowledge Quiz</h2>
+  <p>Choose the correct answer to test your knowledge.</p>
+
+  <h3 id="question">Loading question...</h3>
+  <div id="options"></div>
+  <p id="quizFeedback" aria-live="polite"></p>
+  <p id="score"></p>
+  <button id="nextQuestion" class="hidden" onclick="nextQuestion()">Next Question →</button>
+  <button id="restartQuiz" class="hidden" onclick="startQuiz()">Restart Quiz</button>
+</section>
+
+<section class="card">
+  <h2>Keep Learning!</h2>
+  <p>
+    Dentistry is a continuous learning journey. Build your knowledge
+    step by step, revise regularly and always verify clinical information
+    using reliable educational references.
+  </p>
+</section>
+
+</main>
+
+<footer>
+  © Dentistry Hub | Dental Student Corner
+</footer>
+
+<script>
+const flashcards = [
+  {
+    q:"What is the hardest substance in the human body?",
+    a:"Enamel — the hard outer covering of the tooth crown."
+  },
+  {
+    q:"What does gingiva mean?",
+    a:"Gingiva means gums."
+  },
+  {
+    q:"What is the function of dental pulp?",
+    a:"It contains nerves and blood vessels and helps nourish the tooth."
+  },
+  {
+    q:"What is occlusion?",
+    a:"The contact relationship between upper and lower teeth."
+  },
+  {
+    q:"What covers the root of a tooth?",
+    a:"Cementum covers the tooth root."
+  },
+  {
+    q:"What is dental caries?",
+    a:"Tooth decay resulting from a process involving bacteria and acids."
+  }
+];
+
+let cardIndex = 0;
+
+function renderCard(){
+  document.getElementById("flashQuestion").textContent =
+    flashcards[cardIndex].q;
+  document.getElementById("flashAnswer").textContent =
+    flashcards[cardIndex].a;
+  document.getElementById("flashAnswer").classList.add("hidden");
+  document.getElementById("cardCount").textContent =
+    "Card " + (cardIndex + 1) + " of " + flashcards.length;
+}
+
+function showAnswer(){
+  document.getElementById("flashAnswer").classList.remove("hidden");
+}
+
+function nextCard(){
+  cardIndex = (cardIndex + 1) % flashcards.length;
+  renderCard();
+}
+
+const questions = [
+  {
+    q:"Which is the hardest substance in the human body?",
+    options:["Dentin","Enamel","Cementum","Pulp"],
+    answer:1
+  },
+  {
+    q:"How many primary teeth are normally present?",
+    options:["16","20","28","32"],
+    answer:1
+  },
+  {
+    q:"What is the dental term for gums?",
+    options:["Dentin","Pulp","Gingiva","Enamel"],
+    answer:2
+  },
+  {
+    q:"Which tissue covers the root of a tooth?",
+    options:["Enamel","Cementum","Pulp","Dentin"],
+    answer:1
+  },
+  {
+    q:"What does occlusion describe?",
+    options:[
+      "Tooth colour",
+      "Gum health",
+      "Contact between upper and lower teeth",
+      "Tooth eruption"
+    ],
+    answer:2
+  }
+];
+
+let questionIndex = 0;
+let totalScore = 0;
+let answered = false;
+
+function startQuiz(){
+  questionIndex = 0;
+  totalScore = 0;
+  answered = false;
+  document.getElementById("restartQuiz").classList.add("hidden");
+  document.getElementById("nextQuestion").classList.add("hidden");
+  showQuestion();
+}
+
+function showQuestion(){
+  answered = false;
+  const q = questions[questionIndex];
+  document.getElementById("question").textContent =
+    (questionIndex + 1) + ". " + q.q;
+  document.getElementById("quizFeedback").textContent = "";
+  document.getElementById("score").textContent =
+    "Score: " + totalScore + " / " + questions.length;
+
+  const options = document.getElementById("options");
+  options.innerHTML = "";
+
+  q.options.forEach((option,index)=>{
+    const button = document.createElement("button");
+    button.className = "option";
+    button.textContent = option;
+    button.onclick = ()=>checkAnswer(index);
+    options.appendChild(button);
+  });
+}
+
+function checkAnswer(selected){
+  if(answered) return;
+  answered = true;
+
+  const correct = questions[questionIndex].answer;
+  const feedback = document.getElementById("quizFeedback");
+
+  if(selected === correct){
+    totalScore++;
+    feedback.textContent = "Correct! Great job! 🎉";
+  }else{
+    feedback.textContent =
+      "Not quite. Correct answer: " +
+      questions[questionIndex].options[correct];
+  }
+
+  document.getElementById("score").textContent =
+    "Score: " + totalScore + " / " + questions.length;
+
+  document.getElementById("nextQuestion").classList.remove("hidden");
+  document.querySelectorAll(".option").forEach(button=>{
+    button.disabled = true;
+    button.style.opacity = "0.7";
+  });
+}
+
+function nextQuestion(){
+  questionIndex++;
+
+  if(questionIndex < questions.length){
+    document.getElementById("nextQuestion").classList.add("hidden");
+    showQuestion();
+  }else{
+    document.getElementById("question").textContent = "Quiz completed!";
+    document.getElementById("options").innerHTML = "";
+    document.getElementById("quizFeedback").textContent =
+      "You scored " + totalScore + " out of " + questions.length + "!";
+    document.getElementById("nextQuestion").classList.add("hidden");
+    document.getElementById("restartQuiz").classList.remove("hidden");
+  }
+}
+
+renderCard();
+startQuiz();
+</script>
+
+</body>
+</html>
