@@ -1,36 +1,325 @@
-function calculateOverbite(){
-  reset("obResult","obError");
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Orthodontic educational calculators for dental professionals.">
+<title>Orthodontics | Dentistry Hub</title>
 
-  if(!valid(["overlap","crown"],["crown"])){
-    document.getElementById("obError").textContent =
-      "Enter valid measurements. Crown height must be greater than zero.";
-    return;
-  }
-
-  const overlap = getNumber("overlap");
-  const crown = getNumber("crown");
-  const percentage = (overlap / crown) * 100;
-
-  let warning = "";
-
-  if(percentage > 100){
-    warning = `
-      <div style="margin-top:15px;padding:14px;
-      background:#fff3cd;border-radius:8px;color:#795900;">
-        <strong>⚠️ Measurement requires verification</strong><br>
-        This result exceeds 100%. Please verify the measurements
-        and calculation method before clinical interpretation.
-      </div>`;
-  }
-
-  display("obResult",`
-    Vertical overlap: <strong>${overlap.toFixed(1)} mm</strong><br>
-    Percentage overbite: <strong>${percentage.toFixed(1)}%</strong><br>
-    Formula: overlap ÷ crown height × 100.
-    ${warning}
-    <p style="font-size:13px;color:#647783;margin-top:15px;">
-      Educational measurement aid only. This result is not a diagnosis
-      or treatment recommendation.
-    </p>
-  `);
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Arial,sans-serif;
+ background:#f2f8f8;color:#263c48;
 }
+header{
+ background:#12334a;color:white;
+ text-align:center;padding:25px 15px;
+}
+main{max-width:850px;margin:30px auto;padding:16px}
+.card{
+ background:white;padding:24px;margin-bottom:22px;
+ border-radius:15px;box-shadow:0 4px 18px #12334a12;
+}
+h2{color:#12334a;margin-top:0}
+h3{color:#159d91}
+label{display:block;font-weight:bold;margin:15px 0 7px}
+input{
+ width:100%;padding:13px;border:1px solid #cbd9df;
+ border-radius:8px;font-size:16px;
+}
+button{
+ width:100%;padding:14px;margin-top:18px;
+ border:0;border-radius:8px;background:#159d91;
+ color:white;font-size:16px;font-weight:bold;cursor:pointer;
+}
+button:hover{background:#107d74}
+.result{
+ display:none;margin-top:18px;padding:18px;
+ background:#e6f7f4;border-radius:10px;line-height:1.8;
+ overflow-wrap:break-word;
+}
+.result strong{
+ color:#087d70;
+ font-size:clamp(18px,5vw,23px);
+ overflow-wrap:anywhere;
+}
+.result .measurement{
+ display:inline-block;white-space:nowrap;
+ max-width:100%;
+}
+.error{color:#b42318;margin-top:12px}
+.note{font-size:13px;color:#647783;line-height:1.6}
+a{
+ display:block;text-align:center;color:#159d91;
+ font-weight:bold;text-decoration:none;margin:25px;
+}
+.section-title{border-bottom:2px solid #e6f0f0;padding-bottom:10px}
+.warning{
+ background:#fff3cd;color:#795900;
+ padding:13px;border-radius:8px;margin-top:15px;
+}
+.success{
+ background:#e6f7f4;color:#087d70;
+ padding:13px;border-radius:8px;margin-top:15px;
+}
+@media(max-width:480px){
+ main{padding:10px;margin:15px auto}
+ .card{padding:18px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🦷 Dentistry Hub</h1>
+<p>Orthodontic Measurements & Calculators</p>
+</header>
+
+<main>
+
+<div class="card">
+<h2 class="section-title">1. Overjet Calculator</h2>
+<p>Record the horizontal distance between upper and lower incisors.</p>
+<label for="overjet">Overjet (mm)</label>
+<input id="overjet" type="number" min="0" step="0.1" placeholder="Enter measurement">
+<button onclick="calculateOverjet()">Calculate Overjet</button>
+<div id="ojError" class="error"></div>
+<div id="ojResult" class="result" aria-live="polite"></div>
+</div>
+
+<div class="card">
+<h2 class="section-title">2. Overbite Calculator</h2>
+<p>Calculate vertical overlap and percentage overbite.</p>
+<label for="overlap">Vertical overlap (mm)</label>
+<input id="overlap" type="number" min="0" step="0.1" placeholder="Enter overlap">
+<label for="crown">Lower incisor clinical crown height (mm)</label>
+<input id="crown" type="number" min="0.1" step="0.1" placeholder="Enter crown height">
+<button onclick="calculateOverbite()">Calculate Overbite</button>
+<div id="obError" class="error"></div>
+<div id="obResult" class="result" aria-live="polite"></div>
+</div>
+
+<div class="card">
+<h2 class="section-title">3. Bolton Analysis</h2>
+<p>Enter combined mesiodistal tooth widths in millimetres.</p>
+
+<h3>Anterior analysis (6 teeth)</h3>
+<label for="max6">Maxillary anterior sum (mm)</label>
+<input id="max6" type="number" min="0.1" step="0.01" placeholder="Upper 6 teeth">
+<label for="mand6">Mandibular anterior sum (mm)</label>
+<input id="mand6" type="number" min="0" step="0.01" placeholder="Lower 6 teeth">
+
+<h3>Overall analysis (12 teeth)</h3>
+<label for="max12">Maxillary overall sum (mm)</label>
+<input id="max12" type="number" min="0.1" step="0.01" placeholder="Upper 12 teeth">
+<label for="mand12">Mandibular overall sum (mm)</label>
+<input id="mand12" type="number" min="0" step="0.01" placeholder="Lower 12 teeth">
+
+<button onclick="calculateBolton()">Calculate Bolton Analysis</button>
+<div id="boltonError" class="error"></div>
+<div id="boltonResult" class="result" aria-live="polite"></div>
+</div>
+
+<div class="card">
+<h2 class="section-title">4. Arch Length Discrepancy</h2>
+<p>Compare available arch space with required space.</p>
+<label for="available">Space available (mm)</label>
+<input id="available" type="number" min="0" step="0.1" placeholder="Available space">
+<label for="required">Space required (mm)</label>
+<input id="required" type="number" min="0" step="0.1" placeholder="Required space">
+<button onclick="calculateALD()">Calculate Discrepancy</button>
+<div id="aldError" class="error"></div>
+<div id="aldResult" class="result" aria-live="polite"></div>
+</div>
+
+<div class="card">
+<h2>Clinical Notes</h2>
+<p class="note">
+These calculators are educational measurement aids.
+Accurate measurements and clinical examination are essential.
+Bolton reference values are comparison values, not universal
+diagnostic cut-offs or automatic treatment recommendations.
+All results must be interpreted by a qualified dental professional.
+</p>
+</div>
+
+<a href="index.html">← Back to Dentistry Hub Homepage</a>
+
+</main>
+
+<script>
+function getNumber(id){
+ return Number(document.getElementById(id).value);
+}
+
+function valid(ids,positiveIds=[]){
+ return ids.every(id=>{
+  const value=document.getElementById(id).value.trim();
+  const number=Number(value);
+  return value!=="" && Number.isFinite(number) &&
+   number>=0 && (!positiveIds.includes(id)||number>0);
+ });
+}
+
+function display(id,html){
+ const el=document.getElementById(id);
+ el.innerHTML=html;
+ el.style.display="block";
+}
+
+function reset(resultId,errorId){
+ document.getElementById(resultId).style.display="none";
+ document.getElementById(errorId).textContent="";
+}
+
+function calculateOverjet(){
+ reset("ojResult","ojError");
+
+ if(!valid(["overjet"])){
+  document.getElementById("ojError").textContent=
+   "Enter a valid non-negative measurement.";
+  return;
+ }
+
+ const v=getNumber("overjet");
+
+ display("ojResult",
+  "Recorded overjet: <strong>"+v.toFixed(1)+" mm</strong>"+
+  "<br>Interpret with the patient's clinical findings."
+ );
+}
+
+function calculateOverbite(){
+ reset("obResult","obError");
+
+ if(!valid(["overlap","crown"],["crown"])){
+  document.getElementById("obError").textContent=
+   "Enter valid measurements. Crown height must be greater than zero.";
+  return;
+ }
+
+ const overlap=getNumber("overlap");
+ const crown=getNumber("crown");
+ const percentage=overlap/crown*100;
+
+ const warning=percentage>100
+ ? `<div class="warning">
+ <strong>⚠️ Measurement requires verification</strong><br>
+ This result exceeds 100%. Verify the measurements and
+ calculation method before clinical interpretation.
+ </div>`:"";
+
+ display("obResult",`
+ Vertical overlap: <strong>${overlap.toFixed(1)} mm</strong><br>
+ Percentage overbite: <strong>${percentage.toFixed(1)}%</strong><br>
+ Formula: overlap ÷ crown height × 100.
+ ${warning}
+ <p class="note">Educational measurement aid only.
+ This result is not a diagnosis or treatment recommendation.</p>
+ `);
+}
+
+function calculateBolton(){
+ reset("boltonResult","boltonError");
+
+ const ids=["max6","mand6","max12","mand12"];
+
+ if(!valid(ids,["max6","max12"])){
+  document.getElementById("boltonError").textContent=
+   "Enter all four valid measurements. Maxillary sums must be greater than zero.";
+  return;
+ }
+
+ function result(mand,max,ideal,sd,label){
+  const ratio=mand/max*100;
+  const lower=ideal-sd;
+  const upper=ideal+sd;
+
+  const discrepancy=ratio>ideal
+   ?mand-(ideal/100)*max
+   :ratio<ideal
+   ?max-mand/(ideal/100)
+   :0;
+
+  const interpretation=ratio>ideal
+   ?"Relative mandibular tooth-size excess."
+   :ratio<ideal
+   ?"Relative maxillary tooth-size excess."
+   :"Ratio equals the reference mean.";
+
+  const outside=ratio<lower||ratio>upper;
+
+  const status=outside
+   ?`<div class="warning">
+    <strong>⚠️ Outside the reference mean ± 1 SD comparison range.</strong>
+    <br>Verify measurements and interpret clinically.
+   </div>`
+   :`<div class="success">
+    <strong>Within the reference mean ± 1 SD comparison range.</strong>
+    <br>This does not rule out a clinically relevant discrepancy.
+   </div>`;
+
+  return `
+   <h3>${label}</h3>
+   Ratio: <strong class="measurement">${ratio.toFixed(2)}%</strong><br>
+   Reference mean: ${ideal.toFixed(1)}%<br>
+   Reference mean ± 1 SD:
+   ${lower.toFixed(2)}% to ${upper.toFixed(2)}%<br>
+   Relative discrepancy:
+   <strong class="measurement">${discrepancy.toFixed(2)} mm</strong><br>
+   ${interpretation}
+   ${status}
+  `;
+ }
+
+ const anterior=result(
+  getNumber("mand6"),getNumber("max6"),
+  77.2,1.65,"Anterior analysis"
+ );
+
+ const overall=result(
+  getNumber("mand12"),getNumber("max12"),
+  91.3,1.91,"Overall analysis"
+ );
+
+ display("boltonResult",
+  anterior+"<hr>"+overall+
+  `<p class="note">
+  Educational calculation only. Reference comparisons are not
+  diagnostic thresholds or treatment recommendations.
+  Clinical interpretation by a qualified dental professional
+  is essential.
+  </p>`
+ );
+}
+
+function calculateALD(){
+ reset("aldResult","aldError");
+
+ if(!valid(["available","required"])){
+  document.getElementById("aldError").textContent=
+   "Enter both valid non-negative measurements.";
+  return;
+ }
+
+ const difference=getNumber("available")-getNumber("required");
+
+ const interpretation=difference<0
+  ?"Space deficiency (crowding)."
+  :difference>0
+  ?"Space excess (spacing)."
+  :"Space balance.";
+
+ display("aldResult",`
+ Discrepancy:
+ <strong>${difference>0?"+":""}${difference.toFixed(1)} mm</strong><br>
+ ${interpretation}<br>
+ Formula: available space − required space.
+ `);
+}
+</script>
+
+</body>
+</html>
