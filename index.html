@@ -1,326 +1,370 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Dentistry Hub - Dental tools, calculators and educational resources.">
-  <title>Dentistry Hub | Dental Tools & Calculators</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <style>
-    :root {
-      --navy: #12334a;
-      --teal: #159b91;
-      --light: #f2f8f8;
-      --text: #263c4a;
-      --muted: #71818a;
-    }
+<title>Dentistry Hub | Dental Learning & Tools</title>
 
-    * { box-sizing: border-box; }
+<meta name="description" content="Dentistry Hub offers educational dental tools, calculators, tooth numbering, eruption guides and learning resources.">
 
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      color: var(--text);
-      background: #fff;
-    }
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-    header {
-      background: white;
-      padding: 18px 7%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #e5eeee;
-      position: sticky;
-      top: 0;
-      z-index: 10;
-    }
+body {
+  font-family: Arial, sans-serif;
+  background: #f3f8fa;
+  color: #263746;
+  line-height: 1.6;
+}
 
-    .logo {
-      color: var(--navy);
-      font-size: 24px;
-      font-weight: bold;
-      text-decoration: none;
-    }
+header {
+  background: #123b50;
+  color: white;
+  padding: 18px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
 
-    .logo span { color: var(--teal); }
+.logo {
+  font-size: 23px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+}
 
-    nav a {
-      text-decoration: none;
-      color: var(--navy);
-      margin-left: 22px;
-      font-size: 14px;
-      font-weight: bold;
-    }
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 20px;
+  font-size: 14px;
+}
 
-    nav a:hover { color: var(--teal); }
+nav a:hover {
+  color: #a8e3ed;
+}
 
-    .hero {
-      background: linear-gradient(120deg, #e7f6f4, #f1f6fc);
-      padding: 85px 8%;
-      text-align: center;
-    }
+.hero {
+  background: linear-gradient(135deg, #14536a, #16869a);
+  color: white;
+  text-align: center;
+  padding: 75px 20px;
+}
 
-    .hero h1 {
-      font-size: clamp(34px, 5vw, 55px);
-      color: var(--navy);
-      margin: 0 0 18px;
-    }
+.hero h1 {
+  font-size: 38px;
+  margin-bottom: 14px;
+}
 
-    .hero h1 span { color: var(--teal); }
+.hero p {
+  max-width: 650px;
+  margin: 0 auto 25px;
+  font-size: 17px;
+  color: #e2f4f7;
+}
 
-    .hero p {
-      max-width: 650px;
-      margin: auto;
-      line-height: 1.8;
-      font-size: 17px;
-    }
+.hero-button {
+  display: inline-block;
+  background: white;
+  color: #14536a;
+  padding: 12px 24px;
+  border-radius: 7px;
+  text-decoration: none;
+  font-weight: bold;
+}
 
-    .hero-button {
-      display: inline-block;
-      margin-top: 28px;
-      padding: 14px 25px;
-      background: var(--teal);
-      color: white;
-      text-decoration: none;
-      border-radius: 8px;
-      font-weight: bold;
-    }
+.hero-button:hover {
+  background: #e5f5f7;
+}
 
-    .hero-button:hover { background: #117e76; }
+.container {
+  max-width: 1150px;
+  margin: auto;
+  padding: 45px 20px;
+}
 
-    section { padding: 60px 8%; }
+.section-heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
 
-    .section-title {
-      text-align: center;
-      color: var(--navy);
-      font-size: 30px;
-    }
+.section-heading h2 {
+  color: #14536a;
+  font-size: 28px;
+  margin-bottom: 8px;
+}
 
-    .section-intro {
-      text-align: center;
-      color: var(--muted);
-      margin-bottom: 38px;
-      line-height: 1.6;
-    }
+.section-heading p {
+  color: #637782;
+}
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 22px;
-    }
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 22px;
+}
 
-    .card {
-      display: block;
-      padding: 28px;
-      border: 1px solid #e3eded;
-      border-radius: 14px;
-      background: white;
-      box-shadow: 0 5px 18px #173b4b0b;
-      text-decoration: none;
-      color: inherit;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
+.tool-card {
+  background: white;
+  padding: 26px;
+  border-radius: 13px;
+  box-shadow: 0 4px 15px #123b5010;
+  border: 1px solid #e4edf0;
+  transition: transform 0.2s, box-shadow 0.2s;
+  display: flex;
+  flex-direction: column;
+}
 
-    a.card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 10px 25px #173b4b18;
-      border-color: var(--teal);
-    }
+.tool-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 22px #123b5020;
+}
 
-    .card .emoji { font-size: 38px; }
+.tool-icon {
+  font-size: 34px;
+  margin-bottom: 12px;
+}
 
-    .card h3 {
-      color: var(--navy);
-      margin-bottom: 10px;
-    }
+.tool-card h3 {
+  color: #14536a;
+  font-size: 19px;
+  margin-bottom: 10px;
+}
 
-    .card p {
-      color: var(--muted);
-      line-height: 1.7;
-      font-size: 14px;
-    }
+.tool-card p {
+  color: #637782;
+  font-size: 14px;
+  margin-bottom: 20px;
+  flex-grow: 1;
+}
 
-    .card-link {
-      color: var(--teal);
-      font-weight: bold;
-      font-size: 14px;
-    }
+.tool-link {
+  display: inline-block;
+  background: #176b80;
+  color: white;
+  text-decoration: none;
+  padding: 10px 15px;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 14px;
+  text-align: center;
+}
 
-    .coming {
-      display: inline-block;
-      background: #eef3f5;
-      color: #607681;
-      padding: 6px 10px;
-      border-radius: 20px;
-      font-size: 11px;
-      font-weight: bold;
-    }
+.tool-link:hover {
+  background: #104b60;
+}
 
-    .about {
-      background: var(--light);
-      text-align: center;
-    }
+.about {
+  background: #e5f1f4;
+  border-radius: 13px;
+  padding: 30px;
+  margin-top: 45px;
+  text-align: center;
+}
 
-    .about p {
-      max-width: 720px;
-      margin: auto;
-      line-height: 1.9;
-      color: var(--muted);
-    }
+.about h2 {
+  color: #14536a;
+  margin-bottom: 12px;
+}
 
-    footer {
-      background: var(--navy);
-      color: white;
-      text-align: center;
-      padding: 32px 15px;
-      line-height: 1.8;
-    }
+.about p {
+  max-width: 750px;
+  margin: auto;
+  color: #506571;
+}
 
-    footer p {
-      font-size: 13px;
-      color: #d2e3e8;
-    }
+footer {
+  background: #123b50;
+  color: white;
+  text-align: center;
+  padding: 28px 15px;
+  margin-top: 25px;
+}
 
-    @media(max-width: 650px) {
-      header {
-        padding: 16px 5%;
-        flex-wrap: wrap;
-        gap: 12px;
-      }
+footer p {
+  margin: 5px 0;
+}
 
-      nav { width: 100%; }
+.footer-small {
+  font-size: 12px;
+  color: #c6dce3;
+  margin-top: 12px;
+}
 
-      nav a {
-        margin: 0 14px 0 0;
-        font-size: 13px;
-      }
+@media (max-width: 600px) {
+  header {
+    justify-content: center;
+    text-align: center;
+  }
 
-      .hero { padding: 60px 6%; }
-      section { padding: 45px 6%; }
-    }
-  </style>
+  nav {
+    width: 100%;
+  }
+
+  nav a {
+    margin: 0 8px;
+  }
+
+  .hero {
+    padding: 55px 18px;
+  }
+
+  .hero h1 {
+    font-size: 29px;
+  }
+
+  .section-heading h2 {
+    font-size: 24px;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <header>
-    <a class="logo" href="#home">Dentistry <span>Hub.</span></a>
+<header>
+  <div class="logo">🦷 Dentistry Hub</div>
 
-    <nav>
-      <a href="#home">Home</a>
-      <a href="#tools">Dental Tools</a>
-      <a href="#about">About</a>
-    </nav>
-  </header>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#tools">Dental Tools</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
 
-  <main>
+<section class="hero" id="home">
+  <h1>Welcome to Dentistry Hub</h1>
 
-    <div class="hero" id="home">
-      <h1>Welcome to <span>Dentistry Hub</span></h1>
+  <p>
+    Your learning space for dental tools, useful calculators,
+    tooth development guides and educational resources.
+    Explore dentistry one step at a time.
+  </p>
 
+  <a href="#tools" class="hero-button">Explore Dental Tools</a>
+</section>
+
+<main class="container" id="tools">
+
+  <div class="section-heading">
+    <h2>Explore Our Dental Tools</h2>
+    <p>
+      Discover our collection of interactive tools and educational resources.
+    </p>
+  </div>
+
+  <div class="tools-grid">
+
+    <div class="tool-card">
+      <div class="tool-icon">🔢</div>
+      <h3>Tooth Numbering Converter</h3>
       <p>
-        Your digital destination for dental calculators,
-        useful tools and educational resources.
-        Explore our growing collection of dentistry tools.
+        Convert between FDI and Universal tooth numbering systems
+        for permanent and primary teeth.
       </p>
-
-      <a class="hero-button" href="#tools">Explore Dental Tools</a>
+      <a href="tooth-numbering.html" class="tool-link">
+        Open Tool →
+      </a>
     </div>
 
-    <section id="tools">
-      <h2 class="section-title">Explore Our Dental Tools</h2>
-
-      <p class="section-intro">
-        Simple and useful digital resources for dental learning and exploration.
-      </p>
-
-      <div class="grid">
-
-        <a class="card" href="tooth-numbering.html">
-          <div class="emoji">🦷</div>
-          <h3>Tooth Numbering Converter</h3>
-          <p>
-            Convert between FDI and Universal tooth numbering
-            systems for permanent and primary teeth.
-          </p>
-          <span class="card-link">Open Tool →</span>
-        </a>
-
-        <a class="card" href="orthodontics.html">
-          <div class="emoji">📐</div>
-          <h3>Orthodontics Tools</h3>
-          <p>
-            Explore overjet, overbite, Bolton analysis
-            and arch length discrepancy calculators.
-          </p>
-          <span class="card-link">Open Tools →</span>
-        </a>
-
-        <div class="card">
-          <div class="emoji">📊</div>
-          <h3>Dental Age Calculator</h3>
-          <p>
-            Explore dental development and age estimation methods.
-          </p>
-          <span class="coming">COMING SOON</span>
-        </div>
-
-        <div class="card">
-          <div class="emoji">🧒</div>
-          <h3>Tooth Eruption Guide</h3>
-          <p>
-            Explore typical eruption stages of primary
-            and permanent teeth.
-          </p>
-          <span class="coming">COMING SOON</span>
-        </div>
-
-        <div class="card">
-          <div class="emoji">📚</div>
-          <h3>Dental Student Corner</h3>
-          <p>
-            Learning resources, study guides and
-            educational material for dental students.
-          </p>
-          <span class="coming">COMING SOON</span>
-        </div>
-
-        <div class="card">
-          <div class="emoji">🩺</div>
-          <h3>Clinical References</h3>
-          <p>
-            A growing collection of dental reference
-            material and learning resources.
-          </p>
-          <span class="coming">COMING SOON</span>
-        </div>
-
-      </div>
-    </section>
-
-    <section class="about" id="about">
-      <h2 class="section-title">About Dentistry Hub</h2>
-
+    <div class="tool-card">
+      <div class="tool-icon">📐</div>
+      <h3>Orthodontics Tools</h3>
       <p>
-        Dentistry Hub is a growing digital project designed
-        to bring useful dental tools and educational resources
-        together in one place. Our goal is to make dental
-        information easier to explore and access.
+        Explore overjet, overbite, Bolton analysis and
+        arch length discrepancy calculators.
       </p>
-    </section>
+      <a href="orthodontics.html" class="tool-link">
+        Open Tools →
+      </a>
+    </div>
 
-  </main>
+    <div class="tool-card">
+      <div class="tool-icon">📅</div>
+      <h3>Dental Age Calculator</h3>
+      <p>
+        Calculate chronological age in years, months and days
+        using date of birth and examination date.
+      </p>
+      <a href="dental-age-calculator.html" class="tool-link">
+        Calculate Age →
+      </a>
+    </div>
 
-  <footer>
-    <strong>Dentistry Hub</strong>
-    <p>Your Digital Destination for Dentistry</p>
+    <div class="tool-card">
+      <div class="tool-icon">🦷</div>
+      <h3>Tooth Eruption Guide</h3>
+      <p>
+        Explore typical eruption periods for primary
+        and permanent teeth.
+      </p>
+      <a href="tooth-eruption.html" class="tool-link">
+        Explore Guide →
+      </a>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-icon">📚</div>
+      <h3>Dental Student Corner</h3>
+      <p>
+        Learn dental terminology, revise tooth anatomy,
+        practise flashcards and test your knowledge.
+      </p>
+      <a href="dental-student-corner.html" class="tool-link">
+        Start Learning →
+      </a>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-icon">📖</div>
+      <h3>Clinical References</h3>
+      <p>
+        Find dental learning topics, professional resources
+        and useful educational references.
+      </p>
+      <a href="clinical-references.html" class="tool-link">
+        View References →
+      </a>
+    </div>
+
+  </div>
+
+  <section class="about" id="about">
+    <h2>About Dentistry Hub</h2>
+
     <p>
-      Educational resources only. Calculators are not a
-      substitute for professional clinical judgement.
+      Dentistry Hub is an educational project designed to make
+      dental learning more accessible and organised. Our goal is
+      to bring useful dental tools, learning resources and
+      interactive educational features together in one place.
     </p>
-    <p>© 2026 Dentistry Hub. All rights reserved.</p>
-  </footer>
+
+    <p style="margin-top: 12px;">
+      Learn. Explore. Understand Dentistry.
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  <p><strong>🦷 Dentistry Hub</strong></p>
+  <p>Learn. Explore. Understand Dentistry.</p>
+
+  <p class="footer-small">
+    Educational purposes only. This website does not replace
+    professional dental advice, diagnosis or treatment.
+  </p>
+
+  <p class="footer-small">
+    © 2026 Dentistry Hub
+  </p>
+</footer>
 
 </body>
 </html>
