@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Calculate chronological age in years, months and days for dental records.">
+<title>Dental Age Calculator | Dentistry Hub</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f3f7fb;
+  color:#243447;
+}
+
+header{
+  background:#123b56;
+  color:white;
+  text-align:center;
+  padding:28px 15px;
+}
+
+header h1{margin:0 0 8px}
+
+nav{margin-top:15px}
+
+nav a{
+  color:white;
+  margin:0 9px;
+  text-decoration:none;
+}
+
+.container{
+  max-width:750px;
+  margin:35px auto;
+  padding:15px;
+}
+
+.card{
+  background:white;
+  padding:25px;
+  border-radius:13px;
+  margin-bottom:22px;
+  box-shadow:0 4px 15px rgba(0,0,0,.06);
+}
+
+h2{color:#123b56}
+
+label{
+  display:block;
+  font-weight:bold;
+  margin-top:20px;
+}
+
+input{
+  width:100%;
+  padding:13px;
+  margin-top:8px;
+  border:1px solid #cbd5df;
+  border-radius:8px;
+  font-size:16px;
+}
+
+button{
+  background:#087e8b;
+  color:white;
+  border:0;
+  padding:13px 20px;
+  border-radius:8px;
+  cursor:pointer;
+  font-size:16px;
+  margin:18px 8px 0 0;
+}
+
+button:hover{background:#06636d}
+
+.secondary{background:#657586}
+.secondary:hover{background:#4c5b69}
+
+#result{
+  display:none;
+  background:#e8f6f7;
+  padding:20px;
+  margin-top:22px;
+  border-radius:10px;
+  text-align:center;
+}
+
+.age{
+  font-size:27px;
+  font-weight:bold;
+  color:#087e8b;
+  line-height:1.5;
+}
+
+#error{
+  color:#b42318;
+  margin-top:15px;
+  font-weight:bold;
+}
+
+.note{
+  background:#edf3f7;
+  padding:15px;
+  border-radius:8px;
+  line-height:1.6;
+}
+
+footer{
+  text-align:center;
+  padding:22px;
+  color:#657586;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Dental Age Calculator</h1>
+  <p>Dentistry Hub | Dental Learning Tools</p>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="tooth-numbering.html">Tooth Numbering</a>
+    <a href="orthodontics.html">Orthodontics</a>
+    <a href="tooth-eruption.html">Tooth Eruption</a>
+    <a href="dental-student-corner.html">Student Corner</a>
+  </nav>
+</header>
+
+<main class="container">
+
+<section class="card">
+  <h2>Calculate Chronological Age</h2>
+
+  <p>
+    Enter the date of birth and the dental examination date
+    to calculate chronological age in years, months and days.
+  </p>
+
+  <form id="ageForm">
+    <label for="dob">Date of Birth</label>
+    <input type="date" id="dob" required>
+
+    <label for="assessmentDate">Dental Examination Date</label>
+    <input type="date" id="assessmentDate" required>
+
+    <button type="submit">Calculate Age</button>
+    <button type="reset" class="secondary">Clear</button>
+  </form>
+
+  <p id="error" role="alert"></p>
+
+  <div id="result" aria-live="polite">
+    <h2>Calculated Age</h2>
+    <div class="age" id="ageOutput"></div>
+    <p id="summary"></p>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Understanding Chronological Age</h2>
+
+  <p>
+    Chronological age is the time elapsed between a person's
+    date of birth and a selected assessment date.
+  </p>
+
+  <p class="note">
+    This calculator determines chronological age only.
+    It does not estimate dental development, skeletal maturity,
+    biological age or radiographic dental age.
+  </p>
+</section>
+
+</main>
+
+<footer>
+  © Dentistry Hub | Educational Dental Tools
+</footer>
+
+<script>
+const form = document.getElementById("ageForm");
+const dobInput = document.getElementById("dob");
+const assessmentInput = document.getElementById("assessmentDate");
+const result = document.getElementById("result");
+const error = document.getElementById("error");
+
+function parseDate(value){
+  if(!value) return null;
+
+  const parts = value.split("-").map(Number);
+
+  if(parts.length !== 3) return null;
+
+  const date = new Date(Date.UTC(
+    parts[0], parts[1] - 1, parts[2]
+  ));
+
+  if(
+    date.getUTCFullYear() !== parts[0] ||
+    date.getUTCMonth() !== parts[1] - 1 ||
+    date.getUTCDate() !== parts[2]
+  ){
+    return null;
+  }
+
+  return date;
+}
+
+form.addEventListener("submit", function(event){
+  event.preventDefault();
+
+  error.textContent = "";
+  result.style.display = "none";
+
+  const birth = parseDate(dobInput.value);
+  const assessment = parseDate(assessmentInput.value);
+
+  if(!birth || !assessment){
+    error.textContent = "Please enter both valid dates.";
+    return;
+  }
+
+  if(assessment < birth){
+    error.textContent =
+      "The examination date cannot be earlier than the date of birth.";
+    return;
+  }
+
+  let years =
+    assessment.getUTCFullYear() - birth.getUTCFullYear();
+
+  let months =
+    assessment.getUTCMonth() - birth.getUTCMonth();
+
+  let days =
+    assessment.getUTCDate() - birth.getUTCDate();
+
+  if(days < 0){
+    const previousMonthDays = new Date(Date.UTC(
+      assessment.getUTCFullYear(),
+      assessment.getUTCMonth(),
+      0
+    )).getUTCDate();
+
+    days += previousMonthDays;
+    months--;
+  }
+
+  if(months < 0){
+    months += 12;
+    years--;
+  }
+
+  document.getElementById("ageOutput").textContent =
+    years + " Years, " + months + " Months, " + days + " Days";
+
+  document.getElementById("summary").textContent =
+    "Age calculated on " + assessmentInput.value;
+
+  result.style.display = "block";
+});
+
+form.addEventListener("reset", function(){
+  error.textContent = "";
+  result.style.display = "none";
+});
+</script>
+
+</body>
+</html>
