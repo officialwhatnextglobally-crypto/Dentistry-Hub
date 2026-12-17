@@ -71,7 +71,7 @@ footer{text-align:center;padding:18px;color:var(--muted);font-size:12px}
  <h2>1 · X-ray workspace</h2>
  <div class="toolbar">
   <label class="fileButton" for="imageFile">Upload lateral X-ray</label>
-  <input id="imageFile" type="file" accept="image/*">
+  <input id="imageFile" type="file" accept="image/*,.jfif,.jif,.jpg,.jpeg,.png,.webp">
   <button class="secondary" id="zoomMinus">Zoom −</button>
   <button class="secondary" id="zoomPlus">Zoom +</button>
   <button class="secondary" id="zoomReset">Fit / reset</button>
@@ -191,7 +191,7 @@ function setStatus(t){$("status").textContent=t;}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function buildLandmarks(){
  const groups=["Skeletal","Dental","Soft tissue"];
- $("landmarkGroups").innerHTML=groups.map(g=><details open><summary>${g} (${defs.filter(d=>d.group===g).length})</summary><div class="landmark-grid">${defs.filter(d=>d.group===g).map(d=><button class="landmark" data-id="${d.id}"><strong>${d.id}</strong> · ${d.name}</button>).join("")}</div></details>).join("");
+ $("landmarkGroups").innerHTML=groups.map(g=>`<details open><summary>${g} (${defs.filter(d=>d.group===g).length})</summary><div class="landmark-grid">${defs.filter(d=>d.group===g).map(d=>`<button class="landmark" data-id="${d.id}"><strong>${d.id}</strong> · ${d.name}</button>`).join("")}</div></details>`).join("");
  document.querySelectorAll(".landmark").forEach(b=>b.addEventListener("click",()=>{selected=b.dataset.id;render();setStatus("Selected "+selected+". Click the X-ray to place or reposition it.");}));
 }
 function saveHistory(){history.push(clone(points));if(history.length>80)history.shift();}
@@ -227,7 +227,7 @@ function fmtAngle(x){return x===null||!Number.isFinite(x)?"—":x.toFixed(1)+"°
 function fmtDistance(x){if(x===null||!Number.isFinite(x))return"—";return (calibration?x/calibration.pxPerMm:x).toFixed(2)+(calibration?" mm":" px");}
 function line(a,b,label,color="#70d9d0"){
  if(!a||!b)return"";
- return <line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${color}" stroke-width="${Math.max(imageW,imageH)*.0025}" stroke-dasharray="${Math.max(imageW,imageH)*.009} ${Math.max(imageW,imageH)*.006}"/><text class="line-label" x="${(a.x+b.x)/2+8}" y="${(a.y+b.y)/2-8}">${esc(label)}</text>;
+ return `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${color}" stroke-width="${Math.max(imageW,imageH)*.0025}" stroke-dasharray="${Math.max(imageW,imageH)*.009} ${Math.max(imageW,imageH)*.006}"/><text class="line-label" x="${(a.x+b.x)/2+8}" y="${(a.y+b.y)/2-8}">${esc(label)}</text>`;
 }
 function getPlanes(){
  const upper=mid("U1Tip","UMTip"),lower=mid("L1Tip","LMTip");
@@ -258,7 +258,7 @@ function render(){
  }
  if(showP){
   defs.forEach(d=>{const p=points[d.id];if(!p)return;const r=Math.max(imageW,imageH)*.004;
-   out+=<g class="point ${selected===d.id?"selected":""}" data-id="${d.id}"><circle cx="${p.x}" cy="${p.y}" r="${r}" fill="${groupColors[d.group]}"/>${showT?<text x="${p.x+r+3}" y="${p.y-r-3}">${esc(d.id)}</text>:""}</g>;
+   out+=`<g class="point ${selected===d.id?"selected":""}" data-id="${d.id}"><circle cx="${p.x}" cy="${p.y}" r="${r}" fill="${groupColors[d.group]}"/>${showT?`<text x="${p.x+r+3}" y="${p.y-r-3}">${esc(d.id)}</text>`:""}</g>`;
   });
  }
  svg.innerHTML=out;
@@ -301,15 +301,15 @@ function calculate(){
  ["ANS–PNS length",fmtDistance(ansPns),"Palatal length"]
  ];
  results=Object.fromEntries(items.map(i=>[i[0],{value:i[1],definition:i[2]}]));
- $("metrics").innerHTML=items.map(i=><div class="metric"><strong>${esc(i[0])}</strong><output>${esc(i[1])}</output><small>${esc(i[2])}</small></div>).join("");
+ $("metrics").innerHTML=items.map(i=>`<div class="metric"><strong>${esc(i[0])}</strong><output>${esc(i[1])}</output><small>${esc(i[2])}</small></div>`).join("");
 }
-function setZoom(){viewport.style.transform=scale(${zoom});viewport.style.transformOrigin="top left";stage.scrollLeft=0;stage.scrollTop=0;}
+function setZoom(){viewport.style.transform=`scale(${zoom})`;viewport.style.transformOrigin="top left";stage.scrollLeft=0;stage.scrollTop=0;}
 function loadImage(data,name){
  imageData=data;imageName=name||"X-ray";const im=new Image();
  im.onload=()=>{
   imageW=im.naturalWidth;imageH=im.naturalHeight;
   img.src=data;img.width=imageW;img.height=imageH;
-  svg.setAttribute("viewBox",0 0 ${imageW} ${imageH});
+  svg.setAttribute("viewBox",`0 0 ${imageW} ${imageH}`);
   svg.setAttribute("width",imageW);svg.setAttribute("height",imageH);
   viewport.hidden=false;$("empty").hidden=true;
   viewport.style.width=imageW+"px";viewport.style.height=imageH+"px";
@@ -322,9 +322,11 @@ function loadImage(data,name){
 }
 $("imageFile").addEventListener("change",e=>{
  const file=e.target.files&&e.target.files[0];if(!file)return;
- if(!file.type.startsWith("image/")){alert("Please choose an image file.");return;}
+ const ext=(file.name.split(".").pop()||"").toLowerCase();
+  const allowed=["jpg","jpeg","jfif","jif","png","webp","bmp","gif"];
+  if(!file.type.startsWith("image/")&&!allowed.includes(ext)){alert("Please choose a JPG, JPEG, JFIF, PNG or WebP image.");return;}
  const reader=new FileReader();
- reader.onload=()=>loadImage(reader.result,file.name);
+ reader.onload=()=>{if(typeof reader.result!=="string"){alert("Could not read this image.");return;}loadImage(reader.result,file.name);};
  reader.onerror=()=>alert("Could not read this file. Try another image.");
  reader.readAsDataURL(file);
  e.target.value="";
@@ -380,7 +382,7 @@ $("calibrateBtn").onclick=()=>{
  calibrationMode=true;calibrationClicks=[];setStatus("Calibration mode: click the first endpoint of the known distance.");
 };
 $("cancelCalibration").onclick=()=>{calibrationMode=false;calibrationClicks=[];setStatus("Calibration cancelled.");};
-function updateCalibration(){$("calibrationStatus").textContent=calibration?Calibrated: ${calibration.pxPerMm.toFixed(2)} pixels per mm.:"Not calibrated. Linear distances are displayed in pixels.";}
+function updateCalibration(){$("calibrationStatus").textContent=calibration?`Calibrated: ${calibration.pxPerMm.toFixed(2)} pixels per mm.`:"Not calibrated. Linear distances are displayed in pixels.";}
 function download(name,content,type){
  const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement("a");
  a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
