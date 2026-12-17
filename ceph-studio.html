@@ -2,341 +2,360 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Ceph Lab by Dentistry Hub: educational cephalometric landmark placement and analysis.">
-<title>Ceph Lab | Dentistry Hub</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ortho Ceph Studio | Dentistry Hub</title>
 <style>
-:root{--navy:#12334a;--teal:#159b91;--light:#f2f8f8;--text:#263c4a;--border:#dce7e9}
+:root {
+  --navy:#12334a; --teal:#159b91; --light:#f2f8f8;
+  --ink:#263c4a; --muted:#6b7e89; --line:#dce7e9;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--light);color:var(--text);font-family:Arial,sans-serif}
-header{background:var(--navy);color:white;text-align:center;padding:24px 15px}
-header h1{margin:0 0 8px;font-size:29px}
-header p{margin:0;color:#d9e9ed}
-main{max-width:1200px;margin:25px auto;padding:0 15px 40px}
-.panel{background:white;border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:20px}
-h2{font-size:21px;margin:0 0 15px;color:var(--navy)}
-h3{font-size:16px}
-button,.upload-label{border:0;background:var(--teal);color:white;padding:11px 15px;border-radius:7px;cursor:pointer;font-weight:600;margin:4px 3px 4px 0}
-button.secondary{background:var(--navy)}
-button.light{background:#e8f2f2;color:var(--navy)}
-button:disabled{opacity:.45;cursor:not-allowed}
-input{max-width:100%}
-.help{font-size:13px;line-height:1.6;color:#637681}
-.warning{background:#fff8e8;border-left:4px solid #e0a332;padding:12px;border-radius:5px;font-size:13px;line-height:1.6}
-.workspace{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:18px;align-items:start}
-#stage{position:relative;background:#17242c;width:100%;min-height:220px;border-radius:9px;overflow:hidden;display:flex;align-items:center;justify-content:center}
-#xray{width:100%;height:auto;display:none;transform-origin:center center}
-#markers{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation;cursor:crosshair}
-.dot{fill:white;stroke-width:3}
-.mark-label{fill:white;font-weight:bold;font-size:16px;stroke:#17242c;stroke-width:3px;paint-order:stroke}
-.list{display:grid;gap:7px}
-.item{display:flex;align-items:center;justify-content:space-between;gap:5px;border:1px solid var(--border);border-radius:7px;padding:8px;font-size:13px}
-.item.active{border:2px solid var(--teal);background:#effafa}
-.item button{padding:6px 9px;font-size:12px;margin:0}
-.progress{height:8px;background:#e7eeee;border-radius:8px;overflow:hidden;margin:10px 0}
-.progress div{height:100%;background:var(--teal);width:0}
-.status{font-size:13px;color:#637681;margin:10px 0}
-.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
-.metric{border:1px solid var(--border);border-radius:8px;padding:13px;background:#fbfdfd}
-.metric strong{display:block;color:var(--navy);font-size:21px;margin-top:7px}
-.metric small{font-size:11px;color:#637681}
-footer{text-align:center;color:#637681;font-size:12px;padding:20px}
-@media(max-width:800px){.workspace{grid-template-columns:1fr}}
-@media print{header{background:white;color:black}header p{color:black}button,input{display:none!important}body{background:white}.panel{break-inside:avoid}}
+body{margin:0;background:var(--light);color:var(--ink);
+  font-family:Arial,Helvetica,sans-serif}
+header{background:var(--navy);color:white;padding:19px 5%;
+  display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{font-size:22px;margin:0}
+header small{color:#c9e5e4}
+main{max-width:1450px;margin:auto;padding:22px}
+.panel{background:white;border:1px solid var(--line);border-radius:14px;
+  padding:17px;margin-bottom:18px;box-shadow:0 3px 12px #12334a0a}
+h2{font-size:18px;color:var(--navy);margin:0 0 13px}
+h3{font-size:15px;color:var(--navy);margin:16px 0 9px}
+p{line-height:1.5}
+.layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr);gap:18px}
+.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button,.upload{border:0;border-radius:8px;background:var(--teal);color:white;
+  padding:10px 13px;font-weight:600;cursor:pointer;font-size:13px}
+button.secondary{background:#eaf2f3;color:var(--navy)}
+button.danger{background:#a43e45}
+button:disabled{opacity:.4;cursor:not-allowed}
+input[type=file]{max-width:100%}
+#stage{width:100%;position:relative;overflow:hidden;background:#17242c;
+  border-radius:10px;min-height:220px;display:flex;align-items:center;
+  justify-content:center}
+#stageInner{position:relative;width:100%;transform-origin:center center}
+#xray{display:block;width:100%;height:auto;user-select:none}
+#overlay{position:absolute;inset:0;width:100%;height:100%;
+  overflow:visible;cursor:crosshair}
+#overlay text{font-family:Arial,sans-serif;font-weight:bold;
+  paint-order:stroke;stroke:#10232d;stroke-width:3px;stroke-linejoin:round;
+  fill:white;font-size:22px;pointer-events:none}
+.point{cursor:pointer}
+.point circle{stroke:white;stroke-width:3}
+.point.selected circle{stroke:#ffdf54;stroke-width:6}
+#empty{color:#dce8eb;text-align:center;padding:45px 15px}
+.landmark-list{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.landmark{border:1px solid var(--line);background:white;border-radius:8px;
+  padding:9px;text-align:left;color:var(--ink);font-size:12px}
+.landmark.active{background:#e6f5f3;border-color:var(--teal)}
+.landmark.done{border-left:4px solid var(--teal)}
+.landmark strong{display:block;font-size:13px;margin-bottom:3px}
+.hint{font-size:12px;color:var(--muted)}
+.status{background:#eef7f6;padding:10px;border-radius:8px;font-size:13px}
+.measurements{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.metric{border:1px solid var(--line);padding:11px;border-radius:9px}
+.metric strong{display:block;color:var(--navy);font-size:13px}
+.metric output{display:block;font-size:21px;font-weight:bold;color:var(--teal);
+  margin-top:6px}
+.metric small{color:var(--muted);font-size:11px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{padding:9px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--navy)}
+.note{font-size:12px;color:var(--muted);line-height:1.5}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}main{padding:12px}}
 </style>
 </head>
 <body>
-
 <header>
-<h1>🦷 Ceph Lab</h1>
-<p>Advanced Educational Cephalometric Studio | Dentistry Hub</p>
+  <div>
+    <h1>🦷 Ortho Ceph Studio</h1>
+    <small>Powered by Dentistry Hub · Learn • Analyse • Explore</small>
+  </div>
+  <span>Educational cephalometric workspace</span>
 </header>
 
 <main>
-
 <section class="panel">
-<h2>1. Upload Lateral Cephalometric X-ray</h2>
-<input type="file" id="fileInput" accept="image/*">
-<p class="help">Upload a lateral cephalometric X-ray in JPG, PNG or another supported image format. Use authorized, de-identified educational images.</p>
-<div id="uploadStatus" class="status">Waiting for X-ray upload.</div>
+  <h2>1. Upload lateral cephalometric X-ray</h2>
+  <div class="controls">
+    <input id="fileInput" type="file" accept="image/*">
+    <button class="secondary" id="zoomOut">Zoom −</button>
+    <button class="secondary" id="zoomIn">Zoom +</button>
+    <button class="secondary" id="resetZoom">Reset zoom</button>
+    <button class="secondary" id="undo">Undo last point</button>
+    <button class="danger" id="clear">Clear landmarks</button>
+  </div>
+  <p class="hint">Upload a clear lateral cephalogram. Select a landmark from the list, then click its location on the image. Select it again and click a new location to reposition it.</p>
+  <div id="stage">
+    <div id="empty">Upload an X-ray to begin landmark tracing.</div>
+    <div id="stageInner" hidden>
+      <img id="xray" alt="Uploaded lateral cephalometric X-ray">
+      <svg id="overlay" viewBox="0 0 1000 1000" preserveAspectRatio="none"></svg>
+    </div>
+  </div>
+  <p id="status" class="status">Waiting for X-ray upload.</p>
+</section>
+
+<div class="layout">
+<section class="panel">
+  <h2>2. Landmark selection</h2>
+  <p class="hint">Select a point below, then click its anatomical location on the X-ray.</p>
+  <div id="landmarkList" class="landmark-list"></div>
+  <h3>Reference lines</h3>
+  <p class="hint">Lines appear automatically when their required landmarks are marked.</p>
+  <div id="lineStatus" class="hint">No reference lines available yet.</div>
 </section>
 
 <section class="panel">
-<h2>2. Cephalometric Landmark Identification</h2>
-<div class="warning">Select a landmark from the checklist, then click its anatomical location on the X-ray. Select it again to reposition it. Landmark placement requires anatomical knowledge and professional verification.</div>
-
-<div style="margin:12px 0">
-<button class="secondary" id="zoomIn">+ Zoom</button>
-<button class="secondary" id="zoomOut">− Zoom</button>
-<button class="light" id="zoomReset">Reset zoom</button>
+  <h2>3. Cephalometric measurements</h2>
+  <div id="metrics" class="measurements"></div>
+  <h3>Landmark completion</h3>
+  <div id="progress" class="status">0 of 25 landmarks placed.</div>
+  <h3>Export</h3>
+  <div class="controls">
+    <button id="downloadJSON">Download data (JSON)</button>
+    <button id="printReport" class="secondary">Print / Save PDF</button>
+  </div>
+  <p class="note">Measurements are geometric calculations from manually placed points. No diagnostic interpretation or treatment recommendation is generated.</p>
+</section>
 </div>
 
-<div class="workspace">
-<div>
-<div id="stage">
-<img id="xray" alt="Uploaded cephalometric X-ray">
-<svg id="markers" viewBox="0 0 1000 1000" preserveAspectRatio="none"></svg>
-<div id="empty" style="position:absolute;color:white;text-align:center;padding:20px">Upload your X-ray to start marking landmarks.</div>
-</div>
-<p class="help">Click the image to place the selected landmark. Markers are positioned relative to the displayed image.</p>
-</div>
-<div>
-<h3>Landmark Checklist</h3>
-<div class="progress"><div id="progressBar"></div></div>
-<div id="progressText" class="status">0 / 12 marked</div>
-<div class="list" id="landmarkList"></div>
-</div>
-</div>
-
-<button class="light" id="undo">Undo last placement</button>
-<button class="light" id="reset">Clear all landmarks</button>
-</section>
-
 <section class="panel">
-<h2>3. Landmark Reference Guide</h2>
-<div id="reference" class="help"></div>
+  <h2>4. Measurement definitions and limitations</h2>
+  <table>
+    <thead><tr><th>Measurement</th><th>Definition used in this prototype</th></tr></thead>
+    <tbody>
+      <tr><td>SNA</td><td>Angle S–N–A.</td></tr>
+      <tr><td>SNB</td><td>Angle S–N–B.</td></tr>
+      <tr><td>ANB</td><td>SNA minus SNB.</td></tr>
+      <tr><td>FMA</td><td>Smaller angle between Frankfort horizontal (Po–Or) and Go–Me.</td></tr>
+      <tr><td>SN–GoGn</td><td>Smaller angle between S–N and Go–Gn.</td></tr>
+      <tr><td>U1–SN</td><td>Directed angle between S–N and upper incisor root-apex-to-tip axis.</td></tr>
+      <tr><td>IMPA</td><td>Directed angle between Go–Me and lower incisor root-apex-to-tip axis.</td></tr>
+      <tr><td>Interincisal</td><td>Smaller angle between upper and lower incisor axes.</td></tr>
+      <tr><td>Upper / lower lip to E-line</td><td>Signed perpendicular distance to the soft-tissue nose–chin line.</td></tr>
+    </tbody>
+  </table>
+  <p class="note"><strong>Important:</strong> These are explicit geometric conventions for this prototype, not a claim of equivalence to every published cephalometric analysis. Clinical conventions, landmark definitions, angle orientation and reference standards must be checked with the supervising orthodontist. Distances are in image-coordinate units until calibrated with a known scale.</p>
 </section>
-
-<section class="panel">
-<h2>4. Cephalometric Analysis</h2>
-<p class="help">Calculations are geometric estimates. The current prototype does not implement or validate complete Steiner, Tweed, Downs or McNamara analyses.</p>
-<button id="calculate">Calculate available measurements</button>
-<div id="results" style="margin-top:15px">Upload an X-ray and mark the required landmarks.</div>
-<div class="warning" style="margin-top:15px">Linear measurements in millimetres require image calibration. No pixel-to-millimetre calibration is currently implemented.</div>
-</section>
-
-<section class="panel">
-<h2>5. Clinical Interpretation</h2>
-<div class="warning">Educational support only. This tool does not diagnose skeletal discrepancies or recommend treatment. A qualified orthodontist must verify landmark placement, measurements, reference values and clinical interpretation.</div>
-<div id="interpretation">Complete the required landmarks and calculate measurements to view the educational summary.</div>
-</section>
-
-<section class="panel">
-<h2>6. Clinical Report</h2>
-<button id="print">Print / Save as PDF</button>
-<button class="secondary" id="download">Download Landmark Data</button>
-<p class="help">The report is an educational record and must not be used as a standalone diagnostic document.</p>
-</section>
-
 </main>
 
-<footer>Dentistry Hub | Ceph Lab | Educational Use</footer>
+<footer>Dentistry Hub · Ortho Ceph Studio · Educational use only</footer>
 
 <script>
-"use strict";
-
-const landmarks=[
-{id:"S",name:"Sella",description:"Centre of the sella turcica.",color:"#29a9ff"},
-{id:"N",name:"Nasion",description:"Anterior frontonasal suture point.",color:"#ff5252"},
-{id:"A",name:"Point A",description:"Deepest point on anterior maxillary contour.",color:"#41c979"},
-{id:"B",name:"Point B",description:"Deepest point on anterior mandibular contour.",color:"#ff9d36"},
-{id:"Pog",name:"Pogonion",description:"Most anterior point on the bony chin.",color:"#c77dff"},
-{id:"Gn",name:"Gnathion",description:"Anteroinferior chin point, conventionally between Pogonion and Menton.",color:"#ff65bd"},
-{id:"Me",name:"Menton",description:"Lowest point on mandibular symphysis.",color:"#20d4c5"},
-{id:"Go",name:"Gonion",description:"Constructed point at mandibular angle.",color:"#f0d64b"},
-{id:"ANS",name:"Anterior Nasal Spine",description:"Anterior tip of maxillary nasal spine.",color:"#ff794e"},
-{id:"PNS",name:"Posterior Nasal Spine",description:"Posterior tip of hard palate.",color:"#91d6ff"},
-{id:"Or",name:"Orbitale",description:"Lowest point on orbital rim.",color:"#b8e65c"},
-{id:"Po",name:"Porion",description:"Highest point of external auditory meatus.",color:"#e3a2ff"}
+const definitions = [
+ ["S","Sella","Skeletal"],["N","Nasion","Skeletal"],
+ ["A","Point A","Skeletal"],["B","Point B","Skeletal"],
+ ["Pog","Pogonion","Skeletal"],["Gn","Gnathion","Skeletal"],
+ ["Me","Menton","Skeletal"],["Go","Gonion","Skeletal"],
+ ["ANS","Anterior nasal spine","Skeletal"],["PNS","Posterior nasal spine","Skeletal"],
+ ["Or","Orbitale","Skeletal"],["Po","Porion","Skeletal"],
+ ["Ar","Articulare","Skeletal"],
+ ["U1Tip","Upper central incisor tip","Dental"],
+ ["U1Apex","Upper central incisor root apex","Dental"],
+ ["L1Tip","Lower central incisor tip","Dental"],
+ ["L1Apex","Lower central incisor root apex","Dental"],
+ ["UMTip","Upper molar cusp tip","Dental"],
+ ["UMApex","Upper molar root apex","Dental"],
+ ["LMTip","Lower molar cusp tip","Dental"],
+ ["LMApex","Lower molar root apex","Dental"],
+ ["UL","Upper lip","Soft tissue"],
+ ["LL","Lower lip","Soft tissue"],
+ ["Prn","Pronasale (nose tip)","Soft tissue"],
+ ["PogS","Soft-tissue pogonion","Soft tissue"]
 ];
 
-const points={};
-let selected=null;
-let imageReady=false;
-let history=[];
-let zoom=1;
-const $=id=>document.getElementById(id);
-const xray=$("xray");
-const svg=$("markers");
+const colors = {
+ Skeletal:"#16c7b3", Dental:"#ffad42", "Soft tissue":"#e879c4"
+};
+let points = {};
+let selected = "S";
+let history = [];
+let zoom = 1;
+let imageLoaded = false;
 
-function status(message){$("uploadStatus").textContent=message}
+const $ = id => document.getElementById(id);
+const stage = $("stage"), inner = $("stageInner"), img = $("xray");
+const svg = $("overlay");
 
-function saveHistory(){
-history.push(JSON.stringify(points));
-if(history.length>30)history.shift();
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+
+function buildList(){
+ $("landmarkList").innerHTML = definitions.map(([id,name,group]) =>
+ `<button class="landmark" data-id="${id}">
+ <strong>${id} · ${name}</strong><span class="hint">${group}</span></button>`
+ ).join("");
+ $("landmarkList").querySelectorAll("button").forEach(btn=>{
+   btn.addEventListener("click",()=>{selected=btn.dataset.id;render();});
+ });
 }
-
+function markPoint(id,p){
+ points[id]=p;
+}
+function addLine(a,b,color,label){
+ if(!points[a]||!points[b]) return "";
+ const p=points[a],q=points[b];
+ return `<line x1="${p.x}" y1="${p.y}" x2="${q.x}" y2="${q.y}"
+ stroke="${color}" stroke-width="3" stroke-dasharray="9 6"/>
+ <text x="${(p.x+q.x)/2+7}" y="${(p.y+q.y)/2-7}">${label}</text>`;
+}
 function render(){
-$("landmarkList").innerHTML="";
-$("reference").innerHTML="";
-landmarks.forEach(l=>{
-const row=document.createElement("div");
-row.className="item"+(selected===l.id?" active":"");
-const name=document.createElement("span");
-name.textContent=l.id+" — "+l.name;
-name.style.color=l.color;
-name.style.fontWeight="bold";
-const btn=document.createElement("button");
-btn.textContent=points[l.id]?"Move":"Mark";
-btn.disabled=!imageReady;
-btn.onclick=()=>{selected=l.id;render();status("Click the X-ray to place "+l.name+".")};
-row.append(name,btn);
-$("landmarkList").appendChild(row);
+ if(!imageLoaded)return;
+ let out="";
+ out+=addLine("S","N","#f2df55","SN");
+ out+=addLine("Po","Or","#5dd6ff","FH");
+ out+=addLine("Go","Me","#ff8d65","Go-Me");
+ out+=addLine("Go","Gn","#ff9e54","Go-Gn");
+ out+=addLine("N","A","#83e0a0","NA");
+ out+=addLine("N","B","#83e0a0","NB");
+ out+=addLine("A","Pog","#c49bff","A-Pog");
+ out+=addLine("ANS","PNS","#ffffff","Palatal plane");
+ out+=addLine("U1Apex","U1Tip","#ffad42","U1");
+ out+=addLine("L1Apex","L1Tip","#ffad42","L1");
+ out+=addLine("UMTip","UMApex","#ffad42","UM");
+ out+=addLine("LMTip","LMApex","#ffad42","LM");
+ out+=addLine("Prn","PogS","#e879c4","E-line");
 
-const ref=document.createElement("p");
-ref.textContent=l.id+" — "+l.name+": "+l.description;
-$("reference").appendChild(ref);
-});
-const count=Object.keys(points).length;
-$("progressText").textContent=count+" / 12 marked";
-$("progressBar").style.width=(count/12*100)+"%";
-draw();
+ definitions.forEach(([id,name,group])=>{
+   const p=points[id];if(!p)return;
+   const color=colors[group];
+   out+=`<g class="point ${selected===id?"selected":""}" data-point="${id}">
+   <circle cx="${p.x}" cy="${p.y}" r="10" fill="${color}"/>
+   <text x="${p.x+12}" y="${p.y-12}">${id}</text></g>`;
+ });
+ svg.innerHTML=out;
+ $("landmarkList").querySelectorAll("button").forEach(btn=>{
+   btn.classList.toggle("active",btn.dataset.id===selected);
+   btn.classList.toggle("done",!!points[btn.dataset.id]);
+ });
+ $("progress").textContent=${Object.keys(points).length} of ${definitions.length} landmarks placed.;
+ $("status").textContent=points[selected]
+   ? ${selected} is marked. Click the image to reposition it, or choose another landmark.
+   : Selected: ${selected}. Click its location on the X-ray.;
+ updateLines();calculate();
 }
-
-function draw(){
-svg.innerHTML="";
-landmarks.forEach(l=>{
-if(!points[l.id])return;
-const p=points[l.id];
-const circle=document.createElementNS("http://www.w3.org/2000/svg","circle");
-circle.setAttribute("cx",p.x*1000);
-circle.setAttribute("cy",p.y*1000);
-circle.setAttribute("r",selected===l.id?11:8);
-circle.setAttribute("fill","white");
-circle.setAttribute("stroke",l.color);
-circle.setAttribute("stroke-width","4");
-const label=document.createElementNS("http://www.w3.org/2000/svg","text");
-label.setAttribute("x",p.x*1000+12);
-label.setAttribute("y",p.y*1000-12);
-label.setAttribute("class","mark-label");
-label.textContent=l.id;
-svg.append(circle,label);
-});
+function updateLines(){
+ const pairs=[["S","N","SN"],["Po","Or","Frankfort horizontal"],
+ ["Go","Me","Mandibular plane"],["Go","Gn","Go-Gn"],
+ ["N","A","NA"],["N","B","NB"],["A","Pog","A-Pog"],
+ ["ANS","PNS","Palatal plane"],["U1Apex","U1Tip","Upper incisor axis"],
+ ["L1Apex","L1Tip","Lower incisor axis"],["Prn","PogS","E-line"]];
+ $("lineStatus").innerHTML=pairs.map(([a,b,label])=>
+ ${points[a]&&points[b]?"✓":"○"} ${label}).join("<br>");
 }
+function vector(a,b){return {x:b.x-a.x,y:b.y-a.y};}
+function dot(u,v){return u.x*v.x+u.y*v.y;}
+function cross(u,v){return u.x*v.y-u.y*v.x;}
+function angleAt(a,b,c){
+ if(!points[a]||!points[b]||!points[c])return null;
+ const u=vector(points[b],points[a]),v=vector(points[b],points[c]);
+ return Math.acos(Math.max(-1,Math.min(1,dot(u,v)/(Math.hypot(u.x,u.y)*Math.hypot(v.x,v.y)))))*180/Math.PI;
+}
+function smallerLineAngle(a,b,c,d){
+ if(!points[a]||!points[b]||!points[c]||!points[d])return null;
+ const u=vector(points[a],points[b]),v=vector(points[c],points[d]);
+ const denom=Math.hypot(u.x,u.y)*Math.hypot(v.x,v.y);
+ if(!denom)return null;
+ const angle=Math.acos(Math.max(-1,Math.min(1,dot(u,v)/denom)))*180/Math.PI;
+ return Math.min(angle,180-angle);
+}
+function directedLineAngle(a,b,c,d){
+ if(!points[a]||!points[b]||!points[c]||!points[d])return null;
+ const u=vector(points[a],points[b]),v=vector(points[c],points[d]);
+ if(Math.hypot(u.x,u.y)===0||Math.hypot(v.x,v.y)===0)return null;
+ let deg=Math.atan2(cross(u,v),dot(u,v))*180/Math.PI;
+ return (deg+360)%360;
+}
+function distancePointLine(p,a,b){
+ if(!points[p]||!points[a]||!points[b])return null;
+ const P=points[p],A=points[a],B=points[b];
+ const len=Math.hypot(B.x-A.x,B.y-A.y);
+ if(!len)return null;
+ return cross({x:B.x-A.x,y:B.y-A.y},{x:P.x-A.x,y:P.y-A.y})/len;
+}
+function fmt(n){return n===null||!Number.isFinite(n)?"—":n.toFixed(1)+"°";}
+function fmtDist(n){return n===null||!Number.isFinite(n)?"—":n.toFixed(1)+" px";}
+function metric(label,value,description){
+ return <div class="metric"><strong>${label}</strong><output>${value}</output><small>${description}</small></div>;
+}
+function calculate(){
+ const sna=angleAt("S","N","A"),snb=angleAt("S","N","B");
+ const anb=sna===null||snb===null?null:sna-snb;
+ const fma=smallerLineAngle("Po","Or","Go","Me");
+ const snGoGn=smallerLineAngle("S","N","Go","Gn");
+ const u1sn=directedLineAngle("N","S","U1Apex","U1Tip");
+ const impa=directedLineAngle("Go","Me","L1Apex","L1Tip");
+ const inter=smallerLineAngle("U1Apex","U1Tip","L1Apex","L1Tip");
+ const ul=distancePointLine("UL","Prn","PogS");
+ const ll=distancePointLine("LL","Prn","PogS");
+ const values=[
+  ["SNA",fmt(sna),"Angle S–N–A"],
+  ["SNB",fmt(snb),"Angle S–N–B"],
+  ["ANB",anb===null?"—":anb.toFixed(1)+"°","SNA minus SNB"],
+  ["FMA",fmt(fma),"Smaller angle: Po–Or and Go–Me"],
+  ["SN–GoGn",fmt(snGoGn),"Smaller angle: S–N and Go–Gn"],
+  ["U1–SN",fmt(u1sn),"Directed angle; confirm orientation convention"],
+  ["IMPA",fmt(impa),"Directed angle; confirm orientation convention"],
+  ["Interincisal",fmt(inter),"Smaller angle between incisor axes"],
+  ["Upper lip to E-line",fmtDist(ul),"Signed perpendicular image distance"],
+  ["Lower lip to E-line",fmtDist(ll),"Signed perpendicular image distance"]
+ ];
+ $("metrics").innerHTML=values.map(v=>metric(...v)).join("");
+ window.cephResults=Object.fromEntries(values.map(v=>[v[0],v[1]]));
+}
+function setZoom(){inner.style.transform=scale(${zoom});}
+$("zoomIn").onclick=()=>{zoom=Math.min(zoom+0.15,2.5);setZoom();};
+$("zoomOut").onclick=()=>{zoom=Math.max(zoom-0.15,0.5);setZoom();};
+$("resetZoom").onclick=()=>{zoom=1;setZoom();};
 
-$("fileInput").onchange=e=>{
-const file=e.target.files[0];
-if(!file)return;
-if(!file.type.startsWith("image/")){status("Please select an image file.");return}
-const reader=new FileReader();
-reader.onload=()=>{
-const test=new Image();
-test.onload=()=>{
-xray.src=reader.result;
-xray.style.display="block";
-$("empty").style.display="none";
-$("stage").style.aspectRatio=test.naturalWidth+"/"+test.naturalHeight;
-$("stage").style.minHeight="0";
-imageReady=true;
-Object.keys(points).forEach(k=>delete points[k]);
-history=[];
-selected=null;
-zoom=1;
-xray.style.transform="scale(1)";
-status("X-ray uploaded: "+test.naturalWidth+" × "+test.naturalHeight+" pixels.");
-render();
-};
-test.onerror=()=>status("Unable to read this image.");
-test.src=reader.result;
-};
-reader.onerror=()=>status("Upload failed.");
-reader.readAsDataURL(file);
-};
-
-svg.onclick=e=>{
-if(!imageReady){status("Upload an X-ray first.");return}
-if(!selected){status("Select a landmark first.");return}
-const r=svg.getBoundingClientRect();
-const x=(e.clientX-r.left)/r.width;
-const y=(e.clientY-r.top)/r.height;
-if(x<0||x>1||y<0||y>1)return;
-saveHistory();
-points[selected]={x,y};
-const l=landmarks.find(item=>item.id===selected);
-status(l.name+" placed.");
-selected=null;
-render();
-};
-
+$("fileInput").addEventListener("change",e=>{
+ const file=e.target.files[0];if(!file)return;
+ if(!file.type.startsWith("image/")){alert("Please select an image file.");return;}
+ const reader=new FileReader();
+ reader.onload=()=>{
+   img.onload=()=>{
+     imageLoaded=true;inner.hidden=false;$("empty").hidden=true;
+     points={};history=[];zoom=1;setZoom();render();
+   };
+   img.src=reader.result;
+ };
+ reader.readAsDataURL(file);
+});
+svg.addEventListener("click",e=>{
+ if(!imageLoaded)return;
+ const r=svg.getBoundingClientRect();
+ const x=(e.clientX-r.left)/r.width*1000;
+ const y=(e.clientY-r.top)/r.height*1000;
+ history.push(JSON.parse(JSON.stringify(points)));
+ markPoint(selected,{x,y});
+ const index=definitions.findIndex(d=>d[0]===selected);
+ const next=definitions.slice(index+1).find(d=>!points[d[0]]);
+ if(next)selected=next[0];
+ render();
+});
 $("undo").onclick=()=>{
-if(!history.length){status("Nothing to undo.");return}
-const old=JSON.parse(history.pop());
-Object.keys(points).forEach(k=>delete points[k]);
-Object.assign(points,old);
-selected=null;
-render();
-status("Last placement undone.");
+ if(!history.length)return;
+ points=history.pop();
+ render();
 };
-
-$("reset").onclick=()=>{
-if(!confirm("Clear all landmark placements?"))return;
-Object.keys(points).forEach(k=>delete points[k]);
-history=[];
-selected=null;
-$("results").textContent="Landmarks cleared.";
-$("interpretation").textContent="Mark landmarks to begin.";
-render();
-status("All landmarks cleared.");
+$("clear").onclick=()=>{
+ if(!confirm("Clear all marked landmarks?"))return;
+ history.push(JSON.parse(JSON.stringify(points)));
+ points={};selected="S";render();
 };
-
-$("zoomIn").onclick=()=>{zoom=Math.min(zoom+.15,2.5);xray.style.transform="scale("+zoom+")"};
-$("zoomOut").onclick=()=>{zoom=Math.max(.7,zoom-.15);xray.style.transform="scale("+zoom+")"};
-$("zoomReset").onclick=()=>{zoom=1;xray.style.transform="scale(1)"};
-
-function lineAngle(a,b){return Math.atan2(b.y-a.y,b.x-a.x)}
-function angle(a,b,c){
-const v1={x:a.x-b.x,y:a.y-b.y};
-const v2={x:c.x-b.x,y:c.y-b.y};
-const d=v1.x*v2.x+v1.y*v2.y;
-const m1=Math.hypot(v1.x,v1.y),m2=Math.hypot(v2.x,v2.y);
-if(!m1||!m2)return null;
-return Math.acos(Math.max(-1,Math.min(1,d/(m1*m2))))*180/Math.PI;
-}
-function lineDifference(a,b,c,d){
-let v=Math.abs(lineAngle(a,b)-lineAngle(c,d))*180/Math.PI;
-while(v>=180)v-=180;
-return v>90?180-v:v;
-}
-function format(n){return n===null?"Unavailable":n.toFixed(1)+"°"}
-
-$("calculate").onclick=()=>{
-const required=["S","N","A","B","Pog","Gn","Me","Go","ANS","PNS","Or","Po"];
-const missing=required.filter(k=>!points[k]);
-if(missing.length){
-$("results").innerHTML="<p>Missing landmarks: "+missing.join(", ")+"</p>";
-return;
-}
-const p=points;
-const sna=angle(p.S,p.N,p.A);
-const snb=angle(p.S,p.N,p.B);
-const anb=sna-snb;
-const fhmp=lineDifference(p.Po,p.Or,p.Go,p.Me);
-const snmp=lineDifference(p.S,p.N,p.Go,p.Gn);
-const palatalMandibular=lineDifference(p.ANS,p.PNS,p.Go,p.Me);
-const data=[
-["SNA",sna,"S-N-A angle"],
-["SNB",snb,"S-N-B angle"],
-["ANB",anb,"SNA minus SNB"],
-["FH / mandibular plane",fhmp,"Po-Or versus Go-Me"],
-["SN / Go-Gn",snmp,"S-N versus Go-Gn"],
-["Palatal / mandibular plane",palatalMandibular,"ANS-PNS versus Go-Me"]
-];
-$("results").innerHTML='<div class="metrics">'+data.map(d=>
-'<div class="metric">'+d[0]+'<strong>'+format(d[1])+'</strong><small>'+d[2]+'</small></div>'
-).join("")+'</div><p class="help">These are geometric estimates. Confirm the precise plane definitions and angle conventions before clinical use.</p>';
-$("interpretation").innerHTML="<p><strong>Educational measurement summary</strong></p><ul>"+data.map(d=>"<li>"+d[0]+": "+format(d[1])+"</li>").join("")+"</ul><p>No diagnosis or treatment recommendation is generated. Professional review is required.</p>";
+$("downloadJSON").onclick=()=>{
+ const data={project:"Dentistry Hub Ortho Ceph Studio",
+   created:new Date().toISOString(),landmarks:points,
+   measurements:window.cephResults||{},
+   note:"Educational geometric output. Not clinically validated."};
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download="ortho-ceph-report.json";a.click();
+ URL.revokeObjectURL(url);
 };
-
-$("print").onclick=()=>window.print();
-
-$("download").onclick=()=>{
-const data={
-application:"Dentistry Hub Ceph Lab",
-purpose:"Educational landmark record",
-landmarks:points,
-createdAt:new Date().toISOString(),
-note:"Not a clinically validated diagnostic report."
-};
-const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
-const url=URL.createObjectURL(blob);
-const a=document.createElement("a");
-a.href=url;
-a.download="ceph-lab-landmarks.json";
-a.click();
-URL.revokeObjectURL(url);
-};
-
-render();
+$("printReport").onclick=()=>window.print();
+buildList();
 </script>
 </body>
 </html>
