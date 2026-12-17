@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ortho Ceph Studio | Dentistry Hub</title>
+<meta name="description" content="Manual cephalometric analysis workspace for orthodontic education and clinical measurements.">
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ padding:18px;
+ background:#f2f8f8;
+ color:#263c4a;
+ font-family:Arial,sans-serif
+}
+.container{max-width:1000px;margin:auto}
+header{
+ background:#12334a;color:white;
+ padding:22px;border-radius:12px;
+ margin-bottom:20px
+}
+header h1{margin:0 0 8px}
+.card{
+ background:white;padding:20px;
+ border-radius:12px;margin-bottom:18px;
+ box-shadow:0 3px 14px #12334a12
+}
+h2{color:#12334a}
+button,.upload{
+ background:#159b91;color:white;
+ padding:12px 17px;border:0;
+ border-radius:7px;cursor:pointer;
+ font-weight:bold;display:inline-block;
+ margin:5px 3px
+}
+button.secondary{background:#12334a}
+input,select{
+ padding:11px;border:1px solid #ccdada;
+ border-radius:7px;font-size:15px;
+ max-width:100%
+}
+.controls{
+ display:flex;gap:12px;
+ flex-wrap:wrap;align-items:center
+}
+#workspace{
+ width:100%;height:auto;
+ min-height:250px;
+ background:#e8eeee;
+ border:2px dashed #159b91;
+ border-radius:8px;
+ display:block;
+ cursor:crosshair;
+ touch-action:pan-y
+}
+.instructions{
+ background:#eaf7f5;padding:13px;
+ border-radius:8px;line-height:1.6
+}
+.landmark-grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+ gap:10px
+}
+.landmark{
+ padding:11px;background:#f2f8f8;
+ border-radius:7px;font-size:14px
+}
+.result{
+ background:#eaf7f5;padding:14px;
+ border-radius:8px;margin-top:12px
+}
+.value{font-size:24px;color:#159b91;font-weight:bold}
+table{width:100%;border-collapse:collapse}
+td,th{
+ padding:12px;text-align:left;
+ border-bottom:1px solid #e0eaea
+}
+.warning{
+ background:#fff4df;padding:13px;
+ border-radius:8px;font-size:13px;
+ line-height:1.6
+}
+@media(max-width:500px){
+ body{padding:10px}
+ .card{padding:14px}
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+<h1>Ortho Ceph Studio</h1>
+<p>Cephalometric Analysis Workspace</p>
+<small>Powered by Dentistry Hub</small>
+</header>
+
+<div class="card">
+<h2>1. Upload Lateral Cephalometric X-ray</h2>
+<div class="controls">
+<input type="file" id="imageInput" accept="image/*">
+<button class="secondary" onclick="resetAll()">Reset Studio</button>
+</div>
+<p class="instructions">
+Upload a lateral cephalometric radiograph.
+Choose a landmark below, then click its location on the image.
+Use a high-quality, correctly oriented radiograph.
+</p>
+</div>
+
+<div class="card">
+<h2>2. Landmark Identification</h2>
+
+<label for="landmarkSelect"><b>Select landmark to place:</b></label>
+<br><br>
+<select id="landmarkSelect">
+<option value="S">S – Sella</option>
+<option value="N">N – Nasion</option>
+<option value="A">A – Point A</option>
+<option value="B">B – Point B</option>
+<option value="Go">Go – Gonion</option>
+<option value="Gn">Gn – Gnathion</option>
+</select>
+
+<p class="instructions">
+Select a landmark and click its anatomical location on the X-ray.
+You can reposition a landmark by selecting it again and clicking
+a new location.
+</p>
+
+<canvas id="workspace" width="1000" height="650"></canvas>
+<p id="imageStatus">No X-ray uploaded yet.</p>
+</div>
+
+<div class="card">
+<h2>3. Landmark Status</h2>
+<div class="landmark-grid" id="landmarkStatus"></div>
+</div>
+
+<div class="card">
+<h2>4. Cephalometric Measurements</h2>
+<button onclick="calculate()">Calculate Measurements</button>
+<div id="results" class="result" style="display:none">
+<table>
+<thead>
+<tr><th>Measurement</th><th>Result</th></tr>
+</thead>
+<tbody id="resultRows"></tbody>
+</table>
+</div>
+</div>
+
+<div class="card">
+<h2>5. Clinical Interpretation</h2>
+<p>
+This prototype reports geometric angles only. It does not
+automatically diagnose skeletal or dental relationships.
+Interpretation requires professional assessment and appropriate
+reference standards.
+</p>
+<div class="warning">
+<strong>Clinical disclaimer:</strong>
+Landmarks are manually identified by the operator.
+Measurement accuracy depends on image quality, landmark placement,
+radiographic orientation and calibration. This educational
+prototype must not be used as a standalone diagnostic system.
+</div>
+</div>
+
+<footer style="text-align:center;padding:20px">
+<strong>Dentistry Hub</strong>
+<p>Dental Tools & Clinical Learning Resources</p>
+</footer>
+
+</div>
+
+<script>
+const canvas=document.getElementById("workspace");
+const ctx=canvas.getContext("2d");
+
+const names=["S","N","A","B","Go","Gn"];
+const landmarks={};
+let img=null;
+
+function draw(){
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+
+ if(img){
+  const scale=Math.min(
+   canvas.width/img.width,
+   canvas.height/img.height
+  );
+  const w=img.width*scale;
+  const h=img.height*scale;
+  const x=(canvas.width-w)/2;
+  const y=(canvas.height-h)/2;
+  ctx.drawImage(img,x,y,w,h);
+ }else{
+  ctx.fillStyle="#dfe9e9";
+  ctx.font="25px Arial";
+  ctx.textAlign="center";
+  ctx.fillText("Upload a lateral cephalometric X-ray",
+   canvas.width/2,canvas.height/2);
+ }
+
+ names.forEach(name=>{
+  if(!landmarks[name])return;
+  const p=landmarks[name];
+
+  ctx.beginPath();
+  ctx.arc(p.x,p.y,7,0,Math.PI*2);
+  ctx.fillStyle="#e63946";
+  ctx.fill();
+
+  ctx.fillStyle="#12334a";
+  ctx.font="bold 20px Arial";
+  ctx.fillText(name,p.x+13,p.y-12);
+ });
+
+ drawLine("S","N");
+ drawLine("N","A");
+ drawLine("N","B");
+ drawLine("Go","Gn");
+}
+
+function drawLine(a,b){
+ if(!landmarks[a]||!landmarks[b])return;
+ ctx.beginPath();
+ ctx.moveTo(landmarks[a].x,landmarks[a].y);
+ ctx.lineTo(landmarks[b].x,landmarks[b].y);
+ ctx.strokeStyle="#159b91";
+ ctx.lineWidth=2;
+ ctx.stroke();
+}
+
+document.getElementById("imageInput")
+.addEventListener("change",function(e){
+ const file=e.target.files[0];
+ if(!file)return;
+
+ const reader=new FileReader();
+ reader.onload=function(event){
+  img=new Image();
+  img.onload=function(){
+   document.getElementById("imageStatus").textContent=
+    "X-ray loaded successfully.";
+   draw();
+  };
+  img.src=event.target.result;
+ };
+ reader.readAsDataURL(file);
+});
+
+canvas.addEventListener("click",function(e){
+ if(!img){
+  alert("Please upload an X-ray first.");
+  return;
+ }
+
+ const rect=canvas.getBoundingClientRect();
+ const x=(e.clientX-rect.left)*canvas.width/rect.width;
+ const y=(e.clientY-rect.top)*canvas.height/rect.height;
+
+ const scale=Math.min(
+  canvas.width/img.width,
+  canvas.height/img.height
+ );
+ const w=img.width*scale;
+ const h=img.height*scale;
+ const ox=(canvas.width-w)/2;
+ const oy=(canvas.height-h)/2;
+
+ if(x<ox||x>ox+w||y<oy||y>oy+h)return;
+
+ const name=document.getElementById("landmarkSelect").value;
+ landmarks[name]={x,y};
+ draw();
+ updateStatus();
+});
+
+function updateStatus(){
+ const box=document.getElementById("landmarkStatus");
+ box.innerHTML="";
+
+ names.forEach(name=>{
+  const div=document.createElement("div");
+  div.className="landmark";
+  div.textContent=name+" : "+
+   (landmarks[name]?"Placed":"Not placed");
+  box.appendChild(div);
+ });
+}
+
+function angle(a,b,c){
+ const p=landmarks[a];
+ const q=landmarks[b];
+ const r=landmarks[c];
+
+ const v1={x:p.x-q.x,y:p.y-q.y};
+ const v2={x:r.x-q.x,y:r.y-q.y};
+
+ const dot=v1.x*v2.x+v1.y*v2.y;
+ const mag1=Math.hypot(v1.x,v1.y);
+ const mag2=Math.hypot(v2.x,v2.y);
+
+ if(!mag1||!mag2)return null;
+
+ const cos=Math.max(-1,Math.min(1,dot/(mag1*mag2)));
+ return Math.acos(cos)*180/Math.PI;
+}
+
+function lineAngle(a,b,c,d){
+ const p=landmarks[a],q=landmarks[b];
+ const r=landmarks[c],s=landmarks[d];
+
+ const angle1=Math.atan2(q.y-p.y,q.x-p.x);
+ const angle2=Math.atan2(s.y-r.y,s.x-r.x);
+
+ let diff=Math.abs(angle1-angle2)*180/Math.PI;
+ if(diff>180)diff=360-diff;
+ if(diff>90)diff=180-diff;
+ return diff;
+}
+
+function calculate(){
+ if(!img){
+  alert("Upload an X-ray first.");
+  return;
+ }
+
+ for(const name of names){
+  if(!landmarks[name]){
+   alert("Please place all six landmarks.");
+   return;
+  }
+ }
+
+ const SNA=angle("S","N","A");
+ const SNB=angle("S","N","B");
+ const ANB=SNA-SNB;
+ const SNGOGN=lineAngle("S","N","Go","Gn");
+
+ const values=[
+  ["SNA",SNA],
+  ["SNB",SNB],
+  ["ANB",ANB],
+  ["SN-GoGn",SNGOGN]
+ ];
+
+ const tbody=document.getElementById("resultRows");
+ tbody.innerHTML="";
+
+ values.forEach(([name,value])=>{
+  const row=document.createElement("tr");
+  const first=document.createElement("td");
+  const second=document.createElement("td");
+  first.textContent=name;
+  second.textContent=value.toFixed(2)+"°";
+  row.append(first,second);
+  tbody.appendChild(row);
+ });
+
+ document.getElementById("results").style.display="block";
+}
+
+function resetAll(){
+ Object.keys(landmarks).forEach(k=>delete landmarks[k]);
+ img=null;
+ document.getElementById("imageInput").value="";
+ document.getElementById("imageStatus").textContent=
+  "No X-ray uploaded yet.";
+ document.getElementById("results").style.display="none";
+ updateStatus();
+ draw();
+}
+
+updateStatus();
+draw();
+</script>
+</body>
+</html>
