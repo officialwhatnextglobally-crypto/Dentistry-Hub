@@ -7,364 +7,826 @@
 <title>Dentistry Hub | Dental Learning & Tools</title>
 
 <meta name="description" content="Dentistry Hub offers educational dental tools, calculators, tooth numbering, eruption guides and learning resources.">
+<meta name="theme-color" content="#0B2545">
+
+<!-- Favicon: the Dentistry Hub mark, embedded so no extra file is needed -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 104 100'%3E%3Cpath d='M50 18 C42 10 22 10 18 26 C14 42 22 52 26 62 C29 72 30 88 37 90 C44 92 44 74 50 70 C56 74 56 92 63 90 C70 88 71 72 74 62 C78 52 86 42 82 26 C78 10 58 10 50 18 Z' fill='%231E4F8A'/%3E%3Cpath d='M8 66 A46 17 -22 0 0 94 30' fill='none' stroke='%2314B8A6' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+
+<!-- Typography (one font family, with system fallbacks) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+/* ===== Design tokens (from the Dentistry Hub logo) ===== */
+:root {
+  --navy: #0B2545;
+  --navy-2: #102F57;
+  --blue: #1E4F8A;
+  --bright: #1F6FEB;
+  --teal: #14B8A6;
+  --teal-dark: #0E8F82;
+  --teal-soft: #E6F7F5;
+  --blue-soft: #EAF2FD;
+  --ink: #0F1E33;
+  --slate: #5B6B7F;
+  --line: #E3EAF2;
+  --bg: #F6F9FC;
+  --white: #FFFFFF;
+  --radius: 16px;
+  --shadow-sm: 0 1px 2px rgba(11, 37, 69, 0.06), 0 2px 8px rgba(11, 37, 69, 0.04);
+  --shadow-md: 0 12px 32px rgba(11, 37, 69, 0.10);
+  --font: "Inter", "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
+  --wrap: 1180px;
 }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
 
 body {
-  font-family: Arial, sans-serif;
-  background: #f3f8fa;
-  color: #263746;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--ink);
   line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
 }
 
-header {
-  background: #123b50;
-  color: white;
-  padding: 18px 7%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
+img, svg { display: block; }
+a { color: inherit; }
+
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
+
+.skip-link {
+  position: absolute; left: -999px; top: 12px;
+  background: var(--white); color: var(--navy);
+  padding: 10px 16px; border-radius: 8px; z-index: 100; font-weight: 600;
+}
+.skip-link:focus { left: 12px; }
+
+:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; border-radius: 6px; }
+
+/* ===== Shared elements ===== */
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 12.5px; font-weight: 700; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--teal-dark);
+}
+.eyebrow::before {
+  content: ""; width: 18px; height: 2px; background: var(--teal); border-radius: 2px;
 }
 
-.logo {
-  font-size: 23px;
-  font-weight: bold;
-  letter-spacing: 0.5px;
+.section { padding: 96px 0; }
+.section-head { max-width: 680px; margin-bottom: 48px; }
+.section-head.center { margin-left: auto; margin-right: auto; text-align: center; }
+.section-head.center .eyebrow { justify-content: center; }
+.section-head h2 {
+  font-size: clamp(28px, 3.4vw, 40px); line-height: 1.15;
+  letter-spacing: -0.02em; font-weight: 800; color: var(--navy);
+  margin: 12px 0 14px;
 }
+.section-head p { color: var(--slate); font-size: 17px; }
 
-nav a {
-  color: white;
-  text-decoration: none;
-  margin-left: 20px;
-  font-size: 14px;
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 13px 22px; border-radius: 10px; font-weight: 600; font-size: 15px;
+  text-decoration: none; transition: background .2s, color .2s, transform .2s, box-shadow .2s;
+  border: 1px solid transparent; white-space: nowrap;
 }
+.btn-primary { background: var(--teal); color: var(--navy); }
+.btn-primary:hover { background: #2DD4BF; transform: translateY(-1px); }
+.btn-ghost { border-color: rgba(255,255,255,.28); color: var(--white); }
+.btn-ghost:hover { background: rgba(255,255,255,.08); }
+.btn-dark { background: var(--navy); color: var(--white); }
+.btn-dark:hover { background: var(--blue); }
+.btn-outline { border-color: var(--line); color: var(--navy); background: var(--white); }
+.btn-outline:hover { border-color: var(--teal); color: var(--teal-dark); }
 
-nav a:hover {
-  color: #a8e3ed;
+.badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; font-weight: 700; letter-spacing: .04em;
+  padding: 5px 11px; border-radius: 999px;
 }
+.badge-dot::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
 
+/* ===== Header / navigation ===== */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(255,255,255,.88);
+  backdrop-filter: saturate(180%) blur(12px);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.nav-bar { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 24px; }
+
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.brand-mark { width: 42px; height: 40px; flex-shrink: 0; }
+.brand-text { display: flex; flex-direction: column; line-height: 1.1; }
+.brand-name { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; color: var(--navy); }
+.brand-name span { color: var(--teal); }
+.brand-tag { font-size: 9.5px; font-weight: 600; letter-spacing: .22em; color: var(--slate); margin-top: 3px; }
+
+.nav-links { display: flex; align-items: center; gap: 6px; list-style: none; }
+.nav-links a {
+  text-decoration: none; font-size: 14.5px; font-weight: 500; color: var(--slate);
+  padding: 8px 12px; border-radius: 8px; transition: color .2s, background .2s;
+}
+.nav-links a:hover { color: var(--navy); background: var(--bg); }
+.nav-cta { margin-left: 10px; }
+.nav-links .nav-cta a { background: var(--navy); color: var(--white); padding: 10px 18px; }
+.nav-links .nav-cta a:hover { background: var(--blue); color: var(--white); }
+
+.nav-toggle {
+  display: none; background: none; border: 1px solid var(--line);
+  width: 44px; height: 44px; border-radius: 10px; cursor: pointer;
+  align-items: center; justify-content: center;
+}
+.nav-toggle span, .nav-toggle span::before, .nav-toggle span::after {
+  display: block; width: 18px; height: 2px; background: var(--navy);
+  border-radius: 2px; position: relative; transition: transform .25s, background .25s;
+}
+.nav-toggle span::before, .nav-toggle span::after { content: ""; position: absolute; left: 0; }
+.nav-toggle span::before { top: -6px; }
+.nav-toggle span::after { top: 6px; }
+.nav-open .nav-toggle span { background: transparent; }
+.nav-open .nav-toggle span::before { transform: translateY(6px) rotate(45deg); }
+.nav-open .nav-toggle span::after { transform: translateY(-6px) rotate(-45deg); }
+
+/* ===== Hero ===== */
 .hero {
-  background: linear-gradient(135deg, #14536a, #16869a);
-  color: white;
-  text-align: center;
-  padding: 75px 20px;
+  position: relative; overflow: hidden; color: var(--white);
+  background:
+    radial-gradient(900px 500px at 85% -10%, rgba(20,184,166,.28), transparent 60%),
+    radial-gradient(700px 500px at -10% 110%, rgba(31,111,235,.35), transparent 60%),
+    linear-gradient(160deg, var(--navy) 0%, var(--navy-2) 55%, #13407A 100%);
 }
-
+.hero::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at 70% 40%, #000 20%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at 70% 40%, #000 20%, transparent 75%);
+}
+.hero-inner {
+  position: relative; display: grid; grid-template-columns: 1.1fr .9fr;
+  gap: 56px; align-items: center; padding: 104px 24px 112px;
+}
+.hero .eyebrow { color: #5EEAD4; }
+.hero .eyebrow::before { background: #5EEAD4; }
 .hero h1 {
-  font-size: 38px;
-  margin-bottom: 14px;
+  font-size: clamp(36px, 5.2vw, 60px); line-height: 1.05;
+  letter-spacing: -0.035em; font-weight: 800; margin: 18px 0 22px;
 }
-
-.hero p {
-  max-width: 650px;
-  margin: 0 auto 25px;
-  font-size: 17px;
-  color: #e2f4f7;
+.hero h1 em { font-style: normal; color: #5EEAD4; }
+.hero-lead { font-size: 18.5px; color: #C9D6E8; max-width: 560px; margin-bottom: 34px; }
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.hero-points {
+  display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 40px;
+  list-style: none; font-size: 14px; color: #A9BBD3;
 }
+.hero-points li { display: flex; align-items: center; gap: 8px; }
+.hero-points svg { width: 16px; height: 16px; color: #5EEAD4; }
 
-.hero-button {
-  display: inline-block;
-  background: white;
-  color: #14536a;
-  padding: 12px 24px;
-  border-radius: 7px;
-  text-decoration: none;
-  font-weight: bold;
+/* Hero visual: illustrative notation card */
+.hero-card {
+  background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14);
+  border-radius: 22px; padding: 26px; backdrop-filter: blur(6px);
+  box-shadow: 0 30px 60px rgba(0,0,0,.25);
 }
-
-.hero-button:hover {
-  background: #e5f5f7;
+.hero-card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.hero-card-title { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #A9BBD3; }
+.hero-card .badge { background: rgba(94,234,212,.14); color: #5EEAD4; }
+.arch { background: rgba(255,255,255,.04); border-radius: 14px; padding: 18px 14px; margin-bottom: 16px; }
+.arch-label { display: flex; justify-content: space-between; font-size: 11px; color: #8FA3BF; letter-spacing: .1em; margin-bottom: 10px; }
+.arch-row { display: grid; grid-template-columns: repeat(16, 1fr); gap: 3px; }
+.arch-row + .arch-row { margin-top: 6px; padding-top: 6px; border-top: 1px dashed rgba(255,255,255,.15); }
+.arch-row span {
+  height: 26px; border-radius: 5px; background: rgba(255,255,255,.09);
+  font-size: 9.5px; display: flex; align-items: center; justify-content: center; color: #8FA3BF;
 }
-
-.container {
-  max-width: 1150px;
-  margin: auto;
-  padding: 45px 20px;
+.arch-row span.hl { background: var(--teal); color: var(--navy); font-weight: 700; }
+.convert {
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px;
+  background: rgba(255,255,255,.04); border-radius: 14px; padding: 16px 18px;
 }
+.convert + .convert { margin-top: 10px; }
+.convert small { display: block; font-size: 11px; color: #8FA3BF; letter-spacing: .08em; text-transform: uppercase; }
+.convert strong { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; }
+.convert .to { text-align: right; }
+.convert .arrow { color: #5EEAD4; }
+.hero-card-note { font-size: 12px; color: #8FA3BF; margin-top: 14px; }
 
-.section-heading {
-  text-align: center;
-  margin-bottom: 30px;
-}
-
-.section-heading h2 {
-  color: #14536a;
-  font-size: 28px;
-  margin-bottom: 8px;
-}
-
-.section-heading p {
-  color: #637782;
-}
-
-.tools-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 22px;
-}
-
+/* ===== Tools ===== */
+.tools-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
 .tool-card {
-  background: white;
-  padding: 26px;
-  border-radius: 13px;
-  box-shadow: 0 4px 15px #123b5010;
-  border: 1px solid #e4edf0;
-  transition: transform 0.2s, box-shadow 0.2s;
-  display: flex;
-  flex-direction: column;
+  position: relative; background: var(--white); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 28px; display: flex; flex-direction: column;
+  box-shadow: var(--shadow-sm); transition: transform .25s, box-shadow .25s, border-color .25s;
 }
-
-.tool-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 22px #123b5020;
-}
-
+.tool-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: #CDEFEA; }
 .tool-icon {
-  font-size: 34px;
-  margin-bottom: 12px;
+  width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center;
+  background: var(--blue-soft); color: var(--blue); margin-bottom: 20px;
 }
-
-.tool-card h3 {
-  color: #14536a;
-  font-size: 19px;
-  margin-bottom: 10px;
-}
-
-.tool-card p {
-  color: #637782;
-  font-size: 14px;
-  margin-bottom: 20px;
-  flex-grow: 1;
-}
-
+.tool-card:nth-child(even) .tool-icon { background: var(--teal-soft); color: var(--teal-dark); }
+.tool-icon svg { width: 24px; height: 24px; }
+.tool-cat { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--slate); margin-bottom: 6px; }
+.tool-card h3 { font-size: 19px; font-weight: 700; letter-spacing: -0.01em; color: var(--navy); margin-bottom: 10px; }
+.tool-card p { color: var(--slate); font-size: 15px; margin-bottom: 22px; flex-grow: 1; }
 .tool-link {
-  display: inline-block;
-  background: #176b80;
-  color: white;
-  text-decoration: none;
-  padding: 10px 15px;
-  border-radius: 6px;
-  font-weight: bold;
-  font-size: 14px;
-  text-align: center;
+  display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 14.5px;
+  color: var(--blue); text-decoration: none;
+}
+.tool-link::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
+.tool-link svg { width: 16px; height: 16px; transition: transform .2s; }
+.tool-card:hover .tool-link { color: var(--teal-dark); }
+.tool-card:hover .tool-link svg { transform: translateX(3px); }
+
+/* ===== Ortho Ceph Studio ===== */
+.ceph {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0; overflow: hidden;
+  background: linear-gradient(150deg, var(--navy) 0%, #12386A 100%);
+  border-radius: 24px; color: var(--white); box-shadow: var(--shadow-md);
+}
+.ceph-copy { padding: 56px; }
+.ceph .eyebrow { color: #5EEAD4; }
+.ceph .eyebrow::before { background: #5EEAD4; }
+.ceph h2 { font-size: clamp(28px, 3.2vw, 38px); line-height: 1.15; letter-spacing: -0.02em; font-weight: 800; margin: 14px 0 16px; }
+.ceph p { color: #C9D6E8; font-size: 16.5px; margin-bottom: 28px; max-width: 480px; }
+.ceph .badge { background: rgba(250,204,21,.14); color: #FDE68A; margin-bottom: 18px; }
+.ceph-visual {
+  position: relative; min-height: 360px;
+  background:
+    radial-gradient(400px 300px at 60% 50%, rgba(20,184,166,.18), transparent 70%),
+    rgba(255,255,255,.03);
+  border-left: 1px solid rgba(255,255,255,.08);
+  display: grid; place-items: center; padding: 32px;
+}
+.ceph-visual svg { width: 100%; max-width: 420px; height: auto; }
+
+/* ===== Learning Centre ===== */
+.learn { display: grid; grid-template-columns: .9fr 1.1fr; gap: 64px; align-items: start; }
+.learn .section-head { margin-bottom: 28px; }
+.learn-list { display: grid; gap: 14px; }
+.learn-item {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 18px;
+  background: var(--white); border: 1px solid var(--line); border-radius: 14px;
+  padding: 20px 22px; text-decoration: none; box-shadow: var(--shadow-sm);
+  transition: border-color .2s, transform .2s, box-shadow .2s;
+}
+.learn-item:hover { border-color: var(--teal); transform: translateX(4px); box-shadow: var(--shadow-md); }
+.learn-num {
+  width: 42px; height: 42px; border-radius: 10px; display: grid; place-items: center;
+  background: var(--teal-soft); color: var(--teal-dark); font-weight: 800; font-size: 14px;
+}
+.learn-item h3 { font-size: 16.5px; color: var(--navy); font-weight: 700; margin-bottom: 2px; }
+.learn-item p { font-size: 14.5px; color: var(--slate); }
+.learn-item > svg { width: 20px; height: 20px; color: var(--slate); }
+.learn-item:hover > svg { color: var(--teal-dark); }
+
+/* ===== Research ===== */
+.research-band { background: var(--white); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.research-empty {
+  display: grid; grid-template-columns: auto 1fr auto; gap: 28px; align-items: center;
+  border: 1px dashed #C9D6E4; border-radius: 20px; padding: 36px 40px; background: var(--bg);
+}
+.research-icon {
+  width: 64px; height: 64px; border-radius: 16px; display: grid; place-items: center;
+  background: var(--blue-soft); color: var(--blue);
+}
+.research-icon svg { width: 30px; height: 30px; }
+.research-empty h3 { font-size: 20px; color: var(--navy); font-weight: 700; margin-bottom: 6px; }
+.research-empty p { color: var(--slate); font-size: 15.5px; max-width: 560px; }
+
+/* ===== About ===== */
+.about { display: grid; grid-template-columns: 1.1fr .9fr; gap: 64px; align-items: center; }
+.about-text p { color: var(--slate); font-size: 17px; margin-bottom: 16px; }
+.about-motto { font-weight: 700; color: var(--navy) !important; letter-spacing: -0.01em; }
+.about-motto span { color: var(--teal-dark); }
+.principles { display: grid; gap: 14px; }
+.principle {
+  display: flex; gap: 16px; background: var(--white); border: 1px solid var(--line);
+  border-radius: 14px; padding: 20px 22px; box-shadow: var(--shadow-sm);
+}
+.principle svg { width: 22px; height: 22px; color: var(--teal-dark); flex-shrink: 0; margin-top: 2px; }
+.principle h3 { font-size: 16px; color: var(--navy); margin-bottom: 2px; }
+.principle p { font-size: 14.5px; color: var(--slate); }
+
+/* ===== Footer ===== */
+.site-footer { background: var(--navy); color: #C9D6E8; padding: 72px 0 0; }
+.footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 48px; padding-bottom: 56px; }
+.footer-brand .brand-mark-tile {
+  width: 52px; height: 52px; border-radius: 14px; background: var(--white);
+  display: grid; place-items: center; margin-bottom: 18px;
+}
+.footer-brand .brand-mark-tile svg { width: 36px; height: 35px; }
+.footer-brand h2 { font-size: 22px; font-weight: 800; color: var(--white); letter-spacing: -0.02em; }
+.footer-brand h2 span { color: var(--teal); }
+.footer-brand .motto { margin: 6px 0 18px; color: #A9BBD3; }
+.footer-disclaimer {
+  font-size: 13px; color: #8FA3BF; max-width: 420px;
+  border-left: 2px solid var(--teal); padding-left: 14px;
+}
+.footer-col h3 { font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--white); margin-bottom: 18px; }
+.footer-col ul { list-style: none; display: grid; gap: 10px; }
+.footer-col a { text-decoration: none; font-size: 14.5px; color: #A9BBD3; transition: color .2s; }
+.footer-col a:hover { color: #5EEAD4; }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,.1); padding: 22px 0;
+  display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  font-size: 13px; color: #8FA3BF;
 }
 
-.tool-link:hover {
-  background: #104b60;
+/* ===== Responsive ===== */
+@media (max-width: 1024px) {
+  .tools-grid { grid-template-columns: repeat(2, 1fr); }
+  .hero-inner { grid-template-columns: 1fr; padding: 80px 24px 88px; }
+  .hero-card { max-width: 560px; }
+  .ceph { grid-template-columns: 1fr; }
+  .ceph-visual { border-left: 0; border-top: 1px solid rgba(255,255,255,.08); min-height: 300px; }
+  .learn, .about { grid-template-columns: 1fr; gap: 40px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .footer-brand { grid-column: 1 / -1; }
 }
 
-.about {
-  background: #e5f1f4;
-  border-radius: 13px;
-  padding: 30px;
-  margin-top: 45px;
-  text-align: center;
-}
-
-.about h2 {
-  color: #14536a;
-  margin-bottom: 12px;
-}
-
-.about p {
-  max-width: 750px;
-  margin: auto;
-  color: #506571;
-}
-
-footer {
-  background: #123b50;
-  color: white;
-  text-align: center;
-  padding: 28px 15px;
-  margin-top: 25px;
-}
-
-footer p {
-  margin: 5px 0;
-}
-
-.footer-small {
-  font-size: 12px;
-  color: #c6dce3;
-  margin-top: 12px;
-}
-
-@media (max-width: 600px) {
-  header {
-    justify-content: center;
-    text-align: center;
+@media (max-width: 860px) {
+  .nav-toggle { display: inline-flex; }
+  .nav-links {
+    position: absolute; top: 72px; left: 0; right: 0;
+    flex-direction: column; align-items: stretch; gap: 2px;
+    background: var(--white); border-bottom: 1px solid var(--line);
+    padding: 12px 24px 20px; box-shadow: var(--shadow-md);
+    display: none;
   }
+  .nav-open .nav-links { display: flex; }
+  .nav-links a { padding: 12px 10px; font-size: 16px; }
+  .nav-cta { margin: 8px 0 0; }
+  .nav-links .nav-cta a { display: block; text-align: center; }
+}
 
-  nav {
-    width: 100%;
-  }
+@media (max-width: 640px) {
+  .section { padding: 72px 0; }
+  .tools-grid { grid-template-columns: 1fr; }
+  .hero-inner { padding: 64px 20px 72px; gap: 40px; }
+  .hero-lead { font-size: 17px; }
+  .hero-actions .btn { flex: 1 1 100%; }
+  .arch-row span { height: 22px; font-size: 8px; }
+  .ceph-copy { padding: 36px 26px; }
+  .research-empty { grid-template-columns: 1fr; padding: 28px; text-align: left; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .brand-tag { display: none; }
+}
 
-  nav a {
-    margin: 0 8px;
-  }
-
-  .hero {
-    padding: 55px 18px;
-  }
-
-  .hero h1 {
-    font-size: 29px;
-  }
-
-  .section-heading h2 {
-    font-size: 24px;
-  }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
 }
 </style>
 </head>
 
 <body>
 
-<header>
-  <div class="logo">🦷 Dentistry Hub</div>
+<!-- Reusable Dentistry Hub logo mark (approved logo) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="dhNavy" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1E4F8A"/>
+      <stop offset="1" stop-color="#0B2545"/>
+    </linearGradient>
+    <clipPath id="dhTooth">
+      <path d="M50 18 C42 10 22 10 18 26 C14 42 22 52 26 62 C29 72 30 88 37 90 C44 92 44 74 50 70 C56 74 56 92 63 90 C70 88 71 72 74 62 C78 52 86 42 82 26 C78 10 58 10 50 18 Z"/>
+    </clipPath>
+  </defs>
+  <symbol id="dh-mark" viewBox="0 0 104 100">
+    <path d="M50 18 C42 10 22 10 18 26 C14 42 22 52 26 62 C29 72 30 88 37 90 C44 92 44 74 50 70 C56 74 56 92 63 90 C70 88 71 72 74 62 C78 52 86 42 82 26 C78 10 58 10 50 18 Z" fill="url(#dhNavy)"/>
+    <g clip-path="url(#dhTooth)" fill="none" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1.6">
+      <ellipse cx="50" cy="46" rx="13" ry="34"/>
+      <line x1="50" y1="8" x2="50" y2="96"/>
+      <path d="M12 34 Q50 26 88 34"/>
+      <path d="M12 52 Q50 60 88 52"/>
+    </g>
+    <path d="M8 66 A46 17 -22 0 0 94 30" fill="none" stroke="#14B8A6" stroke-width="4.5" stroke-linecap="round"/>
+    <circle cx="94" cy="30" r="4" fill="#14B8A6"/>
+  </symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
 
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#tools">Dental Tools</a>
-    <a href="#about">About</a>
-  </nav>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ===== 1. Navigation ===== -->
+<header class="site-header" id="siteHeader">
+  <div class="wrap nav-bar">
+    <a href="#home" class="brand" aria-label="Dentistry Hub home">
+      <svg class="brand-mark" aria-hidden="true"><use href="#dh-mark"/></svg>
+      <span class="brand-text">
+        <span class="brand-name">Dentistry <span>Hub</span></span>
+        <span class="brand-tag">GLOBAL DENTAL EDUCATION</span>
+      </span>
+    </a>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+      <span></span>
+    </button>
+
+    <nav aria-label="Main navigation">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#tools">Dental Tools</a></li>
+        <li><a href="#ceph-studio">Ceph Studio</a></li>
+        <li><a href="#learning">Learning</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#about">About</a></li>
+        <li class="nav-cta"><a href="#tools">Explore Tools</a></li>
+      </ul>
+    </nav>
+  </div>
 </header>
 
+<!-- ===== 2. Hero ===== -->
 <section class="hero" id="home">
-  <h1>Welcome to Dentistry Hub</h1>
+  <div class="wrap hero-inner">
+    <div>
+      <span class="eyebrow">Dental learning &amp; clinical tools</span>
+      <h1>Precise tools for <em>modern dentistry</em>, organised in one place.</h1>
+      <p class="hero-lead">
+        Dentistry Hub brings together interactive dental calculators, tooth notation,
+        development guides and learning resources for dental students and clinicians.
+      </p>
+      <div class="hero-actions">
+        <a href="#tools" class="btn btn-primary">
+          Explore Dental Tools
+          <svg width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+        <a href="#learning" class="btn btn-ghost">Visit Learning Centre</a>
+      </div>
+      <ul class="hero-points">
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>FDI &amp; Universal notation</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Orthodontic calculators</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Eruption reference guide</li>
+      </ul>
+    </div>
 
-  <p>
-    Your learning space for dental tools, useful calculators,
-    tooth development guides and educational resources.
-    Explore dentistry one step at a time.
-  </p>
-
-  <a href="#tools" class="hero-button">Explore Dental Tools</a>
+    <!-- Illustrative preview of tooth notation (example values, FDI ↔ Universal) -->
+    <div class="hero-card" aria-hidden="true">
+      <div class="hero-card-top">
+        <span class="hero-card-title">Tooth notation</span>
+        <span class="badge badge-dot">Permanent dentition</span>
+      </div>
+      <div class="arch">
+        <div class="arch-label"><span>UPPER RIGHT</span><span>UPPER LEFT</span></div>
+        <div class="arch-row">
+          <span>18</span><span>17</span><span>16</span><span>15</span><span>14</span><span>13</span><span>12</span><span class="hl">11</span>
+          <span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span>
+        </div>
+        <div class="arch-row">
+          <span>48</span><span>47</span><span>46</span><span>45</span><span>44</span><span>43</span><span>42</span><span>41</span>
+          <span>31</span><span>32</span><span>33</span><span>34</span><span>35</span><span class="hl">36</span><span>37</span><span>38</span>
+        </div>
+        <div class="arch-label" style="margin:10px 0 0"><span>LOWER RIGHT</span><span>LOWER LEFT</span></div>
+      </div>
+      <div class="convert">
+        <div><small>FDI</small><strong>11</strong></div>
+        <svg class="arrow" width="22" height="22"><use href="#i-arrow"/></svg>
+        <div class="to"><small>Universal</small><strong>8</strong></div>
+      </div>
+      <div class="convert">
+        <div><small>FDI</small><strong>36</strong></div>
+        <svg class="arrow" width="22" height="22"><use href="#i-arrow"/></svg>
+        <div class="to"><small>Universal</small><strong>19</strong></div>
+      </div>
+      <p class="hero-card-note">Example conversions shown in FDI two-digit notation.</p>
+    </div>
+  </div>
 </section>
 
-<main class="container" id="tools">
+<main id="main">
 
-  <div class="section-heading">
-    <h2>Explore Our Dental Tools</h2>
-    <p>
-      Discover our collection of interactive tools and educational resources.
-    </p>
-  </div>
+  <!-- ===== 3. Dental Tools & Clinical Technology ===== -->
+  <section class="section" id="tools">
+    <div class="wrap">
+      <div class="section-head center">
+        <span class="eyebrow">Dental tools &amp; clinical technology</span>
+        <h2>Interactive tools for everyday dental work</h2>
+        <p>Calculators, converters and reference guides designed to support dental learning and clinical understanding.</p>
+      </div>
 
-  <div class="tools-grid">
+      <div class="tools-grid">
 
-    <div class="tool-card">
-      <div class="tool-icon">🔢</div>
-      <h3>Tooth Numbering Converter</h3>
-      <p>
-        Convert between FDI and Universal tooth numbering systems
-        for permanent and primary teeth.
-      </p>
-      <a href="tooth-numbering.html" class="tool-link">
-        Open Tool →
-      </a>
+        <article class="tool-card">
+          <div class="tool-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M4 17h10"/><path d="m11 4 3 3-3 3M13 14l3 3-3 3"/><path d="M18 5v14"/></svg>
+          </div>
+          <span class="tool-cat">Notation</span>
+          <h3>Tooth Numbering Converter</h3>
+          <p>Convert between FDI and Universal tooth numbering systems for permanent and primary teeth.</p>
+          <a href="tooth-numbering.html" class="tool-link">Open Tool <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </article>
+
+        <article class="tool-card">
+          <div class="tool-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20 20 3"/><path d="M3 20h17"/><path d="M8 20a5 5 0 0 0-1.5-3.5"/><path d="m16 7 1 1M13 10l1 1M10 13l1 1"/></svg>
+          </div>
+          <span class="tool-cat">Orthodontics</span>
+          <h3>Orthodontics Tools</h3>
+          <p>Explore overjet, overbite, Bolton analysis and arch length discrepancy calculators.</p>
+          <a href="orthodontics.html" class="tool-link">Open Tools <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </article>
+
+        <article class="tool-card">
+          <div class="tool-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 15h3M13 15h3"/></svg>
+          </div>
+          <span class="tool-cat">Calculator</span>
+          <h3>Dental Age Calculator</h3>
+          <p>Calculate chronological age in years, months and days using date of birth and examination date.</p>
+          <a href="dental-age-calculator.html" class="tool-link">Calculate Age <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </article>
+
+        <article class="tool-card">
+          <div class="tool-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5c-1.5-1.3-5-1.5-6 1.2-1 2.6.4 4.4 1 6 .6 1.8.7 5.3 2 5.7 1.4.3 1.3-3.2 3-3.9 1.7.7 1.6 4.2 3 3.9 1.3-.4 1.4-3.9 2-5.7.6-1.6 2-3.4 1-6C17 3.5 13.5 3.7 12 5Z"/><path d="M12 2v1"/></svg>
+          </div>
+          <span class="tool-cat">Development</span>
+          <h3>Tooth Eruption Guide</h3>
+          <p>Explore typical eruption periods for primary and permanent teeth.</p>
+          <a href="tooth-eruption.html" class="tool-link">Explore Guide <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </article>
+
+        <article class="tool-card">
+          <div class="tool-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 9 12 4 2 9l10 5 10-5Z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/></svg>
+          </div>
+          <span class="tool-cat">Education</span>
+          <h3>Dental Student Corner</h3>
+          <p>Learn dental terminology, revise tooth anatomy, practise flashcards and test your knowledge.</p>
+          <a href="dental-student-corner.html" class="tool-link">Start Learning <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </article>
+
+        <article class="tool-card">
+          <div class="tool-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2Zm0 0A2 2 0 0 0 6 22h13"/><path d="M9 7h6M9 11h6"/></svg>
+          </div>
+          <span class="tool-cat">References</span>
+          <h3>Clinical References</h3>
+          <p>Find dental learning topics, professional resources and useful educational references.</p>
+          <a href="clinical-references.html" class="tool-link">View References <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </article>
+
+      </div>
     </div>
+  </section>
 
-    <div class="tool-card">
-      <div class="tool-icon">📐</div>
-      <h3>Orthodontics Tools</h3>
-      <p>
-        Explore overjet, overbite, Bolton analysis and
-        arch length discrepancy calculators.
-      </p>
-      <a href="orthodontics.html" class="tool-link">
-        Open Tools →
-      </a>
+  <!-- ===== 4. Featured: Ortho Ceph Studio ===== -->
+  <section class="section" id="ceph-studio" style="padding-top:0">
+    <div class="wrap">
+      <div class="ceph">
+        <div class="ceph-copy">
+          <span class="badge badge-dot">In development</span><br>
+          <span class="eyebrow">Featured project</span>
+          <h2>Ortho Ceph Studio</h2>
+          <p>
+            A dedicated cephalometric workspace for orthodontic learning is being
+            developed for Dentistry Hub. It will be available here once it is ready.
+            In the meantime, our orthodontic calculators are available to use.
+          </p>
+          <a href="orthodontics.html" class="btn btn-primary">
+            Open Orthodontics Tools
+            <svg width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+        </div>
+
+        <div class="ceph-visual" aria-hidden="true">
+          <!-- Decorative cephalometric landmark diagram -->
+          <svg viewBox="0 0 400 320" fill="none">
+            <g stroke="rgba(255,255,255,.08)">
+              <path d="M0 40h400M0 80h400M0 120h400M0 160h400M0 200h400M0 240h400M0 280h400"/>
+              <path d="M40 0v320M80 0v320M120 0v320M160 0v320M200 0v320M240 0v320M280 0v320M320 0v320M360 0v320"/>
+            </g>
+            <!-- Reference lines -->
+            <path d="M110 110 L300 80" stroke="#5EEAD4" stroke-width="2"/>
+            <path d="M300 80 L292 178" stroke="#93C5FD" stroke-width="2" stroke-dasharray="5 5"/>
+            <path d="M300 80 L278 250" stroke="#93C5FD" stroke-width="2" stroke-dasharray="5 5"/>
+            <path d="M120 240 L262 292" stroke="#5EEAD4" stroke-width="2"/>
+            <path d="M70 160 L330 150" stroke="rgba(255,255,255,.35)" stroke-width="1.5"/>
+            <!-- Angle arc at N -->
+            <path d="M285 83 A16 16 0 0 0 298 96" stroke="#FDE68A" stroke-width="2"/>
+            <!-- Landmarks -->
+            <g fill="#0B2545" stroke="#5EEAD4" stroke-width="2.5">
+              <circle cx="110" cy="110" r="6"/>
+              <circle cx="300" cy="80" r="6"/>
+              <circle cx="292" cy="178" r="6"/>
+              <circle cx="278" cy="250" r="6"/>
+              <circle cx="120" cy="240" r="6"/>
+              <circle cx="262" cy="292" r="6"/>
+            </g>
+            <g fill="#C9D6E8" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700">
+              <text x="92" y="98">S</text>
+              <text x="310" y="74">N</text>
+              <text x="304" y="182">A</text>
+              <text x="290" y="254">B</text>
+              <text x="96" y="244">Go</text>
+              <text x="272" y="308">Me</text>
+            </g>
+          </svg>
+        </div>
+      </div>
     </div>
+  </section>
 
-    <div class="tool-card">
-      <div class="tool-icon">📅</div>
-      <h3>Dental Age Calculator</h3>
-      <p>
-        Calculate chronological age in years, months and days
-        using date of birth and examination date.
-      </p>
-      <a href="dental-age-calculator.html" class="tool-link">
-        Calculate Age →
-      </a>
+  <!-- ===== 5. Dental Learning Centre ===== -->
+  <section class="section" id="learning" style="padding-top:0">
+    <div class="wrap learn">
+      <div>
+        <div class="section-head">
+          <span class="eyebrow">Dental learning centre</span>
+          <h2>Build strong foundations in dentistry</h2>
+          <p>
+            Structured learning resources for dental students: terminology, tooth anatomy,
+            tooth development and educational references, all in one organised space.
+          </p>
+        </div>
+        <a href="dental-student-corner.html" class="btn btn-dark">
+          Start Learning
+          <svg width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+      </div>
+
+      <div class="learn-list">
+        <a class="learn-item" href="dental-student-corner.html">
+          <span class="learn-num">01</span>
+          <span>
+            <h3>Dental Student Corner</h3>
+            <p>Terminology, tooth anatomy revision, flashcards and knowledge checks.</p>
+          </span>
+          <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+        <a class="learn-item" href="tooth-numbering.html">
+          <span class="learn-num">02</span>
+          <span>
+            <h3>Tooth Numbering Systems</h3>
+            <p>Practise FDI and Universal notation for primary and permanent teeth.</p>
+          </span>
+          <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+        <a class="learn-item" href="tooth-eruption.html">
+          <span class="learn-num">03</span>
+          <span>
+            <h3>Tooth Eruption Guide</h3>
+            <p>Typical eruption periods for primary and permanent dentition.</p>
+          </span>
+          <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+        <a class="learn-item" href="clinical-references.html">
+          <span class="learn-num">04</span>
+          <span>
+            <h3>Clinical References</h3>
+            <p>Learning topics, professional resources and educational references.</p>
+          </span>
+          <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+      </div>
     </div>
+  </section>
 
-    <div class="tool-card">
-      <div class="tool-icon">🦷</div>
-      <h3>Tooth Eruption Guide</h3>
-      <p>
-        Explore typical eruption periods for primary
-        and permanent teeth.
-      </p>
-      <a href="tooth-eruption.html" class="tool-link">
-        Explore Guide →
-      </a>
+  <!-- ===== 6. Research & Latest Articles ===== -->
+  <section class="section research-band" id="research">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Research &amp; latest articles</span>
+        <h2>Research and articles</h2>
+        <p>Educational articles and research summaries will be published in this section.</p>
+      </div>
+
+      <div class="research-empty">
+        <div class="research-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6Z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>
+        </div>
+        <div>
+          <h3>Articles are coming soon</h3>
+          <p>No articles have been published yet. Until then, explore our clinical references for dental learning topics and useful resources.</p>
+        </div>
+        <a href="clinical-references.html" class="btn btn-outline">View Clinical References</a>
+      </div>
     </div>
+  </section>
 
-    <div class="tool-card">
-      <div class="tool-icon">📚</div>
-      <h3>Dental Student Corner</h3>
-      <p>
-        Learn dental terminology, revise tooth anatomy,
-        practise flashcards and test your knowledge.
-      </p>
-      <a href="dental-student-corner.html" class="tool-link">
-        Start Learning →
-      </a>
+  <!-- ===== 7. About ===== -->
+  <section class="section" id="about">
+    <div class="wrap about">
+      <div class="about-text">
+        <div class="section-head" style="margin-bottom:20px">
+          <span class="eyebrow">About Dentistry Hub</span>
+          <h2>Making dental learning accessible and organised</h2>
+        </div>
+        <p>
+          Dentistry Hub is an educational project designed to make dental learning more
+          accessible and organised. Our goal is to bring useful dental tools, learning
+          resources and interactive educational features together in one place.
+        </p>
+        <p class="about-motto">Learn. Explore. <span>Understand Dentistry.</span></p>
+      </div>
+
+      <div class="principles">
+        <div class="principle">
+          <svg aria-hidden="true"><use href="#i-check"/></svg>
+          <div>
+            <h3>Education first</h3>
+            <p>Every tool and resource is built to support dental learning.</p>
+          </div>
+        </div>
+        <div class="principle">
+          <svg aria-hidden="true"><use href="#i-check"/></svg>
+          <div>
+            <h3>Clear and organised</h3>
+            <p>Tools, guides and references are brought together in one structured place.</p>
+          </div>
+        </div>
+        <div class="principle">
+          <svg aria-hidden="true"><use href="#i-check"/></svg>
+          <div>
+            <h3>Responsible use</h3>
+            <p>Content is for educational purposes and does not replace professional dental advice.</p>
+          </div>
+        </div>
+      </div>
     </div>
-
-    <div class="tool-card">
-      <div class="tool-icon">📖</div>
-      <h3>Clinical References</h3>
-      <p>
-        Find dental learning topics, professional resources
-        and useful educational references.
-      </p>
-      <a href="clinical-references.html" class="tool-link">
-        View References →
-      </a>
-    </div>
-
-  </div>
-
-  <section class="about" id="about">
-    <h2>About Dentistry Hub</h2>
-
-    <p>
-      Dentistry Hub is an educational project designed to make
-      dental learning more accessible and organised. Our goal is
-      to bring useful dental tools, learning resources and
-      interactive educational features together in one place.
-    </p>
-
-    <p style="margin-top: 12px;">
-      Learn. Explore. Understand Dentistry.
-    </p>
   </section>
 
 </main>
 
-<footer>
-  <p><strong>🦷 Dentistry Hub</strong></p>
-  <p>Learn. Explore. Understand Dentistry.</p>
+<!-- ===== 8. Footer ===== -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand-mark-tile"><svg aria-hidden="true"><use href="#dh-mark"/></svg></div>
+        <h2>Dentistry <span>Hub</span></h2>
+        <p class="motto">Learn. Explore. Understand Dentistry.</p>
+        <p class="footer-disclaimer">
+          Educational purposes only. This website does not replace
+          professional dental advice, diagnosis or treatment.
+        </p>
+      </div>
 
-  <p class="footer-small">
-    Educational purposes only. This website does not replace
-    professional dental advice, diagnosis or treatment.
-  </p>
+      <div class="footer-col">
+        <h3>Dental Tools</h3>
+        <ul>
+          <li><a href="tooth-numbering.html">Tooth Numbering Converter</a></li>
+          <li><a href="orthodontics.html">Orthodontics Tools</a></li>
+          <li><a href="dental-age-calculator.html">Dental Age Calculator</a></li>
+          <li><a href="tooth-eruption.html">Tooth Eruption Guide</a></li>
+          <li><a href="dental-student-corner.html">Dental Student Corner</a></li>
+          <li><a href="clinical-references.html">Clinical References</a></li>
+        </ul>
+      </div>
 
-  <p class="footer-small">
-    © 2026 Dentistry Hub
-  </p>
+      <div class="footer-col">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#ceph-studio">Ortho Ceph Studio</a></li>
+          <li><a href="#learning">Learning Centre</a></li>
+          <li><a href="#research">Research &amp; Articles</a></li>
+          <li><a href="#about">About</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Dentistry Hub. All rights reserved.</span>
+      <span>Global Dental Education</span>
+    </div>
+  </div>
 </footer>
+
+<script>
+  // Mobile navigation toggle (no external libraries)
+  (function () {
+    var header = document.getElementById('siteHeader');
+    var toggle = document.getElementById('navToggle');
+    var links = document.getElementById('navLinks');
+
+    function setOpen(open) {
+      header.classList.toggle('nav-open', open);
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    }
+
+    toggle.addEventListener('click', function () {
+      setOpen(!header.classList.contains('nav-open'));
+    });
+
+    links.addEventListener('click', function (e) {
+      if (e.target.closest('a')) setOpen(false);
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') setOpen(false);
+    });
+  })();
+</script>
 
 </body>
 </html>
