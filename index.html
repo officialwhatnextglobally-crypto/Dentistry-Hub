@@ -189,34 +189,47 @@ a { color: inherit; }
 .hero-points li { display: flex; align-items: center; gap: 8px; }
 .hero-points svg { width: 16px; height: 16px; color: #5EEAD4; }
 
-/* Hero visual: illustrative notation card */
-.hero-card {
-  background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14);
-  border-radius: 22px; padding: 26px; backdrop-filter: blur(6px);
-  box-shadow: 0 30px 60px rgba(0,0,0,.25);
+/* Hero visual: 3D tooth with three labels on each side */
+.stage {
+  position: relative; display: grid; grid-template-columns: 152px minmax(0, 1fr) 152px; grid-template-rows: repeat(3, 1fr);
+  gap: 14px 8px; height: 520px; margin: 0 calc(-1 * clamp(0px, (100vw - 1180px) / 2, 90px)) 0 -24px;
 }
-.hero-card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
-.hero-card-title { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #A9BBD3; }
-.hero-card .badge { background: rgba(94,234,212,.14); color: #5EEAD4; }
-.arch { background: rgba(255,255,255,.04); border-radius: 14px; padding: 18px 14px; margin-bottom: 16px; }
-.arch-label { display: flex; justify-content: space-between; font-size: 11px; color: #8FA3BF; letter-spacing: .1em; margin-bottom: 10px; }
-.arch-row { display: grid; grid-template-columns: repeat(16, 1fr); gap: 3px; }
-.arch-row + .arch-row { margin-top: 6px; padding-top: 6px; border-top: 1px dashed rgba(255,255,255,.15); }
-.arch-row span {
-  height: 26px; border-radius: 5px; background: rgba(255,255,255,.09);
-  font-size: 9.5px; display: flex; align-items: center; justify-content: center; color: #8FA3BF;
+.stage::before {
+  content: ""; position: absolute; inset: 0 12%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(94,234,212,.20), rgba(31,111,235,.12) 55%, transparent);
 }
-.arch-row span.hl { background: var(--teal); color: var(--navy); font-weight: 700; }
-.convert {
-  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px;
-  background: rgba(255,255,255,.04); border-radius: 14px; padding: 16px 18px;
+.labels { display: contents; list-style: none; }
+.tooth { grid-area: 1 / 2 / 4 / 3; position: relative; margin: 0 -22px; }
+.tooth img, .tooth canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: opacity .5s; }
+.tooth canvas { opacity: 0; touch-action: pan-y; cursor: grab; }
+.tooth canvas:active { cursor: grabbing; }
+.stage.ready .tooth canvas { opacity: 1; }
+.stage.ready .tooth img { opacity: 0; }
+.lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.lines line { stroke: rgba(94,234,212,.45); stroke-width: 1.5; }
+.lines circle { fill: var(--navy-2); stroke: rgba(94,234,212,.7); stroke-width: 2; }
+.lines .on line { stroke: #5EEAD4; stroke-width: 2.5; }
+.lines .on circle { fill: #5EEAD4; stroke: #5EEAD4; }
+.label {
+  position: relative; align-self: center; padding: 14px; border-radius: 14px;
+  background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.16); backdrop-filter: blur(6px);
+  transition: border-color .2s, background .2s;
 }
-.convert + .convert { margin-top: 10px; }
-.convert small { display: block; font-size: 11px; color: #8FA3BF; letter-spacing: .08em; text-transform: uppercase; }
-.convert strong { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; }
-.convert .to { text-align: right; }
-.convert .arrow { color: #5EEAD4; }
-.hero-card-note { font-size: 12px; color: #8FA3BF; margin-top: 14px; }
+.label.on { border-color: #5EEAD4; background: rgba(94,234,212,.12); }
+.label h2 { font-size: 15px; line-height: 1.3; font-weight: 700; letter-spacing: -0.01em; color: var(--white); }
+.label p { margin-top: 4px; font-size: 13px; line-height: 1.4; color: #A9BBD3; }
+.label h2 a { text-decoration: none; }
+.label h2 a::after { content: ""; position: absolute; inset: 0; border-radius: 14px; }
+.label .badge { background: rgba(94,234,212,.14); color: #5EEAD4; margin-top: 2px; }
+.label-links { display: grid; margin-bottom: -6px; }
+.label-links a { display: flex; align-items: center; min-height: 32px; font-size: 14px; color: #5EEAD4; text-decoration: none; }
+.label-links a:hover { text-decoration: underline; }
+.l1 { grid-area: 1 / 1; } .l2 { grid-area: 2 / 1; } .l3 { grid-area: 3 / 1; }
+.l4 { grid-area: 1 / 3; } .l5 { grid-area: 2 / 3; } .l6 { grid-area: 3 / 3; }
+#pause {
+  position: absolute; left: 50%; bottom: 0; translate: -50% 0; min-height: 40px; padding: 0 16px; border-radius: 10px; cursor: pointer;
+  font: 600 13px var(--font); color: var(--white); background: rgba(11,37,69,.5); border: 1px solid rgba(255,255,255,.28);
+}
 
 /* ===== Tools ===== */
 .tools-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
@@ -343,7 +356,7 @@ a { color: inherit; }
 @media (max-width: 1024px) {
   .tools-grid { grid-template-columns: repeat(2, 1fr); }
   .hero-inner { grid-template-columns: 1fr; padding: 80px 24px 88px; }
-  .hero-card { max-width: 560px; }
+  .stage { width: 100%; max-width: 640px; margin: 0 auto; }
   .ceph { grid-template-columns: 1fr; }
   .ceph-visual { border-left: 0; border-top: 1px solid rgba(255,255,255,.08); min-height: 300px; }
   .learn, .about { grid-template-columns: 1fr; gap: 40px; }
@@ -372,7 +385,13 @@ a { color: inherit; }
   .hero-inner { padding: 64px 20px 72px; gap: 40px; }
   .hero-lead { font-size: 17px; }
   .hero-actions .btn { flex: 1 1 100%; }
-  .arch-row span { height: 22px; font-size: 8px; }
+  .stage { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 330px; grid-auto-rows: auto; gap: 10px; height: auto; }
+  .stage::before { inset: 0 0 auto; height: 330px; }
+  .tooth { grid-area: 1 / 1 / 2 / 3; margin: 0; }
+  .lines { display: none; }
+  .label { grid-area: auto; align-self: stretch; }
+  .label-links a { min-height: 40px; }
+  #pause { left: auto; right: 0; translate: none; }
   .ceph-copy { padding: 36px 26px; }
   .research-empty { grid-template-columns: 1fr; padding: 28px; text-align: left; }
   .footer-grid { grid-template-columns: 1fr; }
@@ -468,35 +487,22 @@ a { color: inherit; }
       </ul>
     </div>
 
-    <!-- Illustrative preview of tooth notation (example values, FDI ↔ Universal) -->
-    <div class="hero-card" aria-hidden="true">
-      <div class="hero-card-top">
-        <span class="hero-card-title">Tooth notation</span>
-        <span class="badge badge-dot">Permanent dentition</span>
+    <!-- 3D tooth with labels. data-turn and data-tilt: the angle the tooth moves to; data-dot: where the line ends, in % of the tooth area -->
+    <div class="stage" id="stage">
+      <div class="tooth">
+        <img src="tooth.webp" alt="" width="500" height="800">
+        <canvas id="tooth" tabindex="0" role="img" aria-label="Turning 3D molar. Use the arrow keys to turn it."></canvas>
+        <button id="pause" type="button" hidden>Pause</button>
       </div>
-      <div class="arch">
-        <div class="arch-label"><span>UPPER RIGHT</span><span>UPPER LEFT</span></div>
-        <div class="arch-row">
-          <span>18</span><span>17</span><span>16</span><span>15</span><span>14</span><span>13</span><span>12</span><span class="hl">11</span>
-          <span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span>
-        </div>
-        <div class="arch-row">
-          <span>48</span><span>47</span><span>46</span><span>45</span><span>44</span><span>43</span><span>42</span><span>41</span>
-          <span>31</span><span>32</span><span>33</span><span>34</span><span>35</span><span class="hl">36</span><span>37</span><span>38</span>
-        </div>
-        <div class="arch-label" style="margin:10px 0 0"><span>LOWER RIGHT</span><span>LOWER LEFT</span></div>
-      </div>
-      <div class="convert">
-        <div><small>FDI</small><strong>11</strong></div>
-        <svg class="arrow" width="22" height="22"><use href="#i-arrow"/></svg>
-        <div class="to"><small>Universal</small><strong>8</strong></div>
-      </div>
-      <div class="convert">
-        <div><small>FDI</small><strong>36</strong></div>
-        <svg class="arrow" width="22" height="22"><use href="#i-arrow"/></svg>
-        <div class="to"><small>Universal</small><strong>19</strong></div>
-      </div>
-      <p class="hero-card-note">Example conversions shown in FDI two-digit notation.</p>
+      <svg class="lines" id="lines" aria-hidden="true"></svg>
+      <ul class="labels">
+        <li class="label l1" data-turn="-35" data-tilt="22" data-dot="16 30"><h2>Learning</h2><div class="label-links"><a href="dental-student-corner.html">Student Corner</a><a href="#research">Articles</a></div></li>
+        <li class="label l2" data-turn="0" data-tilt="8" data-dot="16 47"><h2>Calculators</h2><div class="label-links"><a href="orthodontics.html">Orthodontics</a><a href="dental-age-calculator.html">Dental age</a></div></li>
+        <li class="label l3" data-turn="20" data-tilt="-20" data-dot="24 70"><h2><a href="clinical-references.html">Clinical References</a></h2><p>Topics and resources</p></li>
+        <li class="label l4" data-turn="25" data-tilt="60" data-dot="84 30"><h2>Tooth charts</h2><div class="label-links"><a href="tooth-numbering.html">Numbering</a><a href="tooth-eruption.html">Eruption</a></div></li>
+        <li class="label l5" data-turn="-90" data-tilt="8" data-dot="84 47"><h2><a href="ceph-studio/">Ceph Studio</a></h2><p>Cephalometric analysis</p></li>
+        <li class="label l6" data-turn="180" data-tilt="5" data-dot="76 69"><h2>Virtual Anatomy Lab</h2><span class="badge">Coming soon</span></li>
+      </ul>
     </div>
   </div>
 </section>
@@ -829,6 +835,8 @@ a { color: inherit; }
     });
   })();
 </script>
+
+<script type="module" src="hero-tooth.js"></script>
 
 </body>
 </html>
