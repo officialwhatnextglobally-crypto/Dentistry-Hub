@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Free educational orthodontic calculators: overjet, overbite, Bolton analysis and arch length discrepancy, with diagrams, worked examples and references.">
+<meta name="description" content="Free educational orthodontic calculators: overjet, overbite, Bolton analysis, arch length discrepancy and mixed dentition space, with diagrams, worked examples and references.">
 <title>Orthodontics | Dentistry Hub</title>
 <meta name="theme-color" content="#0B2545">
 
@@ -126,7 +126,9 @@ button{font-family:inherit;cursor:pointer}
 .teeth label{text-align:center;font-size:14px}
 .teeth label small{display:block;font-weight:500;font-size:11.5px;color:var(--slate)}
 .teeth input[type=text]{padding:10px 2px;margin-top:4px;text-align:center}
-.teeth .front{color:var(--teal-dark)}
+.teeth .front{color:#0B7A6F}
+.teeth.four{grid-template-columns:repeat(4,minmax(0,1fr));max-width:340px}
+.sides{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px}
 .sums{font-size:14px;color:var(--slate);margin-top:10px}
 .sums b{color:var(--navy)}
 
@@ -144,7 +146,7 @@ button{font-family:inherit;cursor:pointer}
 details{border:1px solid var(--line);border-radius:12px;margin-top:20px;background:#fff}
 summary{cursor:pointer;padding:16px 18px;font-weight:700;color:var(--navy);list-style:none;display:flex;justify-content:space-between;align-items:center}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-size:20px;color:var(--teal-dark);font-weight:600}
+summary::after{content:"+";font-size:20px;color:#0B7A6F;font-weight:600}
 details[open] summary::after{content:"−"}
 .learn{padding:0 18px 18px;display:grid;grid-template-columns:1fr 1fr;gap:20px 28px;font-size:15px}
 .learn h3{margin:0 0 6px}
@@ -161,8 +163,10 @@ th{color:var(--navy);font-size:13.5px}
 .card>.note{background:var(--blue-soft);border-left:3px solid var(--blue);padding:15px 18px;border-radius:0 10px 10px 0;line-height:1.6;color:var(--ink);margin-top:14px;font-size:15px}
 .refs{list-style:none;display:grid;gap:12px;counter-reset:r}
 .refs li{counter-increment:r;display:grid;grid-template-columns:28px minmax(0,1fr);font-size:14.5px;color:var(--ink);scroll-margin-top:90px}
-.refs li::before{content:counter(r) ".";font-weight:700;color:var(--teal-dark)}
+.refs li::before{content:counter(r) ".";font-weight:700;color:#0B7A6F}
 .back{display:block;text-align:center;font-weight:700;text-decoration:none;color:#0B7A6F;margin:28px 0 0}
+.step.teal{color:#0B7A6F}
+.result{scroll-margin:90px 0 16px}
 .nav-links a[aria-current]{color:var(--navy);background:var(--bg);font-weight:600}
 
 /* ===== Footer ===== */
@@ -243,8 +247,8 @@ footer p+p{font-size:12.5px;color:#8FA3BF;margin-top:6px}
   <div class="wrap">
     <div class="crumbs"><a href="index.html">Home</a> / Dental Tools / Orthodontics</div>
     <h1>Orthodontic Measurements &amp; Calculators</h1>
-    <p>Four educational calculators for overjet, overbite, tooth-size ratios and arch space, with diagrams, worked examples and the published sources behind each explanation.</p>
-    <div class="hero-tags"><span>Overjet</span><span>Overbite</span><span>Bolton analysis</span><span>Arch length discrepancy</span></div>
+    <p>Five educational calculators for overjet, overbite, tooth-size ratios, arch space and mixed dentition space, with diagrams, worked examples and the published sources behind each explanation.</p>
+    <div class="hero-tags"><span>Overjet</span><span>Overbite</span><span>Bolton analysis</span><span>Arch length discrepancy</span><span>Mixed dentition space</span></div>
   </div>
 </section>
 
@@ -273,13 +277,13 @@ footer p+p{font-size:12.5px;color:#8FA3BF;margin-top:6px}
   <details><summary>Learn: how to measure and what it means</summary><div class="learn">
     <div><h3>How to measure</h3><ol>
       <li>Ask the patient to bite together on the back teeth.</li>
-      <li>Hold the ruler horizontally at the most prominent upper central incisor.</li>
+      <li>Hold the ruler level with the biting plane, at the most prominent upper central incisor.</li>
       <li>Measure from its biting edge to the front surface of the opposing lower incisor.<sup><a href="#r1">1</a></sup></li>
-      <li>If the lower incisors sit in front, choose “Reverse overjet”.</li></ol></div>
+      <li>If the lower incisors sit in front, choose “Reverse overjet” and measure from the front surface of the upper incisor to the lower biting edge.<sup><a href="#r2">2</a></sup></li></ol></div>
     <div><h3>Worked example</h3><p>The upper incisor edge is 7 mm in front of the lower incisor. The overjet is <strong>7.0 mm</strong>, which falls in the “more than 6 mm, up to 9 mm” band.</p>
       <button type="button" class="link-btn" data-example="overjet">Try this example</button></div>
     <div class="wide"><h3>Reading the number</h3>
-      <p>One textbook gives an average overjet of about 2.2 mm in men and 2.5 mm in women with normal occlusion.<sup><a href="#r1">1</a></sup> The Index of Orthodontic Treatment Need (IOTN), developed in the UK, uses these overjet bands:<sup><a href="#r2">2</a>,<a href="#r3">3</a></sup></p>
+      <p>One textbook gives an average overjet of about 2.2 mm in men and 2.5 mm in women with normal occlusion.<sup><a href="#r1">1</a></sup> The Index of Orthodontic Treatment Need (IOTN), developed in the UK, uses these overjet bands:<sup><a href="#r3">3</a>,<a href="#r4">4</a></sup></p>
       <table><thead><tr><th>Measurement</th><th>IOTN grade for this feature</th></tr></thead><tbody>
         <tr><td>Overjet over 3.5 mm, up to 6 mm</td><td>2 if the lips close easily, 3 if they do not</td></tr>
         <tr><td>Overjet over 6 mm, up to 9 mm</td><td>4</td></tr>
@@ -321,8 +325,8 @@ footer p+p{font-size:12.5px;color:#8FA3BF;margin-top:6px}
     <div><h3>Worked example</h3><p>Overlap 3 mm, lower crown height 9 mm.<br>3 ÷ 9 × 100 = <strong>33.3%</strong></p>
       <button type="button" class="link-btn" data-example="overbite">Try this example</button></div>
     <div class="wide"><h3>Reading the number</h3>
-      <p>On average, about one third (30%) of the lower incisor crown is covered.<sup><a href="#r4">4</a></sup> Published “normal” ranges differ. One paper gives 2 to 4 mm or 5 to 25%, accepts up to 40% when there are no jaw-joint problems, and calls more than 40% a deep bite.<sup><a href="#r5">5</a></sup></p>
-      <p>Whether the lower teeth touch or injure the gum matters as well as the number. In IOTN, a deep overbite that injures the gum or palate is grade 4. Open bites over 2 mm, up to 4 mm, are grade 3, and over 4 mm grade 4.<sup><a href="#r2">2</a>,<a href="#r3">3</a></sup></p></div>
+      <p>On average, about one third (30%) of the lower incisor crown is covered.<sup><a href="#r5">5</a></sup> Published “normal” ranges differ. One paper gives 2 to 4 mm or 5 to 25%, accepts up to 40% when there are no jaw-joint problems, and calls more than 40% a deep bite.<sup><a href="#r6">6</a></sup></p>
+      <p>Whether the lower teeth touch or injure the gum matters as well as the number. In IOTN, a deep overbite that injures the gum or palate is grade 4. Open bites over 2 mm, up to 4 mm, are grade 3, and over 4 mm grade 4.<sup><a href="#r3">3</a>,<a href="#r4">4</a></sup></p></div>
   </div></details>
 </section>
 
@@ -368,19 +372,19 @@ footer p+p{font-size:12.5px;color:#8FA3BF;margin-top:6px}
       <li>Use calipers on study casts or a digital scan.</li>
       <li>Measure each tooth at its widest point, between the contact points with its neighbours.</li>
       <li>Add canine to canine for the 6-tooth total, and first molar to first molar for the 12-tooth total.</li></ol>
-      <p style="margin-top:8px"><strong>Formula:</strong> lower total ÷ upper total × 100</p></div>
+      <p style="margin-top:8px"><strong>Formula:</strong> lower total ÷ upper total × 100<sup><a href="#r7">7</a>,<a href="#r8">8</a></sup></p></div>
     <div><h3>Worked example</h3><p>Upper six = 48 mm, lower six = 39 mm.<br>39 ÷ 48 × 100 = <strong>81.25%</strong></p>
       <p>Bolton’s average is 77.2%, and 77.2% of 48 is 37.06 mm. The lower teeth are 39 − 37.06 = <strong>1.94 mm</strong> wider than expected.</p>
       <button type="button" class="link-btn" data-example="bolton">Try this example</button></div>
     <div class="wide"><h3>When does a difference matter?</h3>
       <p>Published sources do not agree on one cut-off, so this tool shows two checks side by side.</p>
       <table><thead><tr><th>Source</th><th>What it uses</th></tr></thead><tbody>
-        <tr><td>Proffit, as quoted by Othman &amp; Harradine<sup><a href="#r8">8</a></sup></td><td>Under 1.5 mm is rarely significant</td></tr>
-        <tr><td>Othman &amp; Harradine, 2007<sup><a href="#r8">8</a></sup></td><td>2 mm of correction. Standard deviation (SD) may be a poor guide</td></tr>
-        <tr><td>Endo and colleagues, 2009<sup><a href="#r9">9</a></sup></td><td>Outside 2 SD, together with more than 2 mm of correction</td></tr>
-        <tr><td>Sharma and colleagues, 2011<sup><a href="#r10">10</a></sup></td><td>2 SD is the usual definition, but 2 mm is recommended</td></tr></tbody></table>
+        <tr><td>Proffit, as quoted by Othman &amp; Harradine<sup><a href="#r9">9</a></sup></td><td>Under 1.5 mm is rarely significant</td></tr>
+        <tr><td>Othman &amp; Harradine, 2007<sup><a href="#r9">9</a></sup></td><td>2 mm of correction. Standard deviation (SD) may be a poor guide</td></tr>
+        <tr><td>Endo and colleagues, 2009<sup><a href="#r10">10</a></sup></td><td>Outside 2 SD, together with more than 2 mm of correction</td></tr>
+        <tr><td>Sharma and colleagues, 2011<sup><a href="#r11">11</a></sup></td><td>2 SD is the usual definition, but 2 mm is recommended</td></tr></tbody></table>
       <p>The ratio cannot say which arch is “wrong”. A high ratio can mean wide lower teeth or narrow upper teeth, so the result gives both amounts.</p>
-      <p>Bolton’s averages came from 55 people with excellent occlusion.<sup><a href="#r6">6</a>,<a href="#r8">8</a></sup> A later review pooled studies of normal occlusion and found slightly higher averages: 78.2% for six teeth and 91.7% for twelve.<sup><a href="#r11">11</a></sup></p></div>
+      <p>Bolton’s averages came from 55 cases with excellent occlusion, described as mainly Caucasian.<sup><a href="#r12">12</a></sup> A later review pooled studies of normal occlusion and found slightly higher averages: 78.2% for six teeth and 91.7% for twelve.<sup><a href="#r13">13</a></sup></p></div>
   </div></details>
 </section>
 
@@ -404,14 +408,65 @@ footer p+p{font-size:12.5px;color:#8FA3BF;margin-top:6px}
   </div>
   <details><summary>Learn: how to measure and what it means</summary><div class="learn">
     <div><h3>How to measure</h3><ol>
-      <li><strong>Available:</strong> measure the arch in short straight lines, from the front of one first molar to the front of the other. One published method uses five lines, as in the diagram.<sup><a href="#r12">12</a></sup></li>
+      <li><strong>Available:</strong> measure the arch in short straight lines, from the front of one first molar to the front of the other. One published method uses five lines, as in the diagram.<sup><a href="#r14">14</a></sup></li>
       <li><strong>Required:</strong> measure the widths of the 10 teeth between the first molars and add them up.</li>
-      <li>Measure one arch at a time.</li></ol></div>
+      <li>Measure one arch at a time.</li>
+      <li>Use this tool when the permanent teeth are through. For children who still have baby teeth, use tool 5.</li></ol></div>
     <div><h3>Worked example</h3><p>Available 62 mm, required 66 mm.<br>62 − 66 = <strong>−4.0 mm</strong>, so there is 4 mm too little space.</p>
       <button type="button" class="link-btn" data-example="ald">Try this example</button></div>
     <div class="wide"><h3>Reading the number</h3>
-      <p>A negative result means crowding and a positive result means spacing.<sup><a href="#r13">13</a></sup> Studies use different limits for “mild” and “severe”, so this tool does not label the amount.</p>
+      <p>A negative result means crowding and a positive result means spacing.<sup><a href="#r15">15</a></sup> Studies use different limits for “mild” and “severe”, so this tool does not label the amount.</p>
       <p>This is a simple sum. It does not include the curve of the bite, how far the incisors lean, or teeth that have not come through yet.</p></div>
+  </div></details>
+</section>
+
+<!-- ===== 5. Mixed dentition space analysis ===== -->
+<section class="card" aria-labelledby="mxTitle">
+  <div class="card-head"><div class="step teal">5</div><div>
+    <h2 id="mxTitle">Mixed Dentition Space Analysis</h2>
+    <p>Estimate whether there will be room for permanent canines and premolars that have not come through yet (Tanaka-Johnston method).</p>
+  </div></div>
+  <div class="tool">
+    <form id="mxForm" novalidate>
+      <h3>Lower permanent incisors</h3>
+      <div class="seg" role="radiogroup" aria-label="How to enter incisor widths">
+        <input type="radio" name="mxMode" id="mxTotal" value="total" checked><label for="mxTotal">I have the total</label>
+        <input type="radio" name="mxMode" id="mxTeeth" value="teeth"><label for="mxTeeth">Tooth by tooth</label>
+      </div>
+      <div class="field" id="mxTotalPane"><label for="mxSum">Total width of the 4 lower incisors (mm)</label>
+        <input id="mxSum" type="text" inputmode="decimal" autocomplete="off" placeholder="Lower 4 incisors"></div>
+      <fieldset class="arch" id="mxTeethPane" hidden><legend>Width of each tooth (mm)</legend>
+        <div class="teeth four" id="mxIncisors"></div><p class="sums" id="mxSums"></p></fieldset>
+      <h3>Space available on each side (mm)</h3>
+      <p class="hint" style="margin:-6px 0 12px">Optional. Fill in only the sides you measured.</p>
+      <div class="pair">
+        <div class="field"><label for="mxUR">Upper right</label><input id="mxUR" type="text" inputmode="decimal" autocomplete="off" placeholder="Space"></div>
+        <div class="field"><label for="mxUL">Upper left</label><input id="mxUL" type="text" inputmode="decimal" autocomplete="off" placeholder="Space"></div>
+      </div>
+      <div class="pair">
+        <div class="field"><label for="mxLR">Lower right</label><input id="mxLR" type="text" inputmode="decimal" autocomplete="off" placeholder="Space"></div>
+        <div class="field"><label for="mxLL">Lower left</label><input id="mxLL" type="text" inputmode="decimal" autocomplete="off" placeholder="Space"></div>
+      </div>
+      <div class="actions"><button class="btn" type="submit">Calculate Space</button><button class="btn secondary" type="reset">Clear</button></div>
+      <p id="mxError" class="error" role="alert"></p>
+    </form>
+    <figure class="fig"><svg id="mxFig" viewBox="0 0 320 206" role="img" aria-label="Lower arch with four incisors highlighted and the space for the unerupted canine and premolars marked on each side"></svg><figcaption>Lower arch. Teal: the 4 incisors you measure. Dashed: the canine and 2 premolars still to come. Grey: first molars.</figcaption></figure>
+  </div>
+  <div id="mxResult" class="result" aria-live="polite"></div>
+  <details><summary>Learn: how to measure and what it means</summary><div class="learn">
+    <div><h3>How to measure</h3><ol>
+      <li>Measure the widest part of each of the 4 lower permanent incisors and add them. The lower incisors are used for both arches.</li>
+      <li>Work out where the distal (back) surface of each lateral incisor would sit if the incisors were straight, and mark that point.<sup><a href="#r16">16</a></sup></li>
+      <li>On each side, measure from that mark to the mesial (front) surface of the first permanent molar.<sup><a href="#r16">16</a>,<a href="#r17">17</a></sup></li>
+      <li>Upper arch: if a large overjet will be corrected, allow for the change in incisor position too.<sup><a href="#r16">16</a></sup></li></ol>
+      <p style="margin-top:8px"><strong>Formula, for each side:</strong><br>Lower = half the incisor total + 10.5 mm<br>Upper = half the incisor total + 11 mm<sup><a href="#r18">18</a></sup></p></div>
+    <div><h3>Worked example</h3><p>The 4 lower incisors total 23 mm.<br>Lower: 11.5 + 10.5 = <strong>22.0 mm</strong> needed each side.<br>Upper: 11.5 + 11 = <strong>22.5 mm</strong> needed each side.</p>
+      <p>If the lower right side has 20 mm: 20 − 22 = <strong>−2.0 mm</strong>, so that side may be 2 mm short.</p>
+      <button type="button" class="link-btn" data-example="mixed">Try this example</button></div>
+    <div class="wide"><h3>Reading the number</h3>
+      <p>This is a prediction, not a measurement. The original study of 506 orthodontic patients in the Cleveland area (USA) reported a standard error of about 0.9 mm. The formula aims for the 75th percentile, so it is meant to be a little too large for most children.<sup><a href="#r18">18</a></sup></p>
+      <p><strong>It does not fit every population equally.</strong> The original patients were of northwestern European descent. A later US study found that it predicted too much for White females (almost 2 mm for the whole upper arch) and too little for Black participants.<sup><a href="#r19">19</a></sup> It predicted about 0.4 to 0.9 mm too much on each side in Iraqi 15 to 20 year olds,<sup><a href="#r20">20</a></sup> and in most of the studies in a review from India.<sup><a href="#r21">21</a></sup></p>
+      <p>The first molars can move forward as the baby molars are lost, which uses some of the space.<sup><a href="#r22">22</a></sup> This calculator does not include that movement, so the space left in the end may be smaller than the result shows.</p></div>
   </div></details>
 </section>
 
@@ -424,18 +479,27 @@ footer p+p{font-size:12.5px;color:#8FA3BF;margin-top:6px}
   <h2 id="refsTitle" style="margin-bottom:16px">References</h2>
   <ol class="refs">
     <li id="r1"><span>Santiago PE, Schuster LA. Dental Anatomy and Occlusion. In: <em>Essentials of Craniomaxillofacial Trauma</em>. 2014. <a href="https://taylorandfrancis.com/knowledge/Medicine_and_healthcare/Anatomy/Overjet">Excerpt on overjet</a>.</span></li>
-    <li id="r2"><span>British Orthodontic Society. <a href="https://archive.bos.org.uk/Portals/0/Public/docs/Making%20a%20Referral/Ortho%20referral%20quick%20reference%20sheet%20final%20post%20BOS%202019%20v2.pdf">Orthodontic referral quick reference sheet</a>. 2019. IOTN grades.</span></li>
-    <li id="r3"><span>Brook PH, Shaw WC. <a href="https://pubmed.ncbi.nlm.nih.gov/2792220/">The development of an index of orthodontic treatment priority</a>. <em>European Journal of Orthodontics</em>. 1989;11(3):309–320. Origin of IOTN.</span></li>
-    <li id="r4"><span>Watted N, Lone IM, Zohud O, et al. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10608509/">Comprehensive Deciphering the Complexity of the Deep Bite</a>. <em>Journal of Personalized Medicine</em>. 2023;13(10):1472.</span></li>
-    <li id="r5"><span>Pandey BR, Singh R, Adhikari S. <a href="https://nepjol.info/index.php/OJN/article/view/66899/58052">Analysis of Skeletal and Dentoalveolar Components in Patients with Deep Bite Malocclusion</a>. <em>Orthodontic Journal of Nepal</em>. 2024;14(1):62–67.</span></li>
-    <li id="r6"><span>Bolton WA. Disharmony in tooth size and its relation to the analysis and treatment of malocclusion. <em>Angle Orthodontist</em>. 1958;28:113–130. Source of the averages used here.</span></li>
-    <li id="r7"><span>Bolton WA. The clinical application of a tooth-size analysis. <em>American Journal of Orthodontics</em>. 1962;48:504–529.</span></li>
-    <li id="r8"><span>Othman S, Harradine N. <a href="https://angle-orthodontist.kglmeridian.com/view/journals/angl/77/4/article-p668.xml">Tooth size discrepancies in an orthodontic population</a>. <em>Angle Orthodontist</em>. 2007;77(4):668–674.</span></li>
-    <li id="r9"><span>Endo T, Uchikura K, Ishida K, et al. <a href="https://angle-orthodontist.kglmeridian.com/view/journals/angl/79/4/article-p740.xml">Thresholds for clinically significant tooth-size discrepancy</a>. <em>Angle Orthodontist</em>. 2009;79(4):740–746.</span></li>
-    <li id="r10"><span>Sharma R, Kumar S, Singla A. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3214522">Prevalence of tooth size discrepancy among North Indian orthodontic patients</a>. <em>Contemporary Clinical Dentistry</em>. 2011;2(3):170–175.</span></li>
-    <li id="r11"><span>Machado V, et al. <a href="https://pubmed.ncbi.nlm.nih.gov/31718451/">A systematic review and meta-analysis on Bolton’s ratios: normal occlusion and malocclusion</a>. <em>Journal of Orthodontics</em>. 2020.</span></li>
-    <li id="r12"><span>Al-Ansari NB, Abdul Ameer SA, Nahidh M. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6927486">A new method for prediction of dental arch perimeter</a>. <em>Clinical, Cosmetic and Investigational Dentistry</em>. 2019;11:393–397.</span></li>
-    <li id="r13"><span>Shafique HZ, Zaheer R, Jan A, Fazal A. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7931328">Comparison of tooth widths, arch widths and arch lengths in Class-I normal dentition to Class-I and II crowded dentitions</a>. <em>Pakistan Journal of Medical Sciences</em>. 2021;37(2):345–350.</span></li>
+    <li id="r2"><span>American Board of Orthodontics. <a href="https://americanboardortho.com/orthodontists/become-certified/clinical-exam/mail-in-cre-submission-procedure/case-report-preparation/discrepancy-index-instructions/">Discrepancy Index instructions</a>. How overjet is measured in both directions.</span></li>
+    <li id="r3"><span>British Orthodontic Society. <a href="https://archive.bos.org.uk/Portals/0/Public/docs/Making%20a%20Referral/Ortho%20referral%20quick%20reference%20sheet%20final%20post%20BOS%202019%20v2.pdf">Orthodontic referral quick reference sheet</a>. 2019. IOTN grades.</span></li>
+    <li id="r4"><span>Brook PH, Shaw WC. <a href="https://pubmed.ncbi.nlm.nih.gov/2792220/">The development of an index of orthodontic treatment priority</a>. <em>European Journal of Orthodontics</em>. 1989;11(3):309–320. Origin of IOTN.</span></li>
+    <li id="r5"><span>Watted N, Lone IM, Zohud O, et al. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10608509/">Comprehensive Deciphering the Complexity of the Deep Bite</a>. <em>Journal of Personalized Medicine</em>. 2023;13(10):1472.</span></li>
+    <li id="r6"><span>Pandey BR, Singh R, Adhikari S. <a href="https://nepjol.info/index.php/OJN/article/view/66899/58052">Analysis of Skeletal and Dentoalveolar Components in Patients with Deep Bite Malocclusion</a>. <em>Orthodontic Journal of Nepal</em>. 2024;14(1):62–67.</span></li>
+    <li id="r7"><span>Bolton WA. Disharmony in tooth size and its relation to the analysis and treatment of malocclusion. <em>Angle Orthodontist</em>. 1958;28:113–130. Source of the averages used here.</span></li>
+    <li id="r8"><span>Bolton WA. The clinical application of a tooth-size analysis. <em>American Journal of Orthodontics</em>. 1962;48:504–529.</span></li>
+    <li id="r9"><span>Othman S, Harradine N. <a href="https://angle-orthodontist.kglmeridian.com/view/journals/angl/77/4/article-p668.xml">Tooth size discrepancies in an orthodontic population</a>. <em>Angle Orthodontist</em>. 2007;77(4):668–674.</span></li>
+    <li id="r10"><span>Endo T, Uchikura K, Ishida K, et al. <a href="https://angle-orthodontist.kglmeridian.com/view/journals/angl/79/4/article-p740.xml">Thresholds for clinically significant tooth-size discrepancy</a>. <em>Angle Orthodontist</em>. 2009;79(4):740–746.</span></li>
+    <li id="r11"><span>Sharma R, Kumar S, Singla A. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3214522">Prevalence of tooth size discrepancy among North Indian orthodontic patients</a>. <em>Contemporary Clinical Dentistry</em>. 2011;2(3):170–175.</span></li>
+    <li id="r12"><span>Abd Rahman ANA, Othman SA, Marya A. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10398995">Study of tooth size discrepancies in Malaysia’s three major ethnic groups using Bolton analysis</a>. <em>BMC Oral Health</em>. 2023. doi:10.1186/s12903-023-03185-7. Describes Bolton’s original sample.</span></li>
+    <li id="r13"><span>Machado V, Botelho J, Mascarenhas P, et al. <a href="https://pubmed.ncbi.nlm.nih.gov/31718451/">A systematic review and meta-analysis on Bolton’s ratios: normal occlusion and malocclusion</a>. <em>Journal of Orthodontics</em>. 2020.</span></li>
+    <li id="r14"><span>Al-Ansari NB, Abdul Ameer SA, Nahidh M. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6927486">A new method for prediction of dental arch perimeter</a>. <em>Clinical, Cosmetic and Investigational Dentistry</em>. 2019;11:393–397.</span></li>
+    <li id="r15"><span>Shafique HZ, Zaheer R, Jan A, Fazal A. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7931328">Comparison of tooth widths, arch widths and arch lengths in Class-I normal dentition to Class-I and II crowded dentitions</a>. <em>Pakistan Journal of Medical Sciences</em>. 2021;37(2):345–350.</span></li>
+    <li id="r16"><span>Mustansiriyah University. <a href="https://uomustansiriyah.edu.iq/media/lectures/3/3_2025_12_01!12_10_53_AM.pdf">Lecture notes on mixed dentition analysis</a>. 2025.</span></li>
+    <li id="r17"><span>University of Babylon. <a href="https://www.uobabylon.edu.iq/eprints/publication_4_9373_1689.pdf">Lecture notes on mixed dentition space analysis</a>.</span></li>
+    <li id="r18"><span>Tanaka MM, Johnston LE. <a href="https://uwcscholar.uwc.ac.za/items/5a980970-d331-4010-9ba7-406298680a7c">The prediction of the size of unerupted canines and premolars in a contemporary orthodontic population</a>. <em>Journal of the American Dental Association</em>. 1974;88(4):798–801.</span></li>
+    <li id="r19"><span>Altherr ER, Koroluk LD, Phillips C. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3564554">Influence of sex and ethnic tooth-size differences on mixed-dentition space analysis</a>. <em>American Journal of Orthodontics and Dentofacial Orthopedics</em>. 2007;132(3):332–339.</span></li>
+    <li id="r20"><span>Al-Zubaydi FS, Obaid DH, Nahidh M, et al. <a href="https://thieme-connect.de/products/ejournals/html/10.1055/s-0044-1782187">Tanaka and Johnston space analysis: does it apply to all populations?</a> <em>European Journal of General Dentistry</em>. 2024;13(3):198–204.</span></li>
+    <li id="r21"><span>Binu A, Ramar K. <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12034339/">Mixed dentition analysis using Moyers’ and Tanaka-Johnston’s methods in the Indian population: a systematic review</a>. <em>Cureus</em>. 2025. doi:10.7759/cureus.81208.</span></li>
+    <li id="r22"><span>Proffit WR, et al. <em>Contemporary Orthodontics</em>. 1993:81–84. <a href="https://columbia.edu/itc/hs/dental/d7710/client_edit/syllabus/spacerelationships.html">Excerpt on space relationships</a>, Columbia University.</span></li>
   </ol>
 </section>
 
@@ -642,24 +706,72 @@ function calculateALD(){
     `<p class="cap">Formula: available space − required space</p>`);
 }
 
+/* ---------- 5. Mixed dentition space analysis ---------- */
+/* Tanaka & Johnston (1974): half the lower incisor total, plus a constant, for each side */
+const TANAKA = { upper: 11, lower: 10.5, error: 0.9 };
+const INCISORS = [[42,26],[41,25],[31,24],[32,23]];
+$("mxIncisors").innerHTML = INCISORS.map(([f, u]) => `<div><label for="mx${f}" class="front">${f}<small>${u}</small></label><input id="mx${f}" type="text" inputmode="decimal" autocomplete="off" aria-label="Tooth ${f} (Universal ${u}) width in mm"></div>`).join("");
+
+function mixedMode(){
+  const teeth = picked("mxMode") === "teeth";
+  $("mxTeethPane").hidden = !teeth; $("mxTotalPane").hidden = teeth;
+  if(!teeth) return;
+  const w = INCISORS.map(([f]) => read("mx" + f)), left = w.filter(v => !(v > 0)).length;
+  const sum = left ? null : round(w.reduce((a, b) => a + b, 0), 2);
+  $("mxSum").value = sum ?? "";
+  $("mxSums").innerHTML = `Total: <b>${sum === null ? left + " to fill" : sum.toFixed(2) + " mm"}</b>`;
+}
+
+function calculateMixed(){
+  reset("mxResult", "mxError");
+  if(picked("mxMode") === "teeth"){
+    const missing = INCISORS.map(([f]) => "mx" + f).filter(id => !(read(id) > 0));
+    if(missing.length) return fail("mxError", "Enter the width of all 4 lower incisors in millimetres.", missing);
+  }
+  const sum = read("mxSum");
+  if(!(sum > 0)) return fail("mxError", "Enter the total width of the 4 lower incisors in millimetres, for example 23.", ["mxSum"]);
+  const sides = { mxUR: "Right side", mxUL: "Left side", mxLR: "Right side", mxLL: "Left side" };
+  const bad = Object.keys(sides).filter(id => read(id) !== null && !good(read(id), 0));
+  if(bad.length) return fail("mxError", "Each space must be a number in millimetres. Leave it empty if you did not measure it.", bad);
+  const part = (label, constant, ids) => {
+    const need = round(sum / 2 + constant, 2);
+    const rows = ids.filter(id => read(id) !== null).map(id => {
+      const space = read(id), d = round(space - need, 2), size = mm(Math.abs(d));
+      const near = Math.abs(d) <= TANAKA.error;
+      const say = d !== 0 && near ? `Close to the prediction (${size} mm ${d < 0 ? "short" : "to spare"})` : d === 0 ? "Matches the prediction" : d < 0 ? `May be ${size} mm short of space` : `May have ${size} mm to spare`;
+      return `<li class="${d < 0 && !near ? "hit" : ""}"><b>${sides[id]}: ${say}</b>${mm(space)} mm available − ${mm(need)} mm predicted = ${d > 0 ? "+" : d < 0 ? "−" : ""}${size} mm` +
+        (d !== 0 && near ? `<br>This is within the method’s usual error of about ${TANAKA.error} mm.` : "") + `</li>`;
+    }).join("");
+    return `<div class="ratio"><h3>${label}</h3><span class="big">${mm(need)} mm</span><span class="cap">Predicted width of the canine and 2 premolars, each side</span>` +
+      `<p class="cap">${mm(sum)} ÷ 2 + ${constant} = ${mm(need)}</p>` + (rows ? `<ul class="checks">${rows}</ul>` : "") + `</div>`;
+  };
+  const any = Object.keys(sides).some(id => read(id) !== null);
+  const odd = sum < 16 || sum > 32 || Object.keys(sides).some(id => read(id) !== null && (read(id) < 8 || read(id) > 35));
+  show("mxResult", (odd ? `<p class="warn" style="margin-bottom:12px">One of these values is unusual. Please check that they are in millimetres, and that each space is for one side only.</p>` : "") +
+    `<div class="sides">${part("Upper arch", TANAKA.upper, ["mxUR", "mxUL"])}${part("Lower arch", TANAKA.lower, ["mxLR", "mxLL"])}</div>` +
+    (any ? "" : `<p style="margin-top:14px">Add the space available on a side to compare it with the prediction.</p>`) +
+    `<p style="margin-top:14px">This is an estimate and can be less accurate in some populations. It does not decide treatment on its own.</p>`);
+}
+
 /* ---------- Diagrams (schematic, not to scale) ---------- */
+const draw = (fig, shapes) => { $(fig).innerHTML = heads(fig + "Head") + shapes.replaceAll("#AH", "#" + fig + "Head"); };
 /* Incisors in profile, facing right. The biting edge is at 0,0. */
 const upperTooth = (x, y) => `<g transform="translate(${x} ${y}) scale(1.35 1)"><path class="d-root" d="M2-58C-2-84-12-102-22-104C-30-100-28-78-24-56C-16-61-6-62 2-58Z"/><path class="d-tooth" d="M0 0C6-14 8-38 2-58C-6-62-16-61-24-56C-20-40-14-26-9-12C-7-4-4 1 0 0Z"/></g>`;
 const lowerTooth = (x, y) => `<g transform="translate(${x} ${y}) scale(1.4 1)"><path class="d-root" d="M2 46C1 72-4 92-10 96C-17 92-19 70-18 44C-12 49-4 50 2 46Z"/><path class="d-tooth" d="M0 0C4 10 6 30 2 46C-4 50-12 49-18 44C-14 28-9 14-7 3C-5-2-2-2 0 0Z"/></g>`;
-const heads = `<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0B7A6F"/></marker></defs>`;
-const arrow = (x1, y1, x2, y2) => `<path class="d-arrow" marker-start="url(#ah)" marker-end="url(#ah)" d="M${x1} ${y1}L${x2} ${y2}"/>`;
+const heads = id => `<defs><marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0B7A6F"/></marker></defs>`;
+const arrow = (x1, y1, x2, y2) => `<path class="d-arrow" marker-start="url(#AH)" marker-end="url(#AH)" d="M${x1} ${y1}L${x2} ${y2}"/>`;
 const guide = (x1, y1, x2, y2) => `<path class="d-guide" d="M${x1} ${y1}L${x2} ${y2}"/>`;
 const text = (x, y, t, c = "d-name", a = "start") => `<text x="${x}" y="${y}" class="${c}" text-anchor="${a}">${t}</text>`;
 
 function drawBites(){
   const rev = picked("ojDir") === "neg", open = picked("obDir") === "neg";
-  $("ojFig").innerHTML = heads + (rev
+  draw("ojFig", (rev
     ? lowerTooth(172, 126) + upperTooth(112, 142) + guide(121, 126, 121, 74) + guide(172, 126, 172, 74) + arrow(121, 86, 172, 86) + text(182, 91, "Reverse overjet", "d-main") + text(72, 60, "Upper", "d-name", "end") + text(188, 200, "Lower")
-    : lowerTooth(124, 122) + upperTooth(182, 142) + guide(182, 142, 182, 178) + guide(131, 142, 131, 178) + arrow(131, 167, 182, 167) + text(192, 172, "Overjet", "d-main") + text(200, 60, "Upper") + text(88, 210, "Lower", "d-name", "end"));
+    : lowerTooth(124, 122) + upperTooth(182, 142) + guide(182, 142, 182, 178) + guide(131, 142, 131, 178) + arrow(131, 167, 182, 167) + text(192, 172, "Overjet", "d-main") + text(200, 60, "Upper") + text(88, 210, "Lower", "d-name", "end")));
   $("ojCap").textContent = rev ? "The lower incisors are in front of the upper incisors." : "Side view, face to the right. Overjet is the horizontal distance.";
-  $("obFig").innerHTML = heads + (open
+  draw("obFig", (open
     ? lowerTooth(130, 134) + upperTooth(156, 106) + guide(156, 106, 222, 106) + guide(130, 134, 222, 134) + arrow(210, 106, 210, 134) + text(220, 125, "Open bite", "d-main") + text(178, 50, "Upper") + text(92, 210, "Lower", "d-name", "end")
-    : lowerTooth(130, 116) + upperTooth(164, 142) + guide(130, 116, 222, 116) + guide(164, 142, 222, 142) + arrow(210, 116, 210, 142) + text(220, 134, "Overlap", "d-main") + guide(130, 116, 80, 116) + guide(104, 161, 80, 161) + arrow(88, 116, 88, 161) + text(78, 136, "Crown", "d-main", "end") + text(78, 152, "height", "d-main", "end") + text(184, 60, "Upper") + text(92, 210, "Lower", "d-name", "end"));
+    : lowerTooth(130, 116) + upperTooth(164, 142) + guide(130, 116, 222, 116) + guide(164, 142, 222, 142) + arrow(210, 116, 210, 142) + text(220, 134, "Overlap", "d-main") + guide(130, 116, 80, 116) + guide(104, 161, 80, 161) + arrow(88, 116, 88, 161) + text(78, 136, "Crown", "d-main", "end") + text(78, 152, "height", "d-main", "end") + text(184, 60, "Upper") + text(92, 210, "Lower", "d-name", "end")));
   $("obFig").setAttribute("viewBox", open ? "24 -4 284 240" : "24 30 284 194");
   $("obCap").textContent = open ? "The incisors do not overlap, so there is a vertical gap." : "Overbite compares the overlap with the height of the lower crown.";
   $("overlapLabel").textContent = open ? "Size of the gap (mm)" : "Vertical overlap (mm)";
@@ -692,21 +804,31 @@ function drawArches(){
     `<path d="M${p.map(q => q.map(n => n.toFixed(1)).join(" ")).join("L")}" fill="none" stroke="#0B7A6F" stroke-width="3"/>` +
     p.map(q => `<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="4.5" fill="#0B7A6F"/>`).join("") +
     text(160, 112, "Space available", "d-main", "middle") + text(160, 130, "= 5 lines added", "d-name", "middle");
+  const mx = arch(160, 30, s, W_LO), edge = (n, side) => mx.find(t => t.n === n && t.side === side).end;
+  draw("mxFig", mx.map(t => {
+    const top = toothTop(t, DEPTH[t.n] * s, t.n < 2 ? "#BFE9E3" : t.n === 5 ? "#E3EAF2" : "none", t.n < 2 ? "#0E8F82" : "#5B6B7F");
+    return t.n > 1 && t.n < 5 ? top.replace("<rect", '<rect stroke-dasharray="4 3"') : top;
+  }).join("") + [-1, 1].map(side => { const a = edge(1, side), b = edge(4, side); return arrow(a[0].toFixed(1), a[1].toFixed(1), b[0].toFixed(1), b[1].toFixed(1)); }).join("") +
+    text(160, 112, "Space", "d-main", "middle") + text(160, 130, "available", "d-main", "middle"));
 }
 
 /* ---------- Wiring: Enter key, Clear, and no out-of-date results ---------- */
 const TOOLS = [
   ["ojForm", calculateOverjet, "ojResult", "ojError"], ["obForm", calculateOverbite, "obResult", "obError"],
-  ["boForm", calculateBolton, "boltonResult", "boltonError"], ["alForm", calculateALD, "aldResult", "aldError"]
+  ["boForm", calculateBolton, "boltonResult", "boltonError"], ["alForm", calculateALD, "aldResult", "aldError"], ["mxForm", calculateMixed, "mxResult", "mxError"]
 ];
 for(const [form, calculate, result, error] of TOOLS){
   const f = $(form);
   const refresh = () => {
     reset(result, error);
     f.querySelectorAll("[aria-invalid]").forEach(el => el.removeAttribute("aria-invalid"));
-    if(form === "boForm") boltonMode(); else if(form !== "alForm") drawBites();
+    if(form === "boForm") boltonMode(); else if(form === "mxForm") mixedMode(); else if(form !== "alForm") drawBites();
   };
-  f.addEventListener("submit", e => { e.preventDefault(); refresh(); calculate(); });
+  f.addEventListener("submit", e => {
+    e.preventDefault(); refresh(); calculate();
+    /* On a phone the answer can be below the screen, so bring it into view */
+    if($(result).style.display === "block") setTimeout(() => $(result).scrollIntoView({ block: "nearest" }), 150);
+  });
   f.addEventListener("input", refresh);
   f.addEventListener("reset", () => setTimeout(refresh));
 }
@@ -715,19 +837,20 @@ const EXAMPLES = {
   overjet:  ["ojForm", { overjet: "7" }],
   overbite: ["obForm", { overlap: "3", crown: "9" }],
   bolton:   ["boForm", { max6: "48", mand6: "39" }],
-  ald:      ["alForm", { available: "62", required: "66" }]
+  ald:      ["alForm", { available: "62", required: "66" }],
+  mixed:    ["mxForm", { mxSum: "23", mxLR: "20" }]
 };
 document.querySelectorAll("[data-example]").forEach(b => b.addEventListener("click", () => {
   const [form, values] = EXAMPLES[b.dataset.example];
   $(form).reset();
   setTimeout(() => {
     for(const id in values) $(id).value = values[id];
+    $(form).scrollIntoView({ block: "start", behavior: "instant" });
     $(form).requestSubmit();
-    $(form).scrollIntoView({ block: "start" });
   }, 20);
 }));
 
-drawBites(); drawArches(); boltonMode();
+drawBites(); drawArches(); boltonMode(); mixedMode();
 
 /* ---------- Mobile navigation ---------- */
 (function(){
