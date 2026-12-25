@@ -1,0 +1,10 @@
+{
+  "format": "base64-parts",
+  "bytes": 29739621,
+  "sha256": "05a9672c948fae187ec08539663dadd93c47d1a21e41313d8d1dc8499204e6a8",
+  "parts": [
+    "ceph-studio-cepha29-int8-iArzVwuC.onnx.part1.txt",
+    "ceph-studio-cepha29-int8-iArzVwuC.onnx.part2.txt",
+    "ceph-studio-cepha29-int8-iArzVwuC.onnx.part3.txt"
+  ]
+}
