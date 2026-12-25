@@ -34,7 +34,7 @@ nav a {
 }
 
 .container {
-  max-width: 700px;
+  max-width: 1040px;
   margin: 35px auto;
   padding: 25px;
   background: white;
@@ -42,57 +42,208 @@ nav a {
   box-shadow: 0 4px 18px rgba(0,0,0,.07);
 }
 
-h2 { color: #123b56; }
+h2 { color: #123b56; margin-top: 0; }
 
-label {
-  display: block;
-  margin-top: 18px;
-  font-weight: bold;
+.tool {
+  display: grid;
+  grid-template-columns: minmax(270px, 5fr) minmax(360px, 7fr);
+  grid-template-areas: "controls chart" "details chart";
+  grid-template-rows: auto 1fr;
+  gap: 24px 36px;
 }
 
-select, input, button {
+.controls { grid-area: controls; }
+.chart { grid-area: chart; }
+.details { grid-area: details; }
+
+/* Permanent / primary switch */
+.switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin: 0;
+  padding: 4px;
+  border: none;
+  border-radius: 10px;
+  background: #e6edf3;
+}
+
+.switch label {
+  position: relative;
+  margin: 0;
+  cursor: pointer;
+}
+
+.switch input {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  padding: 13px;
-  margin-top: 8px;
-  border-radius: 8px;
-  font-size: 16px;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
 }
 
-select, input {
-  border: 1px solid #cbd5df;
+.switch span {
+  display: block;
+  padding: 11px 6px;
+  border-radius: 7px;
+  text-align: center;
+  color: #40566a;
 }
+
+.switch input:checked + span { background: #123b56; color: white; }
+.switch input:focus-visible + span { outline: 3px solid #087e8b; outline-offset: 2px; }
+
+/* Linked number boxes */
+.boxes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.boxes label { margin-top: 18px; font-weight: bold; }
+
+.boxes input {
+  width: 100%;
+  margin-top: 8px;
+  padding: 10px;
+  border: 1px solid #8799a9;
+  border-radius: 8px;
+  font: bold 28px Arial, sans-serif;
+  text-align: center;
+  color: #123b56;
+}
+
+.boxes input::placeholder { color: #657586; font-size: 16px; font-weight: normal; }
+.boxes input:focus { outline: 3px solid #087e8b; outline-offset: 1px; }
+.boxes input[aria-invalid="true"] { border: 2px solid #b3261e; }
+
+.actions {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.actions button { flex: none; order: 1; }
+
+.message {
+  min-height: 42px;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #53667a;
+}
+
+.message.error { color: #b3261e; }
 
 button {
-  border: none;
-  background: #087e8b;
-  color: white;
-  font-weight: bold;
+  padding: 11px 18px;
+  border: 1px solid #087e8b;
+  border-radius: 8px;
+  background: white;
+  color: #06636d;
+  font: bold 16px Arial, sans-serif;
   cursor: pointer;
-  margin-top: 22px;
 }
 
-button:hover { background: #06636d; }
+button:hover { background: #e8f6f7; }
+button:focus-visible, nav a:focus-visible { outline: 3px solid #087e8b; outline-offset: 2px; }
+nav a:focus-visible { outline-color: white; }
 
+/* Tooth details */
 #result {
-  margin-top: 22px;
   padding: 18px;
   border-radius: 10px;
   background: #e8f6f7;
-  font-size: 20px;
-  font-weight: bold;
-  text-align: center;
 }
 
-.note {
+#result h3 { margin: 0 0 12px; font-size: 21px; color: #123b56; }
+#result p { margin: 0; line-height: 1.5; }
+#result dl { display: grid; grid-template-columns: auto 1fr; gap: 9px 18px; margin: 0; }
+#result dt { color: #4a5f72; }
+#result dd { margin: 0; font-weight: bold; }
+
+/* Dental chart */
+.chart svg { display: block; width: 100%; max-width: 520px; margin: 0 auto; }
+.chart text { font-family: Arial, sans-serif; text-anchor: middle; dominant-baseline: central; }
+
+.tooth { cursor: pointer; outline: none; }
+.tooth .crown { stroke-width: 1.3; }
+.tooth .inner { fill: none; stroke-width: 1; opacity: .4; }
+.tooth .hit { fill: transparent; }
+.tooth .fdi { font-size: 14px; font-weight: bold; fill: #123b56; }
+.tooth .universal { font-size: 12.5px; fill: #4a5f72; }
+
+.incisor { --fill: #e1effa; --line: #5a8bb0; }
+.canine { --fill: #fdeccb; --line: #b58429; }
+.premolar { --fill: #dcf2e3; --line: #4f9468; }
+.molar { --fill: #ece3f6; --line: #8a6bb0; }
+.tooth .crown { fill: var(--fill); stroke: var(--line); }
+.tooth .inner { stroke: var(--line); }
+
+.tooth:hover .crown { stroke: #087e8b; stroke-width: 2.5; }
+.tooth[aria-checked="true"] .crown { fill: #087e8b; stroke: #123b56; stroke-width: 2; }
+.tooth[aria-checked="true"] .inner { stroke: white; }
+.tooth[aria-checked="true"] .fdi { fill: white; }
+.tooth[aria-checked="true"] .universal { fill: #06636d; font-weight: bold; }
+.tooth:focus-visible .crown { stroke: #123b56; stroke-width: 4; }
+
+.side { font-size: 13px; font-weight: bold; fill: #40566a; }
+.centre-name { font-size: 16px; font-weight: bold; fill: #123b56; }
+.centre-label { font-size: 13px; fill: #4a5f72; }
+.centre-number { font-size: 34px; font-weight: bold; fill: #087e8b; }
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 16px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
   font-size: 14px;
-  color: #657586;
+}
+
+.legend li { display: flex; align-items: center; gap: 6px; }
+.legend li[hidden] { display: none; }
+
+.legend i {
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 4px;
+  background: var(--fill);
+}
+
+.chart-key { margin: 8px 0 0; text-align: center; font-size: 14px; color: #53667a; }
+
+.note {
+  margin: 24px 0 0;
+  font-size: 14px;
+  color: #5b6b7c;
   line-height: 1.6;
 }
 
 footer {
   text-align: center;
   padding: 20px;
-  color: #657586;
+  color: #5b6b7c;
+}
+
+@media (max-width: 719px) {
+  header { padding: 18px 15px; }
+  header h1 { font-size: 26px; }
+  header p { margin: 0; }
+  .container { margin: 16px 10px; padding: 18px 14px; }
+  .tool {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "controls" "chart" "details";
+    grid-template-rows: none;
+    gap: 18px;
+  }
 }
 </style>
 </head>
@@ -109,27 +260,46 @@ footer {
 </header>
 
 <main class="container">
-  <h2>FDI ↔️ Universal Numbering</h2>
-  <p>Convert permanent and primary tooth numbers between the two systems.</p>
+  <h2>FDI ↔ Universal Numbering</h2>
+  <p>Convert permanent and primary tooth numbers between the two systems. Type in either box or select a tooth on the chart.</p>
 
-  <label for="dentition">Select dentition</label>
-  <select id="dentition">
-    <option value="permanent">Permanent teeth</option>
-    <option value="primary">Primary (baby) teeth</option>
-  </select>
+  <div class="tool">
+    <section class="controls" aria-label="Convert a tooth number">
+      <fieldset class="switch" aria-label="Dentition">
+        <label><input type="radio" name="dentition" value="permanent" checked><span>Permanent</span></label>
+        <label><input type="radio" name="dentition" value="primary"><span>Primary (baby)</span></label>
+      </fieldset>
 
-  <label for="direction">Conversion direction</label>
-  <select id="direction">
-    <option value="fdi-universal">FDI to Universal</option>
-    <option value="universal-fdi">Universal to FDI</option>
-  </select>
+      <div class="boxes">
+        <label for="fdi">FDI number
+          <input id="fdi" type="text" inputmode="numeric" maxlength="5" autocomplete="off" aria-describedby="message">
+        </label>
+        <label for="universal">Universal
+          <input id="universal" type="text" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="message">
+        </label>
+      </div>
 
-  <label for="tooth">Enter tooth number</label>
-  <input id="tooth" type="text" placeholder="Example: 11 or 36" autocomplete="off">
+      <div class="actions">
+        <p class="message" id="message" aria-live="polite"></p>
+        <button type="button" id="clear">Clear</button>
+      </div>
+    </section>
 
-  <button type="button" onclick="convertTooth()">Convert Tooth Number</button>
+    <section class="chart" aria-label="Dental chart">
+      <svg id="chart" viewBox="0 0 390 478" role="radiogroup"></svg>
+      <ul class="legend">
+        <li class="incisor"><i></i>Incisors</li>
+        <li class="canine"><i></i>Canines</li>
+        <li class="premolar" id="premolar-key"><i></i>Premolars</li>
+        <li class="molar"><i></i>Molars</li>
+      </ul>
+      <p class="chart-key">On the tooth: FDI. Beside it: Universal.</p>
+    </section>
 
-  <div id="result" aria-live="polite">Your result will appear here.</div>
+    <section class="details" aria-label="Tooth details">
+      <div id="result" aria-live="polite"></div>
+    </section>
+  </div>
 
   <p class="note">
     Educational reference only. This converter supports standard permanent
@@ -157,37 +327,284 @@ const primaryFDI = {
   "81":"P","82":"Q","83":"R","84":"S","85":"T"
 };
 
-function convertTooth() {
-  const dentition = document.getElementById("dentition").value;
-  const direction = document.getElementById("direction").value;
-  const input = document.getElementById("tooth").value.trim().toUpperCase();
-  const result = document.getElementById("result");
+/* Tooth names and positions, worked out from the FDI digits */
+const permanentNames = ["Central incisor", "Lateral incisor", "Canine", "First premolar",
+  "Second premolar", "First molar", "Second molar", "Third molar"];
+const primaryNames = ["Central incisor", "Lateral incisor", "Canine", "First molar", "Second molar"];
+const ordinals = ["First", "Second", "Third", "Fourth", "Fifth", "Sixth", "Seventh", "Eighth"];
 
-  const map = dentition === "permanent" ? permanentFDI : primaryFDI;
+function describeTooth(fdi, universal, dentition) {
+  const quadrant = Number(fdi[0]);
+  const place = Number(fdi[1]);
+  const base = dentition === "permanent" ? quadrant : quadrant - 4;
+  const arch = base <= 2 ? "Upper" : "Lower";
+  const side = base === 1 || base === 4 ? "right" : "left";
+  const name = (dentition === "permanent" ? permanentNames : primaryNames)[place - 1];
+  return {
+    fdi, universal, dentition, quadrant, place, arch, side, name,
+    type: name.split(" ").pop().toLowerCase(),
+    fullName: arch + " " + side + " " + name.toLowerCase()
+  };
+}
 
-  if (!input) {
-    result.textContent = "Please enter a tooth number.";
+const teeth = [
+  ...Object.entries(permanentFDI).map(([f, u]) => describeTooth(f, u, "permanent")),
+  ...Object.entries(primaryFDI).map(([f, u]) => describeTooth(f, u, "primary"))
+];
+
+const fdiBox = document.getElementById("fdi");
+const universalBox = document.getElementById("universal");
+const message = document.getElementById("message");
+const result = document.getElementById("result");
+const chart = document.getElementById("chart");
+
+let dentition = "permanent";
+let selected = null;
+
+/* ---------- Dental chart ---------- */
+
+/* Crown width and depth by position from the midline. Proportions are
+   simplified so that the small front teeth stay large enough to tap. */
+const sizes = {
+  permanent: {
+    a: 168, b: 188, depth: 3.9,
+    Upper: [[8.3, 7.5], [7, 7], [7.5, 8.3], [7, 9], [7, 9], [9.6, 10.6], [9.2, 10.4], [8.5, 9.6]],
+    Lower: [[7, 7], [7, 7], [7.3, 8], [7.3, 8.2], [7.5, 8.6], [10.4, 10], [9.8, 9.8], [9, 9.2]]
+  },
+  primary: {
+    a: 140, b: 150, depth: 4.9,
+    Upper: [[6.8, 6], [6, 6], [7, 6.8], [7.6, 8.2], [9, 9.4]],
+    Lower: [[5.8, 5.8], [5.9, 6], [6.4, 6.6], [8.2, 7.6], [10, 9]]
+  }
+};
+
+const round = n => Math.round(n * 10) / 10;
+
+/* Outline of a crown seen from the biting surface; the cheek side is at the top */
+function crownPath(type, w, h) {
+  const half = {
+    incisor: [[0, -h * .95], [w * .6, -h, w, -h * .85, w, -h * .4], [w, h * .4, w * .6, h, 0, h]],
+    canine: [[0, -h * 1.05], [w * .4, -h * .95, w, -h * .55, w, -h * .05], [w, h * .6, w * .55, h, 0, h]],
+    premolar: [[0, -h], [w * .75, -h, w, -h * .65, w, 0], [w, h * .65, w * .75, h, 0, h]],
+    molar: [[0, -h * .9], [w * .3, -h * 1.05, w, -h * 1.1, w, -h * .4], [w * .94, 0, w * .94, 0, w, h * .4],
+      [w, h * 1.1, w * .3, h * 1.05, 0, h * .9]]
+  }[type];
+  const [start, ...curves] = half;
+  let d = "M" + start.map(round);
+  curves.forEach(c => { d += "C" + c.map(round); });
+  /* Mirror the same curves back up the other side */
+  for (let i = curves.length - 1; i >= 0; i--) {
+    const c = curves[i];
+    const end = i ? curves[i - 1].slice(4) : start;
+    d += "C" + [-c[2], c[3], -c[0], c[1], -end[0], end[1]].map(round);
+  }
+  return d + "Z";
+}
+
+/* Points along half an ellipse, with the distance travelled to each */
+function archPoints(a, b) {
+  const points = [];
+  let length = 0;
+  for (let i = 0; i <= 720; i++) {
+    const t = Math.PI * (1 - i / 720);
+    const x = a * Math.cos(t);
+    const y = b * Math.sin(t);
+    if (i) length += Math.hypot(x - points[i - 1].x, y - points[i - 1].y);
+    points.push({ x, y, length });
+  }
+  return points;
+}
+
+/* Teeth of one arch in screen order: patient's right first */
+function archOrder(arch) {
+  const order = t => (t.side === "right" ? -t.place : t.place);
+  return teeth.filter(t => t.dentition === dentition && t.arch === arch)
+    .sort((x, y) => order(x) - order(y));
+}
+
+function drawArch(arch) {
+  const { a, b, depth, [arch]: size } = sizes[dentition];
+  const points = archPoints(a, b);
+  const row = archOrder(arch);
+  const total = row.reduce((sum, t) => sum + size[t.place - 1][0], 0);
+  const scale = points[720].length / total;
+  const up = arch === "Upper" ? -1 : 1;
+  const baseline = arch === "Upper" ? 222 : 256;
+  let travelled = 0;
+
+  return row.map(t => {
+    const [width, thick] = size[t.place - 1];
+    const middle = (travelled + width / 2) * scale;
+    travelled += width;
+    const p = points.find(q => q.length >= middle);
+    const steep = Math.hypot(p.x / (a * a), p.y / (b * b));
+    const nx = p.x / (a * a) / steep;
+    const ny = up * p.y / (b * b) / steep;
+    const x = 195 + p.x;
+    const y = baseline + up * p.y;
+    const w = width * scale / 2 - 1.2;
+    const h = thick * depth / 2;
+    const turn = round(Math.atan2(nx, -ny) * 180 / Math.PI);
+    const inward = h + 11;
+    const d = crownPath(t.type, w, h);
+    return `<g class="tooth ${t.type}" role="radio" tabindex="-1" aria-checked="false" data-fdi="${t.fdi}"
+      aria-label="${t.fullName}, FDI ${t.fdi}, Universal ${t.universal}">
+      <title>${t.fullName}</title>
+      <g transform="translate(${round(x)} ${round(y)}) rotate(${turn})">
+        <rect class="hit" x="${round(-w - 1)}" y="${round(-h - 3)}" width="${round(2 * w + 2)}" height="${round(2 * h + 22)}"/>
+        <path class="crown" d="${d}"/><path class="inner" d="${d}" transform="scale(.74)"/>
+      </g>
+      <text class="fdi" x="${round(x)}" y="${round(y)}">${t.fdi}</text>
+      <text class="universal" x="${round(x - nx * inward)}" y="${round(y - ny * inward)}">${t.universal}</text>
+    </g>`;
+  }).join("");
+}
+
+function drawChart() {
+  const edge = 195 - sizes[dentition].a;
+  chart.setAttribute("aria-label", (dentition === "permanent" ? "Permanent" : "Primary") +
+    " teeth. The patient's right is on the left of the chart.");
+  chart.innerHTML = drawArch("Upper") + '<g id="centre" aria-hidden="true"></g>' + drawArch("Lower") +
+    `<g aria-hidden="true"><text class="side" x="${edge + 6}" y="239">Right</text>
+    <text class="side" x="${390 - edge - 6}" y="239">Left</text></g>`;
+  document.getElementById("premolar-key").hidden = dentition === "primary";
+}
+
+/* ---------- Showing the current tooth ---------- */
+
+function render() {
+  chart.querySelectorAll(".tooth").forEach((el, i) => {
+    const on = !!selected && el.dataset.fdi === selected.fdi;
+    el.setAttribute("aria-checked", on);
+    el.setAttribute("tabindex", on || (!selected && i === 0) ? "0" : "-1");
+  });
+
+  const centre = document.getElementById("centre");
+  if (!selected) {
+    centre.innerHTML = `<text class="centre-label" x="195" y="230">Select a tooth</text>
+      <text class="centre-label" x="195" y="250">or type its number</text>`;
+    result.innerHTML = "<p>The tooth's name and position will appear here.</p>";
     return;
   }
 
-  let answer;
+  const t = selected;
+  centre.innerHTML = `
+    <text class="centre-name" x="195" y="190">${t.arch} ${t.side}</text>
+    <text class="centre-name" x="195" y="210">${t.name.toLowerCase()}</text>
+    <text class="centre-label" x="153" y="243">FDI</text>
+    <text class="centre-label" x="237" y="243">Universal</text>
+    <text class="centre-number" x="153" y="270">${t.fdi}</text>
+    <text class="centre-number" x="237" y="270">${t.universal}</text>`;
+  result.innerHTML = `<h3>${t.fullName}</h3>
+    <dl>
+      <dt>FDI</dt><dd>${t.fdi}</dd>
+      <dt>Universal</dt><dd>${t.universal}</dd>
+      <dt>Dentition</dt><dd>${t.dentition === "permanent" ? "Permanent" : "Primary (baby)"}</dd>
+      <dt>Arch</dt><dd>${t.arch} (${t.arch === "Upper" ? "maxillary" : "mandibular"})</dd>
+      <dt>Side</dt><dd>Patient's ${t.side}</dd>
+      <dt>Quadrant</dt><dd>${t.arch} ${t.side} (FDI quadrant ${t.quadrant})</dd>
+      <dt>Position</dt><dd>${ordinals[t.place - 1]} from the midline</dd>
+    </dl>`;
+}
 
-  if (direction === "fdi-universal") {
-    answer = map[input];
-  } else {
-    const entry = Object.entries(map).find(([fdi, universal]) => universal === input);
-    answer = entry ? entry[0] : undefined;
-  }
+function setDentition(value) {
+  if (value === dentition) return;
+  dentition = value;
+  document.querySelector(`input[name="dentition"][value="${value}"]`).checked = true;
+  drawChart();
+}
 
-  if (answer) {
-    result.textContent = direction === "fdi-universal"
-      ? "Universal number: " + answer
-      : "FDI number: " + answer;
+function setPlaceholders() {
+  fdiBox.placeholder = dentition === "permanent" ? "e.g. 16" : "e.g. 55";
+  universalBox.placeholder = dentition === "permanent" ? "e.g. 3" : "e.g. A";
+}
+
+function showMessage(text, errorBox) {
+  message.textContent = text;
+  message.classList.toggle("error", !!errorBox);
+  [fdiBox, universalBox].forEach(box => box.setAttribute("aria-invalid", box === errorBox));
+}
+
+/* The one place a tooth is chosen, so boxes, chart and details always agree.
+   "from" is the box being typed in, which is left as the user typed it. */
+function selectTooth(tooth, from) {
+  selected = tooth || null;
+  if (tooth) setDentition(tooth.dentition);
+  if (from !== fdiBox) fdiBox.value = tooth ? tooth.fdi : "";
+  if (from !== universalBox) universalBox.value = tooth ? tooth.universal : "";
+  showMessage("");
+  setPlaceholders();
+  render();
+}
+
+/* ---------- Live two-way conversion ---------- */
+
+function convertTooth(box) {
+  const isFDI = box === fdiBox;
+  let value = box.value.toUpperCase().replace(/[\s#.\-]/g, "");
+  if (!isFDI) value = value.replace(/^0+(?=\d)/, "");
+
+  const tooth = teeth.find(t => (isFDI ? t.fdi : t.universal) === value);
+  selectTooth(tooth, box); /* also clears the previous answer when there is no match */
+  if (tooth || !value) return;
+
+  if (isFDI && /^[1-8]$/.test(value)) {
+    showMessage("FDI numbers have two digits. Keep typing.");
+  } else if (isFDI) {
+    showMessage(/^[A-T]$/.test(value)
+      ? value + " is a Universal letter. Type it in the Universal box."
+      : value + " is not an FDI tooth number. Use 11–18, 21–28, 31–38 or 41–48 for permanent teeth, or 51–55, 61–65, 71–75 or 81–85 for primary teeth.", box);
   } else {
-    result.textContent = "Invalid tooth number for the selected dentition and conversion direction.";
+    showMessage(teeth.some(t => t.fdi === value)
+      ? value + " is an FDI number. Type it in the FDI box."
+      : value + " is not a Universal tooth number. Use 1–32 for permanent teeth or A–T for primary teeth.", box);
   }
 }
+
+fdiBox.addEventListener("input", () => convertTooth(fdiBox));
+universalBox.addEventListener("input", () => convertTooth(universalBox));
+
+document.querySelectorAll('input[name="dentition"]').forEach(radio =>
+  radio.addEventListener("change", () => {
+    setDentition(radio.value);
+    selectTooth(null);
+  }));
+
+document.getElementById("clear").addEventListener("click", () => {
+  selectTooth(null);
+  fdiBox.focus();
+});
+
+const toothFrom = el => teeth.find(t => t.fdi === el.dataset.fdi);
+
+chart.addEventListener("click", event => {
+  const el = event.target.closest(".tooth");
+  if (el) selectTooth(toothFrom(el));
+});
+
+/* Arrow keys move around the chart; Enter or Space selects */
+chart.addEventListener("keydown", event => {
+  const el = event.target.closest(".tooth");
+  if (!el) return;
+  const tooth = toothFrom(el);
+  const row = archOrder(tooth.arch);
+  const index = row.indexOf(tooth);
+  let next;
+  if (event.key === "ArrowRight") next = row[(index + 1) % row.length];
+  else if (event.key === "ArrowLeft") next = row[(index + row.length - 1) % row.length];
+  else if (event.key === "ArrowUp") next = archOrder("Upper")[index];
+  else if (event.key === "ArrowDown") next = archOrder("Lower")[index];
+  else if (event.key === "Enter" || event.key === " ") next = tooth;
+  else return;
+  event.preventDefault();
+  selectTooth(next);
+  chart.querySelector(`[data-fdi="${next.fdi}"]`).focus();
+});
+
+drawChart();
+selectTooth(null);
 </script>
 
 </body>
 </html>
+
