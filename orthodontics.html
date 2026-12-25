@@ -3,205 +3,745 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Free educational orthodontic calculators: overjet, overbite, Bolton analysis and arch length discrepancy, with diagrams, worked examples and references.">
 <title>Orthodontics | Dentistry Hub</title>
+<meta name="theme-color" content="#0B2545">
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 104 100'%3E%3Cpath d='M50 18 C42 10 22 10 18 26 C14 42 22 52 26 62 C29 72 30 88 37 90 C44 92 44 74 50 70 C56 74 56 92 63 90 C70 88 71 72 74 62 C78 52 86 42 82 26 C78 10 58 10 50 18 Z' fill='%231E4F8A'/%3E%3Cpath d='M8 66 A46 17 -22 0 0 94 30' fill='none' stroke='%2314B8A6' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f2f8f8;color:#263c48}
-header{background:#12334a;color:white;text-align:center;padding:25px 15px}
-main{max-width:850px;margin:30px auto;padding:16px}
-.card{background:white;padding:24px;margin-bottom:22px;border-radius:15px;box-shadow:0 4px 18px #12334a12}
-h2{color:#12334a;margin-top:0}
-h3{color:#159d91}
-label{display:block;font-weight:bold;margin:15px 0 7px}
-input{width:100%;padding:13px;border:1px solid #cbd9df;border-radius:8px;font-size:16px}
-button{width:100%;padding:14px;margin-top:18px;border:0;border-radius:8px;background:#159d91;color:white;font-size:16px;font-weight:bold;cursor:pointer}
-button:hover{background:#107d74}
-.result{display:none;margin-top:18px;padding:18px;background:#e6f7f4;border-radius:10px;line-height:1.7}
-.result strong{color:#087d70;font-size:23px}
-.error{color:#b42318;margin-top:12px}
-.note{font-size:13px;color:#647783;line-height:1.6}
-a{display:block;text-align:center;color:#159d91;font-weight:bold;text-decoration:none;margin:25px}
-.section-title{border-bottom:2px solid #e6f0f0;padding-bottom:10px}
+:root{
+  --navy:#0B2545; --navy-2:#102F57; --blue:#1E4F8A; --bright:#1F6FEB;
+  --teal:#14B8A6; --teal-dark:#0E8F82; --teal-soft:#E6F7F5; --blue-soft:#EAF2FD;
+  --ink:#0F1E33; --slate:#5B6B7F; --line:#E3EAF2; --bg:#F6F9FC; --white:#fff;
+  --danger:#B42318; --danger-soft:#FEF3F2; --amber:#B54708; --amber-soft:#FFFAEB;
+  --radius:16px;
+  --shadow-sm:0 1px 2px rgba(11,37,69,.06),0 2px 8px rgba(11,37,69,.04);
+  --shadow-md:0 12px 32px rgba(11,37,69,.10);
+  --font:"Inter","Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+svg{display:block}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.skip-link{position:absolute;left:-999px;top:12px;background:#fff;color:var(--navy);padding:10px 16px;border-radius:8px;z-index:100;font-weight:600}
+.skip-link:focus{left:12px}
+
+/* ===== Header ===== */
+.site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);backdrop-filter:saturate(180%) blur(12px);-webkit-backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line)}
+.nav-bar{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand-mark{width:42px;height:40px;flex-shrink:0}
+.brand-text{display:flex;flex-direction:column;line-height:1.1}
+.brand-name{font-size:20px;font-weight:800;letter-spacing:-.02em;color:var(--navy)}
+.brand-name span{color:var(--teal)}
+.brand-tag{font-size:9.5px;font-weight:600;letter-spacing:.22em;color:var(--slate);margin-top:3px}
+.nav-links{display:flex;align-items:center;gap:4px;list-style:none}
+.nav-links a{text-decoration:none;font-size:14.5px;font-weight:500;color:var(--slate);padding:8px 12px;border-radius:8px;transition:color .2s,background .2s}
+.nav-links a:hover{color:var(--navy);background:var(--bg)}
+.nav-toggle{display:none;background:none;border:1px solid var(--line);width:44px;height:44px;border-radius:10px;cursor:pointer;align-items:center;justify-content:center}
+.nav-toggle span,.nav-toggle span::before,.nav-toggle span::after{display:block;width:18px;height:2px;background:var(--navy);border-radius:2px;position:relative;transition:transform .25s,background .25s}
+.nav-toggle span::before,.nav-toggle span::after{content:"";position:absolute;left:0}
+.nav-toggle span::before{top:-6px}.nav-toggle span::after{top:6px}
+.nav-open .nav-toggle span{background:transparent}
+.nav-open .nav-toggle span::before{transform:translateY(6px) rotate(45deg)}
+.nav-open .nav-toggle span::after{transform:translateY(-6px) rotate(-45deg)}
+
+/* ===== Page hero ===== */
+.page-hero{color:#fff;background:radial-gradient(700px 360px at 90% -20%,rgba(20,184,166,.28),transparent 60%),radial-gradient(600px 400px at -10% 120%,rgba(31,111,235,.35),transparent 60%),linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 60%,#13407A 100%)}
+.page-hero .wrap{padding-top:56px;padding-bottom:60px}
+.crumbs{font-size:13.5px;color:#A9BBD3;margin-bottom:14px}
+.crumbs a{color:#A9BBD3;text-decoration:none}.crumbs a:hover{color:#5EEAD4}
+.page-hero h1{font-size:clamp(30px,4.4vw,46px);line-height:1.1;letter-spacing:-.03em;font-weight:800}
+.page-hero p{color:#C9D6E8;font-size:17px;max-width:680px;margin-top:14px}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.hero-tags span{font-size:12.5px;font-weight:600;color:#5EEAD4;background:rgba(94,234,212,.1);border:1px solid rgba(94,234,212,.25);padding:5px 12px;border-radius:999px}
+
+/* ===== Layout & cards ===== */
+main{padding:40px 0 64px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:32px;margin-bottom:24px;box-shadow:var(--shadow-sm)}
+.card-head{display:flex;gap:16px;align-items:flex-start;margin-bottom:20px}
+.step{flex-shrink:0;width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:var(--blue-soft);color:var(--blue);font-weight:800;font-size:15px}
+.step.teal{background:var(--teal-soft);color:var(--teal-dark)}
+h2{color:var(--navy);font-size:22px;letter-spacing:-.015em;line-height:1.25}
+.card-head p,.card>p{color:var(--slate);font-size:15.5px;margin-top:4px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-dark)}
+
+main.wrap{padding-top:40px;padding-bottom:64px}
+
+/* ===== Form controls ===== */
+.tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:32px;align-items:start}
+.field{margin-bottom:16px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:block;font-weight:600;font-size:14.5px;color:var(--navy)}
+.hint{display:block;font-weight:400;font-size:13px;color:var(--slate);margin-top:2px}
+input[type=text]{width:100%;padding:13px 14px;margin-top:8px;border:1px solid #94A3B8;border-radius:10px;font-size:16px;font-family:inherit;color:var(--ink);background:#fff}
+input[type=text]:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 4px rgba(20,184,166,.15)}
+input[aria-invalid=true]{border-color:var(--danger)}
+h3{font-size:16px;color:var(--navy);margin:6px 0 10px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+button{font-family:inherit;cursor:pointer}
+.btn{background:var(--navy);color:#fff;border:0;padding:13px 22px;border-radius:10px;font-size:15.5px;font-weight:600;transition:background .2s}
+.btn:hover{background:var(--blue)}
+.secondary{background:#fff;color:var(--slate);border:1px solid var(--line)}
+.secondary:hover{background:var(--bg);color:var(--navy)}
+.seg{display:flex;flex-wrap:wrap;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px;margin-bottom:18px;width:fit-content;max-width:100%}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{font-size:14px;padding:9px 14px;border-radius:9px;color:var(--slate);cursor:pointer;transition:background .2s,color .2s}
+.seg input:checked+label{background:#fff;color:var(--navy);box-shadow:var(--shadow-sm)}
+.seg input:focus-visible+label{outline:3px solid var(--teal);outline-offset:2px}
+[hidden]{display:none!important}
+
+.error{color:var(--danger);background:var(--danger-soft);border:1px solid #FECDCA;border-radius:10px;padding:12px 14px;margin-top:16px;font-weight:600;font-size:14.5px}
+.error:empty{display:none}
+
+/* ===== Results ===== */
+.result{display:none;background:linear-gradient(135deg,var(--teal-soft),var(--blue-soft));padding:22px 24px;margin-top:22px;border-radius:14px;border:1px solid #CDEFEA;font-size:15px}
+.result .big{display:block;font-size:28px;font-weight:800;color:var(--navy);letter-spacing:-.02em;line-height:1.25}
+.result .cap{font-size:13px;font-weight:600;color:var(--slate)}
+.result p+p,.result .cap+p{margin-top:8px}
+.result .warn{color:#7A2E0E;font-weight:600}
+.bolton-out{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px}
+.ratio{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px}
+.ratio h3{margin-bottom:4px}
+.verdict{font-weight:700;color:var(--navy);margin-top:10px}
+.checks{list-style:none;margin-top:10px;display:grid;gap:8px;font-size:14px}
+.checks li{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--bg)}
+.checks li.hit{background:var(--amber-soft);border-color:#FEDF89;color:#7A2E0E}
+.checks b{display:block}
+.scale{margin-top:14px;max-width:360px}
+.scale svg{width:100%;height:auto}
+
+/* ===== Tooth-by-tooth entry ===== */
+.arch{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px;background:var(--bg)}
+.arch legend{font-weight:700;color:var(--navy);font-size:15px;padding:0 6px}
+.teeth{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px}
+.teeth label{text-align:center;font-size:14px}
+.teeth label small{display:block;font-weight:500;font-size:11.5px;color:var(--slate)}
+.teeth input[type=text]{padding:10px 2px;margin-top:4px;text-align:center}
+.teeth .front{color:var(--teal-dark)}
+.sums{font-size:14px;color:var(--slate);margin-top:10px}
+.sums b{color:var(--navy)}
+
+/* ===== Diagrams and learning notes ===== */
+.fig{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px}
+.fig svg{width:100%;height:auto;font-family:var(--font)}
+.fig figcaption{font-size:13px;color:var(--slate);margin-top:8px}
+.d-tooth,.d-root{vector-effect:non-scaling-stroke}
+.d-tooth{fill:#fff;stroke:#1E4F8A;stroke-width:2;stroke-linejoin:round}
+.d-root{fill:#EAF2FD;stroke:#1E4F8A;stroke-width:2;stroke-linejoin:round}
+.d-guide{stroke:#5B6B7F;stroke-width:1.3;stroke-dasharray:4 4;fill:none}
+.d-arrow{stroke:#0B7A6F;stroke-width:2.4;fill:none}
+.d-name{font-size:12.5px;fill:#5B6B7F}
+.d-main{font-size:14px;font-weight:700;fill:#0B7A6F}
+details{border:1px solid var(--line);border-radius:12px;margin-top:20px;background:#fff}
+summary{cursor:pointer;padding:16px 18px;font-weight:700;color:var(--navy);list-style:none;display:flex;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:20px;color:var(--teal-dark);font-weight:600}
+details[open] summary::after{content:"−"}
+.learn{padding:0 18px 18px;display:grid;grid-template-columns:1fr 1fr;gap:20px 28px;font-size:15px}
+.learn h3{margin:0 0 6px}
+.learn ol,.learn ul{padding-left:20px;display:grid;gap:5px}
+.learn p+p,.learn table+p{margin-top:12px}
+.learn table{margin-top:8px}
+.learn .wide{grid-column:1/-1}
+.link-btn{background:none;border:0;color:var(--blue);font-weight:600;font-size:15px;text-decoration:underline;padding:8px 0;min-height:40px;text-align:left}
+sup a{text-decoration:none;font-weight:700;padding:0 1px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{padding:8px 10px 8px 0;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--navy);font-size:13.5px}
+
+.card>.note{background:var(--blue-soft);border-left:3px solid var(--blue);padding:15px 18px;border-radius:0 10px 10px 0;line-height:1.6;color:var(--ink);margin-top:14px;font-size:15px}
+.refs{list-style:none;display:grid;gap:12px;counter-reset:r}
+.refs li{counter-increment:r;display:grid;grid-template-columns:28px minmax(0,1fr);font-size:14.5px;color:var(--ink);scroll-margin-top:90px}
+.refs li::before{content:counter(r) ".";font-weight:700;color:var(--teal-dark)}
+.back{display:block;text-align:center;font-weight:700;text-decoration:none;color:#0B7A6F;margin:28px 0 0}
+.nav-links a[aria-current]{color:var(--navy);background:var(--bg);font-weight:600}
+
+/* ===== Footer ===== */
+footer{background:var(--navy);color:#A9BBD3;text-align:center;padding:30px 20px;font-size:14px}
+footer p+p{font-size:12.5px;color:#8FA3BF;margin-top:6px}
+
+/* ===== Responsive ===== */
+@media (max-width:860px){
+  .nav-bar{gap:0}
+  .nav-toggle{display:inline-flex;margin-left:auto}
+  .nav-links{position:absolute;top:72px;left:0;right:0;flex-direction:column;align-items:stretch;gap:2px;background:#fff;border-bottom:1px solid var(--line);padding:12px 24px 20px;box-shadow:var(--shadow-md);display:none}
+  .nav-open .nav-links{display:flex}
+  .nav-links a{display:block;padding:12px 10px;font-size:16px}
+  .tool{grid-template-columns:minmax(0,1fr);gap:22px}
+  .fig{max-width:420px;width:100%;margin:0 auto}
+  .teeth{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .learn{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  .card{padding:22px 18px}
+  .actions .btn{flex:1 1 100%}
+  .brand-tag{display:none}
+  .arch{padding:10px 8px}
+  .teeth{gap:5px}
+  .result{padding:18px 16px}
+}
+@media (max-width:400px){.pair{grid-template-columns:1fr;gap:0}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media print{.site-header,.actions,.nav-toggle,footer{display:none}.card{box-shadow:none;break-inside:avoid}}
 </style>
 </head>
+
 <body>
 
-<header>
-<h1>🦷 Dentistry Hub</h1>
-<p>Orthodontic Measurements & Calculators</p>
+<!-- Dentistry Hub logo mark + small icons -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="dhNavy" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1E4F8A"/><stop offset="1" stop-color="#0B2545"/></linearGradient>
+    <clipPath id="dhTooth"><path d="M50 18 C42 10 22 10 18 26 C14 42 22 52 26 62 C29 72 30 88 37 90 C44 92 44 74 50 70 C56 74 56 92 63 90 C70 88 71 72 74 62 C78 52 86 42 82 26 C78 10 58 10 50 18 Z"/></clipPath>
+  </defs>
+  <symbol id="dh-mark" viewBox="0 0 104 100">
+    <path d="M50 18 C42 10 22 10 18 26 C14 42 22 52 26 62 C29 72 30 88 37 90 C44 92 44 74 50 70 C56 74 56 92 63 90 C70 88 71 72 74 62 C78 52 86 42 82 26 C78 10 58 10 50 18 Z" fill="url(#dhNavy)"/>
+    <g clip-path="url(#dhTooth)" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6">
+      <ellipse cx="50" cy="46" rx="13" ry="34"/><line x1="50" y1="8" x2="50" y2="96"/>
+      <path d="M12 34 Q50 26 88 34"/><path d="M12 52 Q50 60 88 52"/>
+    </g>
+    <path d="M8 66 A46 17 -22 0 0 94 30" fill="none" stroke="#14B8A6" stroke-width="4.5" stroke-linecap="round"/>
+    <circle cx="94" cy="30" r="4" fill="#14B8A6"/>
+  </symbol>
+</svg>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap nav-bar">
+    <a href="index.html" class="brand" aria-label="Dentistry Hub home">
+      <svg class="brand-mark" aria-hidden="true"><use href="#dh-mark"/></svg>
+      <span class="brand-text">
+        <span class="brand-name">Dentistry <span>Hub</span></span>
+        <span class="brand-tag">GLOBAL DENTAL EDUCATION</span>
+      </span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span></button>
+    <nav aria-label="Main navigation">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="tooth-numbering.html">Tooth Numbering</a></li>
+        <li><a href="orthodontics.html" aria-current="page">Orthodontics</a></li>
+        <li><a href="tooth-eruption.html">Tooth Eruption</a></li>
+        <li><a href="dental-student-corner.html">Student Corner</a></li>
+      </ul>
+    </nav>
+  </div>
 </header>
 
-<main>
+<section class="page-hero">
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">Home</a> / Dental Tools / Orthodontics</div>
+    <h1>Orthodontic Measurements &amp; Calculators</h1>
+    <p>Four educational calculators for overjet, overbite, tooth-size ratios and arch space, with diagrams, worked examples and the published sources behind each explanation.</p>
+    <div class="hero-tags"><span>Overjet</span><span>Overbite</span><span>Bolton analysis</span><span>Arch length discrepancy</span></div>
+  </div>
+</section>
 
-<div class="card">
-<h2 class="section-title">1. Overjet Calculator</h2>
-<p>Record the horizontal distance between upper and lower incisors.</p>
-<label for="overjet">Overjet (mm)</label>
-<input id="overjet" type="number" min="0" step="0.1" placeholder="Enter measurement">
-<button onclick="calculateOverjet()">Calculate Overjet</button>
-<div id="ojError" class="error"></div>
-<div id="ojResult" class="result" aria-live="polite"></div>
-</div>
+<main class="wrap" id="main">
 
-<div class="card">
-<h2 class="section-title">2. Overbite Calculator</h2>
-<p>Calculate vertical overlap and percentage overbite.</p>
-<label for="overlap">Vertical overlap (mm)</label>
-<input id="overlap" type="number" min="0" step="0.1" placeholder="Enter overlap">
-<label for="crown">Lower incisor clinical crown height (mm)</label>
-<input id="crown" type="number" min="0.1" step="0.1" placeholder="Enter crown height">
-<button onclick="calculateOverbite()">Calculate Overbite</button>
-<div id="obError" class="error"></div>
-<div id="obResult" class="result" aria-live="polite"></div>
-</div>
+<!-- ===== 1. Overjet ===== -->
+<section class="card" aria-labelledby="ojTitle">
+  <div class="card-head"><div class="step">1</div><div>
+    <h2 id="ojTitle">Overjet Calculator</h2>
+    <p>Record the horizontal distance between upper and lower incisors.</p>
+  </div></div>
+  <div class="tool">
+    <form id="ojForm" novalidate>
+      <div class="seg" role="radiogroup" aria-label="Which incisors are in front">
+        <input type="radio" name="ojDir" id="ojPos" value="pos" checked><label for="ojPos">Upper in front</label>
+        <input type="radio" name="ojDir" id="ojNeg" value="neg"><label for="ojNeg">Reverse overjet</label>
+      </div>
+      <div class="field"><label for="overjet">Overjet (mm)</label>
+        <input id="overjet" type="text" inputmode="decimal" autocomplete="off" placeholder="Enter measurement"></div>
+      <div class="actions"><button class="btn" type="submit">Calculate Overjet</button><button class="btn secondary" type="reset">Clear</button></div>
+      <p id="ojError" class="error" role="alert"></p>
+      <div id="ojResult" class="result" aria-live="polite"></div>
+    </form>
+    <figure class="fig"><svg id="ojFig" viewBox="24 30 284 194" role="img" aria-label="Side view of upper and lower incisors showing overjet as a horizontal distance"></svg><figcaption id="ojCap"></figcaption></figure>
+  </div>
+  <details><summary>Learn: how to measure and what it means</summary><div class="learn">
+    <div><h3>How to measure</h3><ol>
+      <li>Ask the patient to bite together on the back teeth.</li>
+      <li>Hold the ruler horizontally at the most prominent upper central incisor.</li>
+      <li>Measure from its biting edge to the front surface of the opposing lower incisor.<sup><a href="#r1">1</a></sup></li>
+      <li>If the lower incisors sit in front, choose “Reverse overjet”.</li></ol></div>
+    <div><h3>Worked example</h3><p>The upper incisor edge is 7 mm in front of the lower incisor. The overjet is <strong>7.0 mm</strong>, which falls in the “more than 6 mm, up to 9 mm” band.</p>
+      <button type="button" class="link-btn" data-example="overjet">Try this example</button></div>
+    <div class="wide"><h3>Reading the number</h3>
+      <p>One textbook gives an average overjet of about 2.2 mm in men and 2.5 mm in women with normal occlusion.<sup><a href="#r1">1</a></sup> The Index of Orthodontic Treatment Need (IOTN), developed in the UK, uses these overjet bands:<sup><a href="#r2">2</a>,<a href="#r3">3</a></sup></p>
+      <table><thead><tr><th>Measurement</th><th>IOTN grade for this feature</th></tr></thead><tbody>
+        <tr><td>Overjet over 3.5 mm, up to 6 mm</td><td>2 if the lips close easily, 3 if they do not</td></tr>
+        <tr><td>Overjet over 6 mm, up to 9 mm</td><td>4</td></tr>
+        <tr><td>Overjet over 9 mm</td><td>5</td></tr>
+        <tr><td>Reverse, up to 1 mm</td><td>2</td></tr>
+        <tr><td>Reverse, over 1 mm, up to 3.5 mm</td><td>3, or 4 with chewing or speech difficulties</td></tr>
+        <tr><td>Reverse, over 3.5 mm</td><td>4, or 5 with chewing or speech difficulties</td></tr></tbody></table>
+      <p>The full IOTN grade comes from the most severe feature in the whole mouth, so overjet alone does not give a patient’s grade.</p></div>
+  </div></details>
+</section>
 
-<div class="card">
-<h2 class="section-title">3. Bolton Analysis</h2>
-<p>Enter combined mesiodistal tooth widths in millimetres.</p>
-<h3>Anterior analysis (6 teeth)</h3>
-<label for="max6">Maxillary anterior sum (mm)</label>
-<input id="max6" type="number" min="0.1" step="0.01" placeholder="Upper 6 teeth">
-<label for="mand6">Mandibular anterior sum (mm)</label>
-<input id="mand6" type="number" min="0" step="0.01" placeholder="Lower 6 teeth">
+<!-- ===== 2. Overbite ===== -->
+<section class="card" aria-labelledby="obTitle">
+  <div class="card-head"><div class="step">2</div><div>
+    <h2 id="obTitle">Overbite Calculator</h2>
+    <p>Calculate vertical overlap and percentage overbite.</p>
+  </div></div>
+  <div class="tool">
+    <form id="obForm" novalidate>
+      <div class="seg" role="radiogroup" aria-label="Overlap or open bite">
+        <input type="radio" name="obDir" id="obPos" value="pos" checked><label for="obPos">Teeth overlap</label>
+        <input type="radio" name="obDir" id="obNeg" value="neg"><label for="obNeg">Open bite (gap)</label>
+      </div>
+      <div class="field"><label for="overlap" id="overlapLabel">Vertical overlap (mm)</label>
+        <input id="overlap" type="text" inputmode="decimal" autocomplete="off" placeholder="Enter overlap"></div>
+      <div class="field" id="crownField"><label for="crown">Lower incisor clinical crown height (mm)</label>
+        <input id="crown" type="text" inputmode="decimal" autocomplete="off" placeholder="Enter crown height"></div>
+      <div class="actions"><button class="btn" type="submit">Calculate Overbite</button><button class="btn secondary" type="reset">Clear</button></div>
+      <p id="obError" class="error" role="alert"></p>
+      <div id="obResult" class="result" aria-live="polite"></div>
+    </form>
+    <figure class="fig"><svg id="obFig" viewBox="24 30 284 194" role="img" aria-label="Side view of upper and lower incisors showing overbite as a vertical distance"></svg><figcaption id="obCap"></figcaption></figure>
+  </div>
+  <details><summary>Learn: how to measure and what it means</summary><div class="learn">
+    <div><h3>How to measure</h3><ol>
+      <li>With the back teeth together, mark the level of the upper incisor edge on the lower incisor.</li>
+      <li>Ask the patient to open. Measure from the mark to the lower incisor edge.</li>
+      <li>Measure the visible height of the same lower incisor crown.</li></ol></div>
+    <div><h3>Worked example</h3><p>Overlap 3 mm, lower crown height 9 mm.<br>3 ÷ 9 × 100 = <strong>33.3%</strong></p>
+      <button type="button" class="link-btn" data-example="overbite">Try this example</button></div>
+    <div class="wide"><h3>Reading the number</h3>
+      <p>On average, about one third (30%) of the lower incisor crown is covered.<sup><a href="#r4">4</a></sup> Published “normal” ranges differ. One paper gives 2 to 4 mm or 5 to 25%, accepts up to 40% when there are no jaw-joint problems, and calls more than 40% a deep bite.<sup><a href="#r5">5</a></sup></p>
+      <p>Whether the lower teeth touch or injure the gum matters as well as the number. In IOTN, a deep overbite that injures the gum or palate is grade 4. Open bites over 2 mm, up to 4 mm, are grade 3, and over 4 mm grade 4.<sup><a href="#r2">2</a>,<a href="#r3">3</a></sup></p></div>
+  </div></details>
+</section>
 
-<h3>Overall analysis (12 teeth)</h3>
-<label for="max12">Maxillary overall sum (mm)</label>
-<input id="max12" type="number" min="0.1" step="0.01" placeholder="Upper 12 teeth">
-<label for="mand12">Mandibular overall sum (mm)</label>
-<input id="mand12" type="number" min="0" step="0.01" placeholder="Lower 12 teeth">
+<!-- ===== 3. Bolton ===== -->
+<section class="card" aria-labelledby="boTitle">
+  <div class="card-head"><div class="step teal">3</div><div>
+    <h2 id="boTitle">Bolton Analysis</h2>
+    <p>Compare the combined mesiodistal widths of the lower and upper teeth. Fill in the front 6 teeth, all 12, or both.</p>
+  </div></div>
+  <form id="boForm" novalidate>
+    <div class="seg" role="radiogroup" aria-label="How to enter tooth widths">
+      <input type="radio" name="boMode" id="boTotals" value="totals" checked><label for="boTotals">I have the totals</label>
+      <input type="radio" name="boMode" id="boTeeth" value="teeth"><label for="boTeeth">Tooth by tooth</label>
+    </div>
+    <div id="teethPane" hidden>
+      <p class="hint" style="margin-bottom:12px">Width of each tooth in mm. Large numbers are FDI and small numbers are Universal. The front six teeth are in teal. Totals are added for you.</p>
+      <fieldset class="arch"><legend>Upper teeth</legend><div class="teeth" id="upperTeeth"></div><p class="sums" id="upperSums"></p></fieldset>
+      <fieldset class="arch"><legend>Lower teeth</legend><div class="teeth" id="lowerTeeth"></div><p class="sums" id="lowerSums"></p></fieldset>
+    </div>
+    <div class="tool">
+      <div>
+        <div id="totalsPane">
+          <h3>Anterior analysis (6 teeth)</h3>
+          <div class="pair">
+            <div class="field"><label for="max6">Maxillary anterior sum (mm)</label><input id="max6" type="text" inputmode="decimal" autocomplete="off" placeholder="Upper 6 teeth"></div>
+            <div class="field"><label for="mand6">Mandibular anterior sum (mm)</label><input id="mand6" type="text" inputmode="decimal" autocomplete="off" placeholder="Lower 6 teeth"></div>
+          </div>
+          <h3>Overall analysis (12 teeth)</h3>
+          <div class="pair">
+            <div class="field"><label for="max12">Maxillary overall sum (mm)</label><input id="max12" type="text" inputmode="decimal" autocomplete="off" placeholder="Upper 12 teeth"></div>
+            <div class="field"><label for="mand12">Mandibular overall sum (mm)</label><input id="mand12" type="text" inputmode="decimal" autocomplete="off" placeholder="Lower 12 teeth"></div>
+          </div>
+        </div>
+        <div class="actions"><button class="btn" type="submit">Calculate Bolton Analysis</button><button class="btn secondary" type="reset">Clear</button></div>
+        <p id="boltonError" class="error" role="alert"></p>
+      </div>
+      <figure class="fig" id="boFigure"><svg id="boFig" viewBox="0 0 320 152" role="img" aria-label="Upper and lower dental arches seen from the biting surface, with the front six teeth highlighted"></svg><figcaption>Teal: the 6 front teeth (canine to canine). Teal and blue together: all 12 teeth (first molar to first molar).</figcaption></figure>
+    </div>
+    <div id="boltonResult" class="result" aria-live="polite"></div>
+  </form>
+  <details><summary>Learn: how to measure and what it means</summary><div class="learn">
+    <div><h3>How to measure</h3><ol>
+      <li>Use calipers on study casts or a digital scan.</li>
+      <li>Measure each tooth at its widest point, between the contact points with its neighbours.</li>
+      <li>Add canine to canine for the 6-tooth total, and first molar to first molar for the 12-tooth total.</li></ol>
+      <p style="margin-top:8px"><strong>Formula:</strong> lower total ÷ upper total × 100</p></div>
+    <div><h3>Worked example</h3><p>Upper six = 48 mm, lower six = 39 mm.<br>39 ÷ 48 × 100 = <strong>81.25%</strong></p>
+      <p>Bolton’s average is 77.2%, and 77.2% of 48 is 37.06 mm. The lower teeth are 39 − 37.06 = <strong>1.94 mm</strong> wider than expected.</p>
+      <button type="button" class="link-btn" data-example="bolton">Try this example</button></div>
+    <div class="wide"><h3>When does a difference matter?</h3>
+      <p>Published sources do not agree on one cut-off, so this tool shows two checks side by side.</p>
+      <table><thead><tr><th>Source</th><th>What it uses</th></tr></thead><tbody>
+        <tr><td>Proffit, as quoted by Othman &amp; Harradine<sup><a href="#r8">8</a></sup></td><td>Under 1.5 mm is rarely significant</td></tr>
+        <tr><td>Othman &amp; Harradine, 2007<sup><a href="#r8">8</a></sup></td><td>2 mm of correction. Standard deviation (SD) may be a poor guide</td></tr>
+        <tr><td>Endo and colleagues, 2009<sup><a href="#r9">9</a></sup></td><td>Outside 2 SD, together with more than 2 mm of correction</td></tr>
+        <tr><td>Sharma and colleagues, 2011<sup><a href="#r10">10</a></sup></td><td>2 SD is the usual definition, but 2 mm is recommended</td></tr></tbody></table>
+      <p>The ratio cannot say which arch is “wrong”. A high ratio can mean wide lower teeth or narrow upper teeth, so the result gives both amounts.</p>
+      <p>Bolton’s averages came from 55 people with excellent occlusion.<sup><a href="#r6">6</a>,<a href="#r8">8</a></sup> A later review pooled studies of normal occlusion and found slightly higher averages: 78.2% for six teeth and 91.7% for twelve.<sup><a href="#r11">11</a></sup></p></div>
+  </div></details>
+</section>
 
-<button onclick="calculateBolton()">Calculate Bolton Analysis</button>
-<div id="boltonError" class="error"></div>
-<div id="boltonResult" class="result" aria-live="polite"></div>
-</div>
+<!-- ===== 4. Arch length discrepancy ===== -->
+<section class="card" aria-labelledby="alTitle">
+  <div class="card-head"><div class="step teal">4</div><div>
+    <h2 id="alTitle">Arch Length Discrepancy</h2>
+    <p>Compare available arch space with required space.</p>
+  </div></div>
+  <div class="tool">
+    <form id="alForm" novalidate>
+      <div class="field"><label for="available">Space available (mm)<span class="hint">Length of the arch in front of the first molars</span></label>
+        <input id="available" type="text" inputmode="decimal" autocomplete="off" placeholder="Available space"></div>
+      <div class="field"><label for="required">Space required (mm)<span class="hint">Added widths of the 10 teeth in front of the first molars</span></label>
+        <input id="required" type="text" inputmode="decimal" autocomplete="off" placeholder="Required space"></div>
+      <div class="actions"><button class="btn" type="submit">Calculate Discrepancy</button><button class="btn secondary" type="reset">Clear</button></div>
+      <p id="aldError" class="error" role="alert"></p>
+      <div id="aldResult" class="result" aria-live="polite"></div>
+    </form>
+    <figure class="fig"><svg id="alFig" viewBox="0 0 320 196" role="img" aria-label="Dental arch with five straight measuring lines from first molar to first molar"></svg><figcaption>Space available is the five lines added together. The grey teeth are the first molars.</figcaption></figure>
+  </div>
+  <details><summary>Learn: how to measure and what it means</summary><div class="learn">
+    <div><h3>How to measure</h3><ol>
+      <li><strong>Available:</strong> measure the arch in short straight lines, from the front of one first molar to the front of the other. One published method uses five lines, as in the diagram.<sup><a href="#r12">12</a></sup></li>
+      <li><strong>Required:</strong> measure the widths of the 10 teeth between the first molars and add them up.</li>
+      <li>Measure one arch at a time.</li></ol></div>
+    <div><h3>Worked example</h3><p>Available 62 mm, required 66 mm.<br>62 − 66 = <strong>−4.0 mm</strong>, so there is 4 mm too little space.</p>
+      <button type="button" class="link-btn" data-example="ald">Try this example</button></div>
+    <div class="wide"><h3>Reading the number</h3>
+      <p>A negative result means crowding and a positive result means spacing.<sup><a href="#r13">13</a></sup> Studies use different limits for “mild” and “severe”, so this tool does not label the amount.</p>
+      <p>This is a simple sum. It does not include the curve of the bite, how far the incisors lean, or teeth that have not come through yet.</p></div>
+  </div></details>
+</section>
 
-<div class="card">
-<h2 class="section-title">4. Arch Length Discrepancy</h2>
-<p>Compare available arch space with required space.</p>
-<label for="available">Space available (mm)</label>
-<input id="available" type="number" min="0" step="0.1" placeholder="Available space">
-<label for="required">Space required (mm)</label>
-<input id="required" type="number" min="0" step="0.1" placeholder="Required space">
-<button onclick="calculateALD()">Calculate Discrepancy</button>
-<div id="aldError" class="error"></div>
-<div id="aldResult" class="result" aria-live="polite"></div>
-</div>
+<section class="card">
+  <h2>Clinical Notes</h2>
+  <p class="note">These calculators are educational measurement aids. Accurate measurements and clinical examination are essential. Bolton ratios are reference values, not universal diagnostic cut-offs or automatic treatment recommendations. Results must be interpreted by a qualified dental professional.</p>
+</section>
 
-<div class="card">
-<h2>Clinical Notes</h2>
-<p class="note">
-These calculators are educational measurement aids.
-Accurate measurements and clinical examination are essential.
-Bolton ratios are reference values, not universal diagnostic
-cut-offs or automatic treatment recommendations.
-Results must be interpreted by a qualified dental professional.
-</p>
-</div>
+<section class="card" aria-labelledby="refsTitle">
+  <h2 id="refsTitle" style="margin-bottom:16px">References</h2>
+  <ol class="refs">
+    <li id="r1"><span>Santiago PE, Schuster LA. Dental Anatomy and Occlusion. In: <em>Essentials of Craniomaxillofacial Trauma</em>. 2014. <a href="https://taylorandfrancis.com/knowledge/Medicine_and_healthcare/Anatomy/Overjet">Excerpt on overjet</a>.</span></li>
+    <li id="r2"><span>British Orthodontic Society. <a href="https://archive.bos.org.uk/Portals/0/Public/docs/Making%20a%20Referral/Ortho%20referral%20quick%20reference%20sheet%20final%20post%20BOS%202019%20v2.pdf">Orthodontic referral quick reference sheet</a>. 2019. IOTN grades.</span></li>
+    <li id="r3"><span>Brook PH, Shaw WC. <a href="https://pubmed.ncbi.nlm.nih.gov/2792220/">The development of an index of orthodontic treatment priority</a>. <em>European Journal of Orthodontics</em>. 1989;11(3):309–320. Origin of IOTN.</span></li>
+    <li id="r4"><span>Watted N, Lone IM, Zohud O, et al. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10608509/">Comprehensive Deciphering the Complexity of the Deep Bite</a>. <em>Journal of Personalized Medicine</em>. 2023;13(10):1472.</span></li>
+    <li id="r5"><span>Pandey BR, Singh R, Adhikari S. <a href="https://nepjol.info/index.php/OJN/article/view/66899/58052">Analysis of Skeletal and Dentoalveolar Components in Patients with Deep Bite Malocclusion</a>. <em>Orthodontic Journal of Nepal</em>. 2024;14(1):62–67.</span></li>
+    <li id="r6"><span>Bolton WA. Disharmony in tooth size and its relation to the analysis and treatment of malocclusion. <em>Angle Orthodontist</em>. 1958;28:113–130. Source of the averages used here.</span></li>
+    <li id="r7"><span>Bolton WA. The clinical application of a tooth-size analysis. <em>American Journal of Orthodontics</em>. 1962;48:504–529.</span></li>
+    <li id="r8"><span>Othman S, Harradine N. <a href="https://angle-orthodontist.kglmeridian.com/view/journals/angl/77/4/article-p668.xml">Tooth size discrepancies in an orthodontic population</a>. <em>Angle Orthodontist</em>. 2007;77(4):668–674.</span></li>
+    <li id="r9"><span>Endo T, Uchikura K, Ishida K, et al. <a href="https://angle-orthodontist.kglmeridian.com/view/journals/angl/79/4/article-p740.xml">Thresholds for clinically significant tooth-size discrepancy</a>. <em>Angle Orthodontist</em>. 2009;79(4):740–746.</span></li>
+    <li id="r10"><span>Sharma R, Kumar S, Singla A. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3214522">Prevalence of tooth size discrepancy among North Indian orthodontic patients</a>. <em>Contemporary Clinical Dentistry</em>. 2011;2(3):170–175.</span></li>
+    <li id="r11"><span>Machado V, et al. <a href="https://pubmed.ncbi.nlm.nih.gov/31718451/">A systematic review and meta-analysis on Bolton’s ratios: normal occlusion and malocclusion</a>. <em>Journal of Orthodontics</em>. 2020.</span></li>
+    <li id="r12"><span>Al-Ansari NB, Abdul Ameer SA, Nahidh M. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6927486">A new method for prediction of dental arch perimeter</a>. <em>Clinical, Cosmetic and Investigational Dentistry</em>. 2019;11:393–397.</span></li>
+    <li id="r13"><span>Shafique HZ, Zaheer R, Jan A, Fazal A. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7931328">Comparison of tooth widths, arch widths and arch lengths in Class-I normal dentition to Class-I and II crowded dentitions</a>. <em>Pakistan Journal of Medical Sciences</em>. 2021;37(2):345–350.</span></li>
+  </ol>
+</section>
 
-<a href="index.html">← Back to Dentistry Hub Homepage</a>
-
+<a class="back" href="index.html">← Back to Dentistry Hub Homepage</a>
 </main>
 
+<footer>
+  <p>© Dentistry Hub | Educational Dental Tools</p>
+  <p>Educational purposes only. This website does not replace professional dental advice, diagnosis or treatment.</p>
+</footer>
+
 <script>
-function getNumber(id){
-return Number(document.getElementById(id).value);
+const $ = id => document.getElementById(id);
+
+/* ---------- Reading numbers ---------- */
+/* Accepts 7.5 and 7,5. Returns null when empty and NaN when it is not a number. */
+function read(id){
+  const t = $(id).value.trim().replace(/[−–]/g, "-");
+  if(t === "") return null;
+  return /^[+-]?(\d+([.,]\d*)?|[.,]\d+)$/.test(t) ? Number(t.replace(",", ".")) : NaN;
+}
+const good = (v, min) => v !== null && Number.isFinite(v) && v >= min;
+const round = (v, d) => { const r = Number(v.toFixed(d)); return r === 0 ? 0 : r; };
+
+function show(id, html){ const el = $(id); el.innerHTML = html; el.style.display = "block"; }
+function reset(resultId, errorId){
+  $(resultId).style.display = "none";
+  $(resultId).innerHTML = "";
+  $(errorId).textContent = "";
+}
+function fail(errorId, message, ids = []){
+  $(errorId).textContent = message;
+  ids.forEach(id => $(id).setAttribute("aria-invalid", "true"));
+  if(ids[0]) $(ids[0]).focus();
+}
+const mm = v => Number.isInteger(round(v, 2) * 10) ? v.toFixed(1) : String(round(v, 2));
+const picked = name => document.querySelector(`input[name=${name}]:checked`).value;
+
+/* A typed minus sign means the same as choosing the reverse / open bite option */
+function applySign(id, v, negId){
+  if(v !== null && v < 0){ $(negId).checked = true; $(id).value = String(-v); drawBites(); return -v; }
+  return v;
 }
 
-function valid(ids,positiveIds=[]){
-return ids.every(id=>{
-const el=document.getElementById(id);
-const value=el.value.trim();
-return value!=="" && Number.isFinite(Number(value)) &&
-Number(value)>=0 &&
-(!positiveIds.includes(id)||Number(value)>0);
-});
-}
-
-function display(id,html){
-const el=document.getElementById(id);
-el.innerHTML=html;
-el.style.display="block";
-}
-
-function reset(resultId,errorId){
-document.getElementById(resultId).style.display="none";
-document.getElementById(errorId).textContent="";
-}
-
+/* ---------- 1. Overjet ---------- */
 function calculateOverjet(){
-reset("ojResult","ojError");
-if(!valid(["overjet"])){
-document.getElementById("ojError").textContent="Enter a valid non-negative measurement.";
-return;
-}
-const v=getNumber("overjet");
-display("ojResult","Recorded overjet: <strong>"+v.toFixed(1)+" mm</strong><br>Interpret with the patient's clinical findings.");
+  reset("ojResult", "ojError");
+  const v = applySign("overjet", read("overjet"), "ojNeg");
+  if(!good(v, 0)) return fail("ojError", "Enter the overjet in millimetres, for example 3.5.", ["overjet"]);
+  const reverse = picked("ojDir") === "neg" && v > 0;
+  let text;
+  if(v === 0) text = "Edge to edge: no horizontal distance between the incisors.";
+  else if(reverse) text =
+    v <= 1   ? "Reverse overjet, up to 1 mm. For this feature alone, IOTN gives grade 2." :
+    v <= 3.5 ? "Reverse overjet, over 1 mm and up to 3.5 mm. For this feature alone, IOTN gives grade 3, or grade 4 with chewing or speech difficulties." :
+               "Reverse overjet, over 3.5 mm. For this feature alone, IOTN gives grade 4, or grade 5 with chewing or speech difficulties.";
+  else text =
+    v <= 3.5 ? "Up to 3.5 mm: below the range that IOTN scores as an increased overjet." :
+    v <= 6   ? "Over 3.5 mm and up to 6 mm. For this feature alone, IOTN gives grade 2 if the lips close easily, or grade 3 if they do not." :
+    v <= 9   ? "Over 6 mm and up to 9 mm. For this feature alone, IOTN gives grade 4." :
+               "Over 9 mm. For this feature alone, IOTN gives grade 5.";
+  show("ojResult", `<span class="cap">Recorded overjet</span><span class="big">${reverse ? "−" : ""}${mm(v)} mm</span><p>${text}</p>` +
+    (v > 20 ? `<p class="warn">This is an unusually large value. Please check that it is in millimetres.</p>` : "") +
+    `<p>Interpret with the patient’s clinical findings.</p>`);
 }
 
+/* ---------- 2. Overbite ---------- */
 function calculateOverbite(){
-reset("obResult","obError");
-if(!valid(["overlap","crown"],["crown"])){
-document.getElementById("obError").textContent="Enter valid measurements. Crown height must be greater than zero.";
-return;
+  reset("obResult", "obError");
+  const overlap = applySign("overlap", read("overlap"), "obNeg");
+  const open = picked("obDir") === "neg";
+  if(!good(overlap, 0)) return fail("obError", open ? "Enter the size of the gap in millimetres." : "Enter the vertical overlap in millimetres.", ["overlap"]);
+  if(open){
+    const text = overlap === 0 ? "Edge to edge: no overlap and no gap." :
+      overlap <= 1 ? "Up to 1 mm: below the range that IOTN scores as an open bite." :
+      overlap <= 2 ? "Over 1 mm and up to 2 mm. For this feature alone, IOTN gives grade 2." :
+      overlap <= 4 ? "Over 2 mm and up to 4 mm. For this feature alone, IOTN gives grade 3." :
+                     "Over 4 mm. For this feature alone, IOTN gives grade 4.";
+    return show("obResult", `<span class="cap">Open bite</span><span class="big">${mm(overlap)} mm gap</span><p>${text}</p><p>Percentage overbite does not apply, because the teeth do not overlap.</p>`);
+  }
+  const crown = read("crown");
+  if(!good(crown, 0) || crown === 0) return fail("obError", "Enter the lower incisor crown height. It must be greater than zero.", ["crown"]);
+  const percentage = overlap / crown * 100;
+  const text = overlap === 0 ? "Edge to edge: no vertical overlap." :
+    percentage > 100 ? "The overlap is greater than the lower crown height. Please check both measurements. If they are right, look at how the lower teeth and gum are affected." :
+    percentage > 40  ? "More than 40% of the lower crown is covered. Some authors call this a deep bite." :
+                       "40% or less of the lower crown is covered. The average is about 30%, and published normal ranges differ.";
+  show("obResult",
+    `<span class="cap">Percentage overbite</span><span class="big">${percentage.toFixed(1)}%</span>` +
+    `<p>Vertical overlap: <strong>${mm(overlap)} mm</strong></p><p>${text}</p>` +
+    `<p class="cap">Formula: overlap ÷ crown height × 100</p>`);
 }
-const overlap=getNumber("overlap");
-const crown=getNumber("crown");
-const percentage=overlap/crown*100;
-display("obResult",
-"Vertical overlap: <strong>"+overlap.toFixed(1)+" mm</strong><br>"+
-"Percentage overbite: <strong>"+percentage.toFixed(1)+"%</strong><br>"+
-"Formula: overlap ÷ crown height × 100."
-);
+
+/* ---------- 3. Bolton analysis ---------- */
+/* Bolton (1958) averages and standard deviations */
+const BOLTON = { anterior: { mean: 77.2, sd: 1.65 }, overall: { mean: 91.3, sd: 1.91 } };
+const MM_CHECK = 2;   /* mm of correction: Othman & Harradine 2007 */
+const SD_CHECK = 2;   /* standard deviations */
+
+function boltonResult(mand, max, ref, label){
+  const ratio = mand / max * 100, ideal = ref.mean / 100;
+  const high = ratio > ref.mean;
+  /* Same established formulas as before, shown for both arches */
+  const lowerMm = Math.abs(mand - ideal * max);
+  const upperMm = Math.abs(max - mand / ideal);
+  const biggest = round(Math.max(lowerMm, upperMm), 2);
+  const lo = ref.mean - SD_CHECK * ref.sd, hi = ref.mean + SD_CHECK * ref.sd;
+  const mmHit = biggest >= MM_CHECK, sdHit = ratio < lo || ratio > hi;
+  const same = biggest < 0.005;
+  const verdict = mmHit && sdHit ? "Both checks reached: worth a closer look" :
+    mmHit || sdHit ? "One of the two checks reached: interpret with care" :
+    Math.abs(ratio - ref.mean) <= ref.sd ? "Close to Bolton’s average" : "A small difference, below both checks";
+  const amounts = same ? "The ratio equals Bolton’s average." : high
+    ? `Lower teeth are <strong>${lowerMm.toFixed(2)} mm</strong> wider than Bolton’s average predicts${mmHit || sdHit ? " (mandibular excess)" : ""}. Seen the other way, upper teeth are ${upperMm.toFixed(2)} mm narrower.`
+    : `Upper teeth are <strong>${upperMm.toFixed(2)} mm</strong> wider than Bolton’s average predicts${mmHit || sdHit ? " (maxillary excess)" : ""}. Seen the other way, lower teeth are ${lowerMm.toFixed(2)} mm narrower.`;
+  return `<div class="ratio"><h3>${label}</h3><span class="big">${ratio.toFixed(2)}%</span>
+    <span class="cap">Bolton’s average ${ref.mean.toFixed(1)}%, ±1 SD ${(ref.mean - ref.sd).toFixed(2)}% to ${(ref.mean + ref.sd).toFixed(2)}%</span>
+    ${sdScale(ratio, ref)}
+    <p class="verdict">${verdict}</p><p>${amounts}</p>
+    <ul class="checks">
+      <li class="${mmHit ? "hit" : ""}"><b>2 mm check: ${mmHit ? "reached" : "not reached"}</b>Largest correction, in either arch: ${biggest.toFixed(2)} mm</li>
+      <li class="${sdHit ? "hit" : ""}"><b>2 SD check: ${sdHit ? "outside the range" : "inside the range"}</b>Range ${lo.toFixed(1)}% to ${hi.toFixed(1)}%</li>
+    </ul></div>`;
+}
+
+function sdScale(ratio, ref){
+  const z = Math.max(-4, Math.min(4, (ratio - ref.mean) / ref.sd)), x = s => 150 + s * 34;
+  return `<div class="scale"><svg viewBox="0 0 300 54" role="img" aria-label="Position compared with Bolton’s average">
+    <rect x="${x(-4)}" y="20" width="${x(4) - x(-4)}" height="10" rx="5" fill="#FEDF89"/>
+    <rect x="${x(-2)}" y="20" width="${x(2) - x(-2)}" height="10" fill="#BFE9E3"/>
+    <rect x="${x(-1)}" y="20" width="${x(1) - x(-1)}" height="10" fill="#14B8A6"/>
+    <path d="M${x(z)} 18l-7-11h14z" fill="#0B2545"/>
+    ${[[-2, "−2 SD"], [0, "Average"], [2, "+2 SD"]].map(([s, t]) => `<text x="${x(s)}" y="47" text-anchor="middle" font-size="12" fill="#5B6B7F">${t}</text>`).join("")}</svg></div>`;
 }
 
 function calculateBolton(){
-reset("boltonResult","boltonError");
-const ids=["max6","mand6","max12","mand12"];
-if(!valid(ids,["max6","max12"])){
-document.getElementById("boltonError").textContent="Enter all four valid measurements. Maxillary sums must be greater than zero.";
-return;
-}
-function result(mand,max,ideal,sd,label){
-const ratio=mand/max*100;
-const discrepancy=ratio>ideal
-?mand-(ideal/100)*max
-:ratio<ideal
-?max-mand/(ideal/100)
-:0;
-const interpretation=ratio>ideal
-?"Relative mandibular tooth-size excess."
-:ratio<ideal
-?"Relative maxillary tooth-size excess."
-:"Ratio equals the reference mean.";
-return "<h3>"+label+"</h3>"+
-"Ratio: <strong>"+ratio.toFixed(2)+"%</strong><br>"+
-"Reference mean: "+ideal.toFixed(1)+"%<br>"+
-"Reference mean ± 1 SD: "+(ideal-sd).toFixed(2)+"% to "+(ideal+sd).toFixed(2)+"%<br>"+
-"Relative discrepancy: <strong>"+discrepancy.toFixed(2)+" mm</strong><br>"+
-interpretation;
-}
-const a=result(getNumber("mand6"),getNumber("max6"),77.2,1.65,"Anterior analysis");
-const b=result(getNumber("mand12"),getNumber("max12"),91.3,1.91,"Overall analysis");
-display("boltonResult",a+"<hr>"+b);
+  reset("boltonResult", "boltonError");
+  const teeth = picked("boMode") === "teeth";
+  if(teeth && !addTeeth(true)) return;
+  const v = {}, ids = ["max6", "mand6", "max12", "mand12"];
+  ids.forEach(id => v[id] = read(id));
+  if(teeth) for(const [a, b] of [["max6", "mand6"], ["max12", "mand12"]])
+    if(v[a] === null || v[b] === null) v[a] = v[b] = null;
+  if(teeth && ids.every(id => v[id] === null)) return fail("boltonError", "Enter the widths of the 6 front teeth in both arches (canine to canine), or all 12 teeth in both arches.");
+  const bad = ids.filter(id => v[id] !== null && !(v[id] > 0));
+  if(bad.length) return fail("boltonError", "Each total must be a number greater than zero.", bad);
+  const has6 = v.max6 && v.mand6, has12 = v.max12 && v.mand12;
+  if(!has6 && !has12 || !!v.max6 !== !!v.mand6 || !!v.max12 !== !!v.mand12){
+    const gap = ids.filter((id, i) => v[id] === null && v[ids[i ^ 1]] !== null);
+    return fail("boltonError", "Enter both the upper and the lower total for the 6 front teeth, for all 12 teeth, or for both.", gap.length ? gap : ["max6"]);
+  }
+  for(const [six, twelve, arch] of [["max6", "max12", "upper"], ["mand6", "mand12", "lower"]])
+    if(v[six] && v[twelve] && v[twelve] <= v[six])
+      return fail("boltonError", `The ${arch} 12-tooth total must be larger than the ${arch} 6-tooth total. Please check them.`, teeth ? [] : [twelve]);
+  const odd = (id, n) => v[id] && (v[id] / n < 4 || v[id] / n > 13);
+  show("boltonResult",
+    (odd("max6", 6) || odd("mand6", 6) || odd("max12", 12) || odd("mand12", 12) ? `<p class="warn" style="margin-bottom:12px">These totals are unusual for the number of teeth. Please check that they are in millimetres.</p>` : "") +
+    `<div class="bolton-out">` +
+    (has6 ? boltonResult(v.mand6, v.max6, BOLTON.anterior, "Anterior analysis (6 teeth)") : "") +
+    (has12 ? boltonResult(v.mand12, v.max12, BOLTON.overall, "Overall analysis (12 teeth)") : "") +
+    `</div>` + (teeth && !has12 ? `<p style="margin-top:14px">The 12-tooth ratio will appear when all 24 widths are filled in.</p>` : "") + `<p style="margin-top:14px">These checks are guides from published studies. They do not decide treatment on their own.</p>`);
 }
 
+/* Tooth-by-tooth entry: FDI number and Universal number, in chart order */
+const UPPER = [[16,3],[15,4],[14,5],[13,6],[12,7],[11,8],[21,9],[22,10],[23,11],[24,12],[25,13],[26,14]];
+const LOWER = [[46,30],[45,29],[44,28],[43,27],[42,26],[41,25],[31,24],[32,23],[33,22],[34,21],[35,20],[36,19]];
+const isFront = fdi => fdi % 10 <= 3;
+for(const [id, list] of [["upperTeeth", UPPER], ["lowerTeeth", LOWER]])
+  $(id).innerHTML = list.map(([f, u]) => `<div><label for="t${f}" class="${isFront(f) ? "front" : ""}">${f}<small>${u}</small></label><input id="t${f}" type="text" inputmode="decimal" autocomplete="off" aria-label="Tooth ${f} (Universal ${u}) width in mm"></div>`).join("");
+
+function addTeeth(report){
+  const bad = [];
+  for(const [list, six, twelve, out] of [[UPPER, "max6", "max12", "upperSums"], [LOWER, "mand6", "mand12", "lowerSums"]]){
+    const total = teeth => {
+      let sum = 0;
+      for(const [f] of teeth){ const v = read("t" + f); if(!(v > 0)) return null; sum += v; }
+      return round(sum, 2);
+    };
+    list.forEach(([f]) => { const v = read("t" + f); if(v !== null && !(v > 0)) bad.push("t" + f); });
+    const front = list.filter(([f]) => isFront(f)), s6 = total(front), s12 = total(list);
+    const left = teeth => teeth.filter(([f]) => read("t" + f) === null).length;
+    $(six).value = s6 ?? ""; $(twelve).value = s12 ?? "";
+    $(out).innerHTML = `6 front teeth: <b>${s6 === null ? left(front) + " to fill" : s6.toFixed(2) + " mm"}</b> &nbsp; All 12: <b>${s12 === null ? left(list) + " to fill" : s12.toFixed(2) + " mm"}</b>`;
+  }
+  if(bad.length && report) fail("boltonError", "Each tooth width must be a number greater than zero.", bad);
+  return !bad.length;
+}
+function boltonMode(){
+  const teeth = picked("boMode") === "teeth";
+  $("boFigure").hidden = teeth; $("teethPane").hidden = !teeth; $("totalsPane").hidden = teeth;
+  if(teeth) addTeeth(false);
+}
+
+/* ---------- 4. Arch length discrepancy ---------- */
 function calculateALD(){
-reset("aldResult","aldError");
-if(!valid(["available","required"])){
-document.getElementById("aldError").textContent="Enter both valid non-negative measurements.";
-return;
+  reset("aldResult", "aldError");
+  const a = read("available"), r = read("required");
+  const bad = [["available", a], ["required", r]].filter(([, v]) => !(v > 0)).map(([id]) => id);
+  if(bad.length) return fail("aldError", "Enter both measurements in millimetres. They must be greater than zero.", bad);
+  const difference = round(a - r, 1);
+  const text = difference < 0 ? "Space deficiency (crowding)." : difference > 0 ? "Space excess (spacing)." : "Space balance.";
+  show("aldResult", `<span class="cap">Discrepancy</span><span class="big">${difference > 0 ? "+" : difference < 0 ? "−" : ""}${Math.abs(difference).toFixed(1)} mm</span><p><strong>${text}</strong></p>` +
+    (Math.abs(difference) > 25 ? `<p class="warn">This is an unusually large difference. Please check both measurements.</p>` : "") +
+    `<p class="cap">Formula: available space − required space</p>`);
 }
-const difference=getNumber("available")-getNumber("required");
-const interpretation=difference<0
-?"Space deficiency (crowding)."
-:difference>0
-?"Space excess (spacing)."
-:"Space balance.";
-display("aldResult",
-"Discrepancy: <strong>"+(difference>0?"+":"")+difference.toFixed(1)+" mm</strong><br>"+
-interpretation+"<br>Formula: available space − required space."
-);
+
+/* ---------- Diagrams (schematic, not to scale) ---------- */
+/* Incisors in profile, facing right. The biting edge is at 0,0. */
+const upperTooth = (x, y) => `<g transform="translate(${x} ${y}) scale(1.35 1)"><path class="d-root" d="M2-58C-2-84-12-102-22-104C-30-100-28-78-24-56C-16-61-6-62 2-58Z"/><path class="d-tooth" d="M0 0C6-14 8-38 2-58C-6-62-16-61-24-56C-20-40-14-26-9-12C-7-4-4 1 0 0Z"/></g>`;
+const lowerTooth = (x, y) => `<g transform="translate(${x} ${y}) scale(1.4 1)"><path class="d-root" d="M2 46C1 72-4 92-10 96C-17 92-19 70-18 44C-12 49-4 50 2 46Z"/><path class="d-tooth" d="M0 0C4 10 6 30 2 46C-4 50-12 49-18 44C-14 28-9 14-7 3C-5-2-2-2 0 0Z"/></g>`;
+const heads = `<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0B7A6F"/></marker></defs>`;
+const arrow = (x1, y1, x2, y2) => `<path class="d-arrow" marker-start="url(#ah)" marker-end="url(#ah)" d="M${x1} ${y1}L${x2} ${y2}"/>`;
+const guide = (x1, y1, x2, y2) => `<path class="d-guide" d="M${x1} ${y1}L${x2} ${y2}"/>`;
+const text = (x, y, t, c = "d-name", a = "start") => `<text x="${x}" y="${y}" class="${c}" text-anchor="${a}">${t}</text>`;
+
+function drawBites(){
+  const rev = picked("ojDir") === "neg", open = picked("obDir") === "neg";
+  $("ojFig").innerHTML = heads + (rev
+    ? lowerTooth(172, 126) + upperTooth(112, 142) + guide(121, 126, 121, 74) + guide(172, 126, 172, 74) + arrow(121, 86, 172, 86) + text(182, 91, "Reverse overjet", "d-main") + text(72, 60, "Upper", "d-name", "end") + text(188, 200, "Lower")
+    : lowerTooth(124, 122) + upperTooth(182, 142) + guide(182, 142, 182, 178) + guide(131, 142, 131, 178) + arrow(131, 167, 182, 167) + text(192, 172, "Overjet", "d-main") + text(200, 60, "Upper") + text(88, 210, "Lower", "d-name", "end"));
+  $("ojCap").textContent = rev ? "The lower incisors are in front of the upper incisors." : "Side view, face to the right. Overjet is the horizontal distance.";
+  $("obFig").innerHTML = heads + (open
+    ? lowerTooth(130, 134) + upperTooth(156, 106) + guide(156, 106, 222, 106) + guide(130, 134, 222, 134) + arrow(210, 106, 210, 134) + text(220, 125, "Open bite", "d-main") + text(178, 50, "Upper") + text(92, 210, "Lower", "d-name", "end")
+    : lowerTooth(130, 116) + upperTooth(164, 142) + guide(130, 116, 222, 116) + guide(164, 142, 222, 142) + arrow(210, 116, 210, 142) + text(220, 134, "Overlap", "d-main") + guide(130, 116, 80, 116) + guide(104, 161, 80, 161) + arrow(88, 116, 88, 161) + text(78, 136, "Crown", "d-main", "end") + text(78, 152, "height", "d-main", "end") + text(184, 60, "Upper") + text(92, 210, "Lower", "d-name", "end"));
+  $("obFig").setAttribute("viewBox", open ? "24 -4 284 240" : "24 30 284 194");
+  $("obCap").textContent = open ? "The incisors do not overlap, so there is a vertical gap." : "Overbite compares the overlap with the height of the lower crown.";
+  $("overlapLabel").textContent = open ? "Size of the gap (mm)" : "Vertical overlap (mm)";
+  $("overlap").placeholder = open ? "Enter gap" : "Enter overlap";
+  $("crownField").hidden = open;
 }
+
+/* Teeth placed side by side along a curved arch, centre outwards */
+function arch(cx, top, s, widths){
+  const pts = [];
+  for(let i = 0; i <= 600; i++){ const x = i / 10; pts.push([x, 0.055 * x * x]); }
+  const at = d => { let run = 0; for(let i = 1; i < pts.length; i++){ const dx = pts[i][0] - pts[i-1][0], dy = pts[i][1] - pts[i-1][1], h = Math.hypot(dx, dy); if(run + h >= d) return [pts[i][0], pts[i][1], Math.atan2(dy, dx)]; run += h; } };
+  const out = []; let d = 0;
+  widths.forEach((w, n) => {
+    const [x, y, a] = at(d + w / 2), e = at(d + w);
+    for(const side of [1, -1]) out.push({ n, side, w: w * s, x: cx + side * x * s, y: top + y * s, a: side * a * 180 / Math.PI, end: [cx + side * e[0] * s, top + e[1] * s] });
+    d += w;
+  });
+  return out;
+}
+const toothTop = (t, depth, fill, stroke) => `<rect x="${(-t.w / 2 + .6).toFixed(1)}" y="${-depth / 2}" width="${(t.w - 1.2).toFixed(1)}" height="${depth}" rx="${Math.min(t.w, depth) * .38}" fill="${fill}" stroke="${stroke}" stroke-width="1.6" transform="translate(${t.x.toFixed(1)} ${t.y.toFixed(1)}) rotate(${t.a.toFixed(1)})"/>`;
+const W_UP = [8.5, 6.6, 7.6, 7, 6.8, 10], W_LO = [5.4, 5.9, 6.8, 7, 7.1, 11], DEPTH = [7, 7, 8.5, 9, 9, 11];
+
+function drawArches(){
+  const one = (cx, widths, name) => { const s = 2.55; return arch(cx, 26, s, widths).map(t => toothTop(t, DEPTH[t.n] * s, t.n < 3 ? "#BFE9E3" : "#EAF2FD", t.n < 3 ? "#0E8F82" : "#1E4F8A")).join("") + text(cx, 146, name, "d-name", "middle"); };
+  $("boFig").innerHTML = one(80, W_UP, "Upper 12 teeth") + one(240, W_LO, "Lower 12 teeth");
+  const s = 4.2, teeth = arch(160, 26, s, W_LO), end = (n, side) => teeth.find(t => t.n === n && t.side === side).end;
+  const p = [end(4, -1), end(2, -1), end(0, -1), end(0, 1), end(2, 1), end(4, 1)];
+  $("alFig").innerHTML = teeth.map(t => toothTop(t, DEPTH[t.n] * s, t.n === 5 ? "#E3EAF2" : "#fff", t.n === 5 ? "#5B6B7F" : "#1E4F8A")).join("") +
+    `<path d="M${p.map(q => q.map(n => n.toFixed(1)).join(" ")).join("L")}" fill="none" stroke="#0B7A6F" stroke-width="3"/>` +
+    p.map(q => `<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="4.5" fill="#0B7A6F"/>`).join("") +
+    text(160, 112, "Space available", "d-main", "middle") + text(160, 130, "= 5 lines added", "d-name", "middle");
+}
+
+/* ---------- Wiring: Enter key, Clear, and no out-of-date results ---------- */
+const TOOLS = [
+  ["ojForm", calculateOverjet, "ojResult", "ojError"], ["obForm", calculateOverbite, "obResult", "obError"],
+  ["boForm", calculateBolton, "boltonResult", "boltonError"], ["alForm", calculateALD, "aldResult", "aldError"]
+];
+for(const [form, calculate, result, error] of TOOLS){
+  const f = $(form);
+  const refresh = () => {
+    reset(result, error);
+    f.querySelectorAll("[aria-invalid]").forEach(el => el.removeAttribute("aria-invalid"));
+    if(form === "boForm") boltonMode(); else if(form !== "alForm") drawBites();
+  };
+  f.addEventListener("submit", e => { e.preventDefault(); refresh(); calculate(); });
+  f.addEventListener("input", refresh);
+  f.addEventListener("reset", () => setTimeout(refresh));
+}
+
+const EXAMPLES = {
+  overjet:  ["ojForm", { overjet: "7" }],
+  overbite: ["obForm", { overlap: "3", crown: "9" }],
+  bolton:   ["boForm", { max6: "48", mand6: "39" }],
+  ald:      ["alForm", { available: "62", required: "66" }]
+};
+document.querySelectorAll("[data-example]").forEach(b => b.addEventListener("click", () => {
+  const [form, values] = EXAMPLES[b.dataset.example];
+  $(form).reset();
+  setTimeout(() => {
+    for(const id in values) $(id).value = values[id];
+    $(form).requestSubmit();
+    $(form).scrollIntoView({ block: "start" });
+  }, 20);
+}));
+
+drawBites(); drawArches(); boltonMode();
+
+/* ---------- Mobile navigation ---------- */
+(function(){
+  const header = $("siteHeader"), toggle = $("navToggle");
+  function setOpen(open){
+    header.classList.toggle("nav-open", open);
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  }
+  toggle.addEventListener("click", () => setOpen(!header.classList.contains("nav-open")));
+  $("navLinks").addEventListener("click", e => { if(e.target.closest("a")) setOpen(false); });
+  document.addEventListener("keydown", e => { if(e.key === "Escape") setOpen(false); });
+})();
 </script>
+
 </body>
 </html>
