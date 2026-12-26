@@ -1,0 +1,20 @@
+// The guided journey: up the fluid path from the medulla, then out to the cortex. Not yet checked by an anatomist.
+// p part that lights up, t title, x caption, view [turn, tilt, zoom], and how the model stands: half, slice, whole, zones
+window.JOURNEY = [
+  { p: 'medulla', t: 'Medulla oblongata', x: 'We start at the base of the brain. The spinal cord widens here into the medulla. It keeps you alive without a thought: breathing, heartbeat, swallowing and the gag reflex.', view: [1.5, .04, 2.3] },
+  { p: 'fourth', t: 'Fourth ventricle', x: 'Moving up, the narrow channel opens into the fourth ventricle. It is filled with cerebrospinal fluid, or CSF. The fluid flows down, so we are travelling against the stream.', view: [1.42, .02, 3] },
+  { p: 'pons', t: 'Pons', x: 'In front of the fourth ventricle is the pons, which means bridge. It links the cerebrum with the cerebellum. The trigeminal nerve, which carries feeling from the teeth and face, leaves from its side.', view: [1.3, .02, 2.5] },
+  { p: 'cerebellum', t: 'Cerebellum', x: 'Behind the ventricle is the cerebellum. It makes movement smooth and keeps your balance. Its branching white matter looks like a tree and is called the arbor vitae.', view: [1.72, .06, 2.3] },
+  { p: 'aqueduct', t: 'Cerebral aqueduct', x: 'The path narrows to 1 or 2 mm. This is the cerebral aqueduct. If it is blocked, fluid builds up above it and causes hydrocephalus.', view: [1.45, .02, 5] },
+  { p: 'midbrain', t: 'Midbrain', x: 'The midbrain surrounds the aqueduct. It moves the eyes and controls the pupils. The four small swellings behind it, the colliculi, help you to turn towards sights and sounds.', view: [1.5, .02, 3.2] },
+  { p: 'third', t: 'Third ventricle', x: 'The aqueduct opens into the third ventricle, a thin space in the midline. The parts around it form the diencephalon.', view: [1.45, .04, 2.9] },
+  { p: 'epi', t: 'Pineal gland and epithalamus', x: 'At the back is the epithalamus. Its pineal gland releases melatonin at night and helps to set your sleep cycle.', view: [1.6, .06, 3.6] },
+  { p: 'thal', t: 'Thalamus', x: 'On each side lies the thalamus, the relay station of the brain. Almost every sense passes through it on the way to the cortex. Smell is the exception.', view: [1.35, .1, 2.8] },
+  { p: 'hypo', t: 'Hypothalamus', x: 'Below it is the hypothalamus. It is small, but it controls hunger, thirst, temperature and sleep, and it directs the pituitary gland just beneath.', view: [1.3, -.04, 3.4] },
+  { p: 'latv', t: 'Lateral ventricles', x: 'Through a small opening on each side we reach the lateral ventricles, one in each hemisphere. The choroid plexus here makes most of the CSF.', view: [1.15, .16, 1.7] },
+  { p: 'cc', t: 'Corpus callosum', x: 'Above the ventricles is the corpus callosum. This thick band of nerve fibres joins the two hemispheres, so each side knows what the other is doing.', view: [1.45, .12, 1.9] },
+  { p: 'wm', t: 'White matter', x: 'Now we cut through the cerebrum from side to side. The pale area is white matter: bundles of nerve fibres, wrapped in myelin, that carry messages.', slice: ['front', .53], view: [.12, .1, 1.15] },
+  { p: 'cortex', t: 'Grey matter: the cortex', x: 'The outer layer is grey matter, the cerebral cortex. The nerve cell bodies are here. This is where you feel, decide, speak and remember.', slice: ['front', .53], view: [-.28, .14, 1.15] },
+  { p: 'prec', t: 'Gyri', x: 'The cortex is folded so that more of it fits in the skull. Each ridge is a gyrus. This one, the precentral gyrus, moves the opposite side of the body, including the jaw and tongue.', whole: true, view: [-1.35, .3, 1.2] },
+  { p: 'central', t: 'Sulci', x: 'Each groove is a sulcus. The central sulcus separates movement in front from touch behind, and divides the frontal and parietal lobes.', whole: true, view: [-1.45, .3, 1.2] },
+  { p: null, t: 'Three brains in one', x: 'You have seen it all. Blue is the forebrain: the cerebrum and diencephalon. Orange is the midbrain. Pink is the hindbrain: the pons, medulla and cerebellum. Now turn the brain and explore it yourself.', zones: true, view: [1.25, .12, .98] }];

@@ -1,0 +1,24 @@
+/* Brain module: only what the shared lab.css does not have */
+main{grid-template:"l s c" minmax(500px,calc(100vh - 372px)) "l k c" auto/262px minmax(0,1fr) 318px}
+.ladder{flex:none}.ladder button{padding:4px 8px;min-height:40px}.ladder em{width:27px;height:27px;font-size:14px}
+.inlayer h2{margin-bottom:8px}.inlayer .pills{gap:6px}.inlayer button{font-size:14px;padding:0 12px;min-height:40px}
+.journey{background:var(--navy);border-color:var(--navy);color:#fff;min-height:50px;font-size:16px}.journey:hover{background:#143A66}
+.deep{grid-template-columns:1fr 1.6fr 1.6fr}
+.tools{position:absolute;left:12px;bottom:12px;display:grid;gap:8px;justify-items:start}.tools .apart{position:static}
+.slicer{display:flex;gap:10px;align-items:center;background:rgba(6,24,46,.78);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:6px 16px 6px 6px}.slicer[hidden]{display:none}.slicer div{display:flex;gap:4px}.slicer button{padding:0 11px}.slicer button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#04101F}.slicer input{width:min(200px,24vw);height:44px;accent-color:var(--teal);margin:0}
+.voice{margin-right:8px}
+/* the journey's caption, over the model */
+.tour{position:absolute;left:50%;bottom:14px;translate:-50% 0;width:min(760px,calc(100% - 28px));padding:16px 18px;border-radius:16px;color:#fff;background:rgba(6,24,46,.92);border:1px solid rgba(255,255,255,.24)}.tour[hidden]{display:none}
+.tour p{font-size:16.5px;line-height:1.5;color:#E3EDF6}.tour h2{color:#fff;font-size:21px;letter-spacing:-.02em;line-height:1.2;margin-bottom:5px}.tour .count{font-size:13.5px;font-weight:600;color:#5EEAD4}
+.tour .bar{height:4px;border-radius:4px;background:rgba(255,255,255,.18);margin:11px 0;overflow:hidden}.tour .bar i{display:block;height:100%;background:var(--teal);transition:width .4s}
+.tour .row{display:flex;gap:8px}.tour .row button{flex:1;padding:0 8px;background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.28);color:#fff}.tour .row button[aria-pressed=true]{background:#DDF5F2;color:#075E55}.tour .row .go{background:var(--teal);border-color:var(--teal);color:#04101F}.tour .row button:disabled{opacity:.4}
+.touring .tools,.touring .zoom,.touring .hint{display:none}
+.path{margin:6px 0 0;padding-left:20px;font-size:15px;color:#2C3E55;list-style:decimal;gap:2px}
+.testing .tools,.testing .inlayer,.testing #half,.testing #only,.testing #flow,.testing .journey{display:none}
+.big .inlayer{display:none}
+@media(max-width:1080px){main{grid-template:"s c" minmax(460px,62vh) "k c" auto "l l" auto/minmax(0,1fr) 290px}}
+@media(max-width:760px){.deep{grid-template-columns:auto 1fr 1fr}.deep button{padding:0 10px;font-size:15px}.tools{left:8px;bottom:8px}.slicer{gap:8px;padding-right:12px}.slicer button{padding:0 8px}.slicer input{width:22vw}.inlayer .pills{flex-wrap:nowrap;overflow-x:auto;margin:0 -14px;padding:2px 14px 6px;scrollbar-width:none}.inlayer .pills button{flex:none;min-height:44px}
+.tour{bottom:8px;width:calc(100% - 16px);padding:11px 13px}.tour p{font-size:15px;line-height:1.42}.tour h2{font-size:18px}.touring .stage{height:72vh}.tour .bar{margin:8px 0}}
+
+.card.gone{visibility:hidden}@media(max-width:760px){.card.gone{display:none}}
+.end{position:absolute;top:10px;left:12px;min-width:30px;text-align:center;padding:2px 9px;border-radius:8px;font-size:14px;font-weight:700;color:#DCEBF7;background:rgba(6,24,46,.7);border:1px solid rgba(255,255,255,.25)}.end.b{left:auto;right:12px}.hint{top:44px}
