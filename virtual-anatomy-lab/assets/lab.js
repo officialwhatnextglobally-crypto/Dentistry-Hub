@@ -39,10 +39,10 @@ const all = [0, 0, 0, 99, 99, 99];
 const AREA = {
   attached: ['gum', ...all], bone: ['bone marrow', ...all], pdl: ['pdl', ...all], enamel: ['enamel crown', ...all], crown: ['enamel crown', ...all],
   cementum: ['cementum root', ...all], dentin: ['cdentin rdentin', ...all], artery: ['artery', ...all], vein: ['vein', ...all], nerve: ['nerve', ...all],
-  margin: ['gum', 0, 5.3, 0, 7, 1.1, 7], roots: ['root cementum rdentin', 0, -6, 0, 12, 9.6, 12], crest: ['bone', 0, 2.3, 0, 12, 1.4, 12], trunk: ['root cementum', 0, 2.7, 0, 9, 2, 9], cej: ['root crown', 0, 4.4, 0, 12, .7, 12],
+  margin: ['gum', 0, 5.3, 0, 7, 1.1, 7], roots: ['root cementum rdentin', 0, -6, 0, 12, 9.6, 12], crest: ['bone', 0, 2, 0, 6.8, 1.1, 6.8], trunk: ['root cementum', 0, 2.7, 0, 9, 2, 9], cej: ['root crown', 0, 4.4, 0, 12, .7, 12],
   mRoot: ['root', -2.7, -5, 0, 2.7, 6.6, 9], dRoot: ['root', 3.3, -5, 0, 2.7, 6.6, 9], cDentin: ['cdentin rdentin', 0, 8.4, 0, 12, 4.6, 12], rDentin: ['cdentin rdentin', 0, -4.6, 0, 12, 8.4, 12],
   dHorn: ['cdentin', 0, 10, 0, 12, 1.6, 12], chamber: ['pulp', 0, 4.6, 0, 9, 2.1, 9], horn: ['pulp', 0, 7.5, 0, 9, 1.1, 9], canal: ['pulp', 0, -6, 0, 12, 8.6, 12],
-  ian: ['nerveT', ...all], iaa: ['arteryT', ...all], mbCanal: ['pulp', -2.6, -5, .6, 2.4, 8.2, 1.3], mlCanal: ['pulp', -2.6, -5, -1.75, 2.4, 8.2, 1], dCanal: ['pulp', 3.1, -5, 0, 2.4, 8.2, 9] };
+  ian: ['nerveT', ...all], iaa: ['arteryT veinT', ...all], mbCanal: ['pulp', -2.6, -5, .6, 2.4, 8.2, 1.3], mlCanal: ['pulp', -2.6, -5, -1.75, 2.4, 8.2, 1], dCanal: ['pulp', 3.1, -5, 0, 2.4, 8.2, 9] };
 const THIN = ['pdl', 'cementum', 'artery', 'vein', 'nerve', 'ian', 'iaa'];
 const SPOT = { mbCusp: 1.8, dbCusp: 1.8, dCusp: 1.6, mlCusp: 1.8, dlCusp: 1.8, bGroove: 1.1, lGroove: 1.1, cFossa: 1.3, furc: 1.7, foramen: 1 };
 
@@ -110,6 +110,7 @@ function material(kind, ghost, cut) {
         float face = 0.; vec2 fuv = vec2((vO.x + 9.) / 18., 1. - (12.7 - vO.y) / 28.2); float dep = vO.z + .9 - .55 * abs(vO.x);
         if (uCut > .5) { face = uCut > 1.5 ? smoothstep(-.86, -.8, dep) : smoothstep(-.05, -.015, dep); if (face > 0.) diffuseColor.rgb = mix(diffuseColor.rgb, texture2D(uFace, fuv).rgb, face); }
         float reg = 1. - smoothstep(.82, 1., length((vO - uC) / uR));
+        if (uLook.w > .5) reg = 1. - smoothstep(.22, .4, abs(vO.y - 3.87 - .061 * vO.x * vO.x + .057 * vO.z)); // the junction follows the curved edge of the enamel
         float hot = uHot * reg;
         diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.012, .46, .40) * (.55 + .9 * dot(diffuseColor.rgb, vec3(.333))), hot * .62);`)
       .replace('#include <normal_fragment_begin>', `#include <normal_fragment_begin>
@@ -229,8 +230,8 @@ function pick(id) {
   const area = AREA[id], tag = tags.find(t => t.id === id);
   for (const m of Object.values(made)) {
     const u = m.material.userData.u, k = m.userData.kind; let on = 0;
-    if (area) { if (area[0].split(' ').includes(k)) { on = 1; u.uC.value.set(area[1], area[2], area[3]); u.uR.value.set(area[4], area[5], area[6]); } }
-    else if (tag && !m.userData.ghost) { on = 1; const a = best(tag); u.uC.value.set(a[0], a[1], a[2]); u.uR.value.setScalar(SPOT[id] || 1.5); }
+    if (area) { if (area[0].split(' ').includes(k)) { on = 1; u.uLook.value.w = id === 'cej' ? 1 : 0; u.uC.value.set(area[1], area[2], area[3]); u.uR.value.set(area[4], area[5], area[6]); } }
+    else if (tag && !m.userData.ghost) { on = 1; const a = best(tag); u.uLook.value.w = id === 'cej' ? 1 : 0; u.uC.value.set(a[0], a[1], a[2]); u.uR.value.setScalar(SPOT[id] || 1.5); }
     u.uHot.value = on * (area && area[4] > 90 && !THIN.includes(id) ? .38 : 1);
   }
   tags.forEach(t => t.b.classList.toggle('on', t.id === id)); document.querySelectorAll('#main5 button').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === id)); wake();
@@ -241,6 +242,14 @@ const v = new THREE.Vector3(), n = new THREE.Vector3();
 const turnVec = (o, x, y, z) => { // same as Rx(tilt) * Ry(turn)
   const c = Math.cos(s.turn), d = Math.sin(s.turn), e = Math.cos(s.tilt), f = Math.sin(s.tilt), a = x * c + z * d, b = -x * d + z * c; return o.set(a, y * e - b * f, y * f + b * e); };
 const facing = a => { turnVec(n, a[3], a[4], a[5]); turnVec(v, a[0], a[1] + lift(a[6]), a[2]); const dx = -v.x, dy = -v.y, dz = far - v.z; return (n.x * dx + n.y * dy + n.z * dz) / Math.hypot(dx, dy, dz); };
+// a label waits when the rest of the tooth is in front of its structure: [side it is seen from, how directly]
+const axis = (x, y, z) => turnVec(n, x, y, z).z;
+const blocked = (id, a) => {
+  if (id === 'cFossa') return axis(0, 1, 0) < .55; // only from above
+  if (/^(bone|trunk|rDentin)$/.test(id) && (!s.cut || a[5] < 0)) return facing(a) < .3;
+  if (/^(bGroove|lGroove|furc|dbCusp|dHorn|pdl|crest|margin)$/.test(id) || s.cut && (Math.abs(Math.abs(a[3]) - .48) < .03 || /^(canal|mbCanal|dCanal|chamber|horn)$/.test(id))) return axis(0, 0, Math.sign(a[5])) < (id === 'furc' ? .65 : s.cut ? .42 : .3);
+  return /^m[bl]Canal$/.test(id) && !s.cut && facing(a) < -.2; // the two mesial canals hide each other
+};
 const best = t => t.spots.reduce((a, b) => facing(b) > facing(a) ? b : a);
 function lookAt() {
   const t = tags.find(x => x.id === s.part); if (!t) return;
@@ -261,7 +270,7 @@ function place(dt) {
   for (const t of tags) {
     const a = best(t), f = facing(a); turnVec(v, a[0], a[1] + lift(a[6]), a[2]); v.x -= s.px; v.y -= s.py; v.project(camera);
     t.x = (v.x + 1) * mid; t.py = (1 - v.y) * H / 2;
-    const free = s.layer > 3 && !s.cut && !s.open; t.on = s.names && (free || f > .06) && t.x > 4 && t.x < W - 4 && t.py > 36 && t.py < H - 6;
+    const free = s.layer > 3 && !s.cut && !s.open; t.on = s.names && (free || f > .06) && !blocked(t.id, a) && t.x > 4 && t.x < W - 4 && t.py > 36 && t.py < H - 6;
     if (!t.on) { t.y = null; continue; }
     if (!t.side || Math.abs(t.x - mid) > 14) t.side = t.x < mid ? -1 : 1; t.rank = f + (t.id === s.part ? 9 : 0); cols[t.side < 0 ? 0 : 1].push(t);
   }
@@ -405,7 +414,7 @@ function paint(id) {
   const area = AREA[id];
   for (const m of Object.values(made)) {
     const u = m.material.userData.u, on = area && !m.userData.ghost && area[0].split(' ').includes(m.userData.kind);
-    if (on) { u.uC.value.set(area[1], area[2], area[3]); u.uR.value.set(area[4], area[5], area[6]); } u.uHot.value = on ? area[4] > 90 && !THIN.includes(id) ? .6 : 1 : 0;
+    if (on) { u.uLook.value.w = id === 'cej' ? 1 : 0; u.uC.value.set(area[1], area[2], area[3]); u.uR.value.set(area[4], area[5], area[6]); } u.uHot.value = on ? area[4] > 90 && !THIN.includes(id) ? .6 : 1 : 0;
   }
   wake();
 }
