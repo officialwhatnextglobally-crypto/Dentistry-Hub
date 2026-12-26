@@ -1,0 +1,11 @@
+Human brain module: sources and licences
+
+3D model (model.js, model-more.js, card.webp)
+  Adapted from BodyParts3D, (c) The Database Center for Life Science, and from Z-Anatomy (https://www.z-anatomy.com/).
+  We aligned, simplified, recoloured and mirrored the shapes, and drew the dural sinuses, deep veins, cavernous sinus and falx.
+  The adapted model is shared under Creative Commons Attribution-ShareAlike 4.0 International:
+  https://creativecommons.org/licenses/by-sa/4.0/
+
+three-brain.min.js
+  Three.js, (c) 2010-2026 Three.js Authors, MIT licence: https://github.com/mrdoob/three.js/blob/dev/LICENSE
+  fflate, (c) Arjun Barrett, MIT licence: https://github.com/101arrowz/fflate/blob/master/LICENSE

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Human brain | Anatomy Lab</title>
+<meta name="description" content="Anatomy Lab: explore a 3D human brain, from the lobes to the deep structures, ventricles, arteries and veins.">
+<meta name="theme-color" content="#0B2545">
+<link rel="canonical" href="https://officialwhatnextglobally-crypto.github.io/Dentistry-Hub/virtual-anatomy-lab/human-brain/">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/lab.css">
+<link rel="stylesheet" href="./brain.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="../../" aria-label="Dentistry Hub home">
+    <svg width="42" height="40" viewBox="0 0 104 100" aria-hidden="true"><defs>
+    <linearGradient id="dhNavy" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1E4F8A"/>
+      <stop offset="1" stop-color="#0B2545"/>
+    </linearGradient>
+    <clipPath id="dhTooth">
+      <path d="M50 18 C42 10 22 10 18 26 C14 42 22 52 26 62 C29 72 30 88 37 90 C44 92 44 74 50 70 C56 74 56 92 63 90 C70 88 71 72 74 62 C78 52 86 42 82 26 C78 10 58 10 50 18 Z"/>
+    </clipPath>
+  </defs>
+    <path d="M50 18 C42 10 22 10 18 26 C14 42 22 52 26 62 C29 72 30 88 37 90 C44 92 44 74 50 70 C56 74 56 92 63 90 C70 88 71 72 74 62 C78 52 86 42 82 26 C78 10 58 10 50 18 Z" fill="url(#dhNavy)"/>
+    <g clip-path="url(#dhTooth)" fill="none" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1.6">
+      <ellipse cx="50" cy="46" rx="13" ry="34"/>
+      <line x1="50" y1="8" x2="50" y2="96"/>
+      <path d="M12 34 Q50 26 88 34"/>
+      <path d="M12 52 Q50 60 88 52"/>
+    </g>
+    <path d="M8 66 A46 17 -22 0 0 94 30" fill="none" stroke="#14B8A6" stroke-width="4.5" stroke-linecap="round"/>
+    <circle cx="94" cy="30" r="4" fill="#14B8A6"/>
+  </svg>
+    <div><b>Dentistry <i>Hub</i></b><small>GLOBAL DENTAL EDUCATION</small></div>
+  </a>
+</header>
+<div class="title"><div><p><a href="../">← All modules</a></p><h1>Human brain</h1></div><p class="labbrand"><b>ANATOMY LAB</b> See Beyond the Surface. Understand Every Layer.</p><nav class="tabs" aria-label="Explore or quiz"><button id="toExplore" aria-pressed="true">Explore</button><button id="toQuiz" aria-pressed="false">Quiz</button></nav></div>
+<main>
+  <div class="left">
+  <nav class="panel ladder" aria-label="Layers"><h2>Go deeper</h2><ol id="ladder"></ol></nav>
+  <section class="panel sets" aria-label="Show or hide"><h2>Show or hide</h2><div class="pills" id="switches"></div></section>
+  </div>
+  <section class="panel stage" id="stage" aria-label="3D model">
+    <canvas id="view" tabindex="0" role="img" aria-label="3D human brain. Arrow keys turn it, plus and minus zoom."></canvas>
+    <svg id="lines" aria-hidden="true"></svg>
+    <div id="labels"></div>
+    <p id="wait" role="status">Loading the 3D brain…</p>
+    <span class="end" id="endA"></span><span class="end b" id="endB"></span>
+    <p class="hint" id="hint">Drag to turn. Pinch or scroll to zoom. Touch a part.</p>
+    <div class="tools">
+      <div class="slicer" id="slicer" hidden><div><button data-cut="front">Coronal</button><button data-cut="flat">Axial</button><button data-cut="side">Sagittal</button></div><input id="slide" type="range" min="0" max="100" value="50" aria-label="Where the slice is"></div>
+      <div class="apart"><button id="split" aria-pressed="false">Take apart</button><input id="apart" type="range" min="0" max="100" value="0" aria-label="How far apart the pieces are"></div>
+    </div>
+    <div class="zoom"><button id="in" aria-label="Zoom in">+</button><button id="out" aria-label="Zoom out">−</button></div>
+    <section class="tour" id="tour" aria-label="Guided journey" hidden>
+      <p class="count" id="tourAt"></p><div aria-live="polite"><h2 id="tourT"></h2><p id="tourX"></p></div><div class="bar" aria-hidden="true"><i id="tourBar"></i></div>
+      <div class="row"><button id="tourBack">Back</button><button id="tourHold">Pause</button><button id="tourVoice" aria-pressed="false">Voice</button><button id="tourEnd">Close</button><button id="tourNext" class="go">Next</button></div>
+    </section>
+  </section>
+  <section class="controls" aria-label="Controls">
+    <div class="deep"><button id="back">↑ Back</button><button id="next" class="go">↓ Go deeper</button><button id="journey" class="journey">Guided journey</button></div>
+    <div class="steps" id="steps" aria-hidden="true"></div>
+    <div class="inlayer"><h2>Structures in this layer</h2><div class="pills" id="within"></div></div>
+    <div class="views">
+      <button id="flow" aria-pressed="false" hidden>Flow</button><button id="only" aria-pressed="false">Isolate</button><button id="half" aria-pressed="false">Open in half</button><button id="cut" aria-pressed="false">Slice</button><button id="spin" aria-pressed="false">Spin</button><button id="names" aria-pressed="true">Labels</button>
+      <button data-view="left">Left</button><button data-view="right">Right</button><button data-view="front">Front</button><button data-view="behind">Back</button><button data-view="top">Top</button><button data-view="under">Below</button><button id="reset">Reset</button><button id="big" aria-pressed="false">Full screen</button>
+    </div>
+  </section>
+  <aside class="panel card" id="card" aria-live="polite"></aside>
+  <section class="panel quiz" id="quizbox" aria-label="Quiz"></section>
+</main>
+<footer><p class="labfoot"><b>ANATOMY LAB</b> Explore. Discover. Understand.</p>For learning only. An anatomist has not checked this model, text or quiz yet. The right half is a mirror image of the left, and real brains vary. The dural sinuses, deep veins, cavernous sinus and falx were drawn by us to fit this brain, and the colours are for teaching.<br>Model adapted from <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/desc.html">BodyParts3D</a>, © The Database Center for Life Science, and <a href="https://www.z-anatomy.com/">Z-Anatomy</a>, licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. We aligned, simplified, recoloured and added to it. The adapted model is shared under the same licence.</footer>
+<script src="./model.js"></script>
+<script src="./content.js"></script>
+<script src="./journey.js"></script>
+<script src="./questions.js"></script>
+<script src="./three-brain.min.js"></script>
+<script src="./brain.js" data-more="./model-more.js"></script>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>
