@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anatomy Lab | Dentistry Hub</title>
+<meta name="description" content="Anatomy Lab: See Beyond the Surface. Understand Every Layer. Interactive 3D anatomy for dental students.">
+<meta name="theme-color" content="#0B2545">
+<link rel="canonical" href="https://officialwhatnextglobally-crypto.github.io/Dentistry-Hub/virtual-anatomy-lab/">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="./assets/lab.css">
+<link rel="stylesheet" href="./assets/modules.css">
+</head>
+<body class="home">
+<header>
+  <a class="brand" href="../" aria-label="Dentistry Hub home">
+    <svg width="42" height="40" viewBox="0 0 104 100" aria-hidden="true"><defs>
+    <linearGradient id="dhNavy" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1E4F8A"/>
+      <stop offset="1" stop-color="#0B2545"/>
+    </linearGradient>
+    <clipPath id="dhTooth">
+      <path d="M50 18 C42 10 22 10 18 26 C14 42 22 52 26 62 C29 72 30 88 37 90 C44 92 44 74 50 70 C56 74 56 92 63 90 C70 88 71 72 74 62 C78 52 86 42 82 26 C78 10 58 10 50 18 Z"/>
+    </clipPath>
+  </defs>
+    <path d="M50 18 C42 10 22 10 18 26 C14 42 22 52 26 62 C29 72 30 88 37 90 C44 92 44 74 50 70 C56 74 56 92 63 90 C70 88 71 72 74 62 C78 52 86 42 82 26 C78 10 58 10 50 18 Z" fill="url(#dhNavy)"/>
+    <g clip-path="url(#dhTooth)" fill="none" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1.6">
+      <ellipse cx="50" cy="46" rx="13" ry="34"/>
+      <line x1="50" y1="8" x2="50" y2="96"/>
+      <path d="M12 34 Q50 26 88 34"/>
+      <path d="M12 52 Q50 60 88 52"/>
+    </g>
+    <path d="M8 66 A46 17 -22 0 0 94 30" fill="none" stroke="#14B8A6" stroke-width="4.5" stroke-linecap="round"/>
+    <circle cx="94" cy="30" r="4" fill="#14B8A6"/>
+  </svg>
+    <div><b>Dentistry <i>Hub</i></b><small>GLOBAL DENTAL EDUCATION</small></div>
+  </a>
+</header>
+<section class="hero">
+  <div class="words">
+    <h1>ANATOMY LAB</h1>
+    <p class="line"><span>See Beyond the Surface.</span> <span>Understand Every Layer.</span></p>
+    <p class="support">Explore. Discover. Understand.</p>
+    <a class="start" href="#modules">Choose a module</a>
+  </div>
+  <figure class="reveal" id="reveal">
+    <img src="./assets/molar-inside.webp" alt="3D lower first molar cut open to show enamel, dentin, pulp, nerves and vessels" width="624" height="1180">
+    <img class="skin" src="./assets/molar-outside.webp" alt="" width="624" height="1180">
+    <i class="edge" aria-hidden="true"></i>
+    <input type="range" min="0" max="100" value="50" aria-label="Slide to see inside the tooth">
+    <button type="button" id="move">Pause</button>
+  </figure>
+</section>
+<main>
+  <h2 class="pick">Modules</h2>
+  <div id="modules"><noscript>The 3D modules need JavaScript turned on in your browser.</noscript></div>
+</main>
+<footer>For learning only. A dentist or anatomist has not checked the molar’s anatomy, text or quiz yet.</footer>
+<script src="./assets/modules.js"></script>
+<script src="./assets/hero.js"></script>
+</body>
+</html>
